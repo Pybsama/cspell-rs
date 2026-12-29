@@ -4,7 +4,25 @@ A spell checker CLI in Rust that reads your existing `cspell.json` and prints th
 
 This is an independent project, not made or endorsed by the authors of cspell.
 
-With [Rust](https://rustup.rs) installed:
+## Install
+
+Download the program for your system, unpack it and put it in a folder of your `PATH`:
+
+| | | |
+| --- | --- | --- |
+| macOS | [Apple Silicon](https://github.com/tranhuuhuy297/cspell-rs/releases/latest/download/cspell-rs-aarch64-apple-darwin.tar.gz) | [Intel](https://github.com/tranhuuhuy297/cspell-rs/releases/latest/download/cspell-rs-x86_64-apple-darwin.tar.gz) |
+| Linux | [x64](https://github.com/tranhuuhuy297/cspell-rs/releases/latest/download/cspell-rs-x86_64-unknown-linux-musl.tar.gz) | [ARM64](https://github.com/tranhuuhuy297/cspell-rs/releases/latest/download/cspell-rs-aarch64-unknown-linux-musl.tar.gz) |
+| Windows | [x64](https://github.com/tranhuuhuy297/cspell-rs/releases/latest/download/cspell-rs-x86_64-pc-windows-msvc.zip) | [ARM64](https://github.com/tranhuuhuy297/cspell-rs/releases/latest/download/cspell-rs-aarch64-pc-windows-msvc.zip) |
+
+Then, in your project:
+
+```bash
+cspell-rs .
+```
+
+The programs are not signed, so macOS and Windows may block a file downloaded with a browser. Compare it with [SHA256SUMS](https://github.com/tranhuuhuy297/cspell-rs/releases/latest/download/SHA256SUMS), then allow it on macOS with `xattr -d com.apple.quarantine cspell-rs`.
+
+To build it yourself, with [Rust](https://rustup.rs) installed:
 
 ```bash
 git clone https://github.com/tranhuuhuy297/cspell-rs.git && cd cspell-rs
@@ -17,6 +35,8 @@ cargo build --release
 ```bash
 ./target/release/cspell-rs .
 ```
+
+## Commands
 
 Exit codes, messages and options follow cspell; see `cspell-rs --help`. All of its commands are there:
 
@@ -77,11 +97,19 @@ The cache is used while the file, the options, the program, the configuration fi
 
 ## VS Code
 
+Download the `.vsix` file for your system from the [latest release](https://github.com/tranhuuhuy297/cspell-rs/releases/latest) and install it; the program is inside:
+
+```bash
+code --install-extension <file>
+```
+
+To build the file yourself:
+
 ```bash
 cd editors/vscode && npm install && npm run package
 ```
 
-This makes a `.vsix` file with the program inside; install it with `code --install-extension <file>`. Settings and features are in [editors/vscode/README.md](editors/vscode/README.md).
+Settings and features are in [editors/vscode/README.md](editors/vscode/README.md).
 
 Other editors can start the server with `cspell-rs lsp` (standard input and output). It supports incremental changes, diagnostics, quick fixes, several workspace folders, and reloads the configuration when files change.
 
