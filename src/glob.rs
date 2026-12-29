@@ -37,7 +37,7 @@ pub fn normalize(path: &Path) -> PathBuf {
             c => out.push(c),
         }
     }
-    out
+    paths::local(out)
 }
 
 /// Absolute folder with a trailing slash.

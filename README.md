@@ -179,7 +179,7 @@ These limits keep a project from blocking the program:
 - A glob with more than 10,000 characters or 50 nested brackets matches nothing.
 - Packed files (`.gz`, and packages in `.zip` files of Yarn) may have 50 MB when unpacked, and compiled lists of flagged words 5 million nodes.
 - Configuration and dictionaries have to be regular files, not devices or pipes.
-- On Windows, a project cannot name files of other computers (`\\host\share`), because Windows would send them the name of the user and a proof of the password. Such paths work once you give one yourself, as an argument or as the current folder.
+- On Windows, the configuration of a project cannot name files of other computers (`\\host\share`), because Windows would send them the name of the user and a proof of the password. Such paths work once you give one yourself, as an argument or as the current folder.
 - In a terminal, control codes in file names and texts are replaced. Output to files and pipes is not changed.
 
 The configuration can name two files to write: the cache and the report. Both have to be inside the project (the Git repository, or the root folder), and a file with other content is never replaced. `init` does not follow a link of the project to a file outside of it. `--cache-location` on the command line can be anywhere. Do not restore a cache from people you do not trust: like the cache of cspell, it can say that a file has no problems.

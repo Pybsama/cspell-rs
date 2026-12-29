@@ -112,6 +112,16 @@ pub fn prefix(kind: Prefix, whole: &std::ffi::OsStr) -> Option<PathBuf> {
     }
 }
 
+/// The path, or the top folder if what is left of it still names another computer, as in `\??\UNC\host`.
+pub fn local(path: PathBuf) -> PathBuf {
+    if cfg!(windows) && !NETWORK.load(Ordering::Relaxed) && leaves(&path.to_string_lossy()) { "/".into() } else { path }
+}
+
+fn leaves(text: &str) -> bool {
+    let text = windows_text(text);
+    text.starts_with("//") || text.starts_with("/??")
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -120,6 +130,16 @@ mod tests {
     fn text_of_windows() {
         for (path, want) in [(r"c:\a\B", "C:/a/B"), (r"\\?\C:\a", "C:/a"), (r"\\?\UNC\h\s\a", "//h/s/a"), ("a/b", "a/b"), ("ab:c", "ab:c"), (r"d:\", "D:/")] {
             assert_eq!(windows_text(path), want);
+        }
+    }
+
+    #[test]
+    fn other_computers() {
+        for path in [r"\\h\s\a", "//h/s", r"\/h/s", r"\\?\UNC\h\s", r"\??\UNC\h\s", "/??/UNC/h/s"] {
+            assert!(leaves(path), "{path}");
+        }
+        for path in [r"C:\a", r"\\?\C:\a", "/a//b", "a/??/UNC", r"\a"] {
+            assert!(!leaves(path), "{path}");
         }
     }
 
@@ -132,6 +152,12 @@ mod tests {
         // Another computer.
         assert_eq!(normal(r"\\host\share\a"), "/a");
         assert_eq!(normal("//host/share/a"), "/a");
+        for path in [r"\\h\s\??\UNC\host\share\a", "//h/s/??/UNC/host/share/a", r"\\?\C:\//host/share/a", r"\\?\UNC\h\s\//host/share/a", r"\??\UNC\host\share\a", r"\\.\UNC\host\share\a", r"\\?\GLOBALROOT\??\UNC\host\share\a"] {
+            for path in [PathBuf::from(path), Path::new(r"C:\p").join(path)] {
+                let done = crate::glob::normalize(&path);
+                assert!(!leaves(&done.to_string_lossy()), "{path:?}: {done:?}");
+            }
+        }
         assert_eq!((in_address("C:/a"), from_address("/C:/a"), from_address("/a")), ("/C:/a".into(), "C:/a", "/a"));
         assert!(is_absolute(r"C:\a") && is_absolute("c:/a") && !is_absolute("c:a") && !is_absolute("a/b"));
         assert_eq!((bare("C:/"), bare("C:/a/")), ("C:/", "C:/a"));
