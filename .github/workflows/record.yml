@@ -17,7 +17,24 @@ jobs:
       - run: npm ci --ignore-scripts
         working-directory: tests/cspell
       - run: CSPELL="$(cygpath -w "$PWD/tests/cspell/node_modules/cspell/bin.mjs")" cargo test --locked --test compat
-      - uses: actions/upload-artifact@v7
+      # Both programs on real projects; the job fails when a line is different.
+      - run: |
+          cargo build --locked --profile dev-fast
+          cspell="$PWD/tests/cspell/node_modules/cspell/bin.mjs"; own="$PWD/target/dev-fast/cspell-rs.exe"; status=0
+          for r in vuejs/core pallets/flask gin-gonic/gin; do
+            git clone -q --depth 1 "https://github.com/$r" "../r" && cd ../r
+            for o in "" "--no-relative --show-context" "--reporter @cspell/cspell-json-reporter"; do
+              node "$cspell" --no-color --no-progress --dot $o . > ../a.txt 2> /dev/null || true
+              "$own" --no-color --no-progress --dot $o . > ../b.txt 2> /dev/null || true
+              echo "$r $o: $(wc -l < ../a.txt) lines, different: $(diff ../a.txt ../b.txt | grep -c '^[<>]')"
+              diff ../a.txt ../b.txt | head -20 | cut -c1-300 || true
+              cmp -s ../a.txt ../b.txt || status=1
+            done
+            cd - > /dev/null && rm -rf ../r
+          done
+          exit $status
+      - if: always()
+        uses: actions/upload-artifact@v7
         with:
           name: expected-windows
           path: tests/expected-windows
