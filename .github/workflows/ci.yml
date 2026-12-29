@@ -1,7 +1,7 @@
 name: CI
 on:
   push:
-    branches: [main, windows]
+    branches: [main]
   pull_request:
 permissions:
   contents: read
@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
@@ -21,11 +21,3 @@ jobs:
       - run: cargo clippy --locked --all-targets -- -D warnings
       # Expected output was recorded with cspell; Node.js of the runner is used for reporters.
       - run: cargo test --locked
-  windows:
-    # Not supported yet: this job shows what is missing.
-    runs-on: windows-latest
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@v7
-      - run: rustup toolchain install stable --profile minimal && rustup default stable
-      - run: cargo test --locked --no-fail-fast

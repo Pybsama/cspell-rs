@@ -179,6 +179,7 @@ These limits keep a project from blocking the program:
 - A glob with more than 10,000 characters or 50 nested brackets matches nothing.
 - Packed files (`.gz`, and packages in `.zip` files of Yarn) may have 50 MB when unpacked, and compiled lists of flagged words 5 million nodes.
 - Configuration and dictionaries have to be regular files, not devices or pipes.
+- On Windows, a project cannot name files of other computers (`\\host\share`), because Windows would send them the name of the user and a proof of the password. Such paths work once you give one yourself, as an argument or as the current folder.
 - In a terminal, control codes in file names and texts are replaced. Output to files and pipes is not changed.
 
 The configuration can name two files to write: the cache and the report. Both have to be inside the project (the Git repository, or the root folder), and a file with other content is never replaced. `init` does not follow a link of the project to a file outside of it. `--cache-location` on the command line can be anywhere. Do not restore a cache from people you do not trust: like the cache of cspell, it can say that a file has no problems.
@@ -190,9 +191,8 @@ In VS Code, `cspell-rs.path` from the settings of a project is only used in trus
 ## Not supported
 
 - The settings `plugins` and `parser`, which are programs; a message says so.
-- Windows. The program builds there, but does not handle paths such as `C:\a` yet.
 
-Tested on macOS and Linux. The output for the repositories above is the same as from cspell on macOS (Apple Silicon) and Linux (arm64).
+Tested on macOS, Linux and Windows. The output for the repositories above is the same as from cspell on macOS (Apple Silicon) and Linux (arm64). On Windows, both programs were compared on three of them (vue, flask, gin): 5,109 lines and their JSON reports, no line is different.
 
 ## Development
 
@@ -211,6 +211,8 @@ Record the expected output again with the real cspell:
 ```bash
 CSPELL=/path/to/node_modules/cspell/bin.mjs cargo test --test compat
 ```
+
+`tests/expected-windows` holds the output that is different on Windows. The workflow `Record cspell on Windows` makes it again; it also compares both programs on real projects there.
 
 Update the bundled dictionaries and default settings:
 
@@ -239,6 +241,7 @@ node tools/licences.mjs > THIRD-PARTY.txt
 | `src/js_parse.rs`, `src/js.rs` | reading JavaScript configuration without running it |
 | `src/node.rs` | Node.js for `--allow-js` |
 | `src/transform.rs` | substitutions, soft word breaks |
+| `src/paths.rs` | paths on Windows |
 | `src/pnp.rs` | packages of Yarn Plug'n'Play |
 | `src/lint.rs`, `src/commands.rs`, `src/setup.rs` | the commands |
 | `src/lsp.rs`, `src/edit.rs` | language server, changes of configuration files |

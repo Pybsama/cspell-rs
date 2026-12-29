@@ -2,9 +2,6 @@ name: Record cspell on Windows
 # Makes tests/expected-windows with the real cspell; download the artifact and commit it.
 on:
   workflow_dispatch:
-  push:
-    branches: [windows]
-    paths: [.github/workflows/record.yml, tests/cspell/**, tests/cases.txt, tests/fixtures/**, tests/compat.rs]
 permissions:
   contents: read
 jobs:
