@@ -1,4 +1,5 @@
 //! Finds, reads and merges configuration files.
+use crate::paths::{self, PathText};
 use crate::bundled::DEFAULT_SETTINGS;
 use crate::glob::CWD;
 use crate::pnp::{Packages, is_file};
@@ -248,7 +249,7 @@ pub fn basic_settings() -> Settings {
 /// Settings of the user for all projects, see `cspell link`: the folders to look in, the first one is for writing.
 pub fn global_places() -> Vec<PathBuf> {
     let var = |name: &str| std::env::var_os(name).filter(|v| !v.is_empty()).map(PathBuf::from);
-    let home = var(if cfg!(windows) { "USERPROFILE" } else { "HOME" });
+    let home = paths::home();
     let config = var("XDG_CONFIG_HOME").or_else(|| home.as_ref().map(|h| h.join(".config")));
     let own = if cfg!(windows) {
         var("APPDATA").map(|d| d.join("cspell").join("Config"))
@@ -336,7 +337,7 @@ impl Loader {
     /// Path below the current folder, as shown in messages.
     fn short(&self, path: &Path) -> String {
         {
-            let near = crate::glob::relative(&format!("{}/", self.cwd.display()), &path.to_string_lossy());
+            let near = crate::glob::relative(&crate::glob::dir(&self.cwd.text(), "/"), &path.text());
             if near.starts_with("..") { near } else { format!("./{near}") }
         }
     }
@@ -355,7 +356,7 @@ impl Loader {
                 let main = [main.to_owned(), format!("{main}.js"), format!("{main}/index.js")].map(|f| file(&Value::String(f)));
                 [exported(&pkg["exports"]), exported(&pkg["exports"]["."])].into_iter().chain(main).collect()
             } else {
-                vec![Some(p.join(rest)), exported(&pkg["exports"][format!("./{rest}")]), Some(p.join(format!("{rest}.js")))]
+                vec![Some(crate::glob::normalize(&p.join(rest))), exported(&pkg["exports"][format!("./{rest}")]), Some(crate::glob::normalize(&p.join(format!("{rest}.js"))))]
             };
             options.into_iter().flatten().find(|f| is_file(f))
         })
@@ -363,7 +364,7 @@ impl Loader {
 
     /// Whether `name` can be imported by the configuration file `from` as a package.
     pub fn has_package(&self, name: &str, from: &Path) -> bool {
-        !name.starts_with(['.', '/', '~']) && (is_bundled_package(name) || self.resolve_package(name, from).is_some())
+        !name.starts_with(['.', '~']) && !paths::is_absolute(name) && (is_bundled_package(name) || self.resolve_package(name, from).is_some())
     }
 
     /// Own settings of a file.
@@ -376,7 +377,7 @@ impl Loader {
         if is_file(&path) {
             return Ok(Some(path));
         }
-        if !name.starts_with(['.', '/', '~']) {
+        if !name.starts_with(['.', '~']) && !paths::is_absolute(name) {
             if is_bundled_package(name) {
                 return Ok(None);
             }
@@ -411,12 +412,12 @@ impl Loader {
         let reason = if error.to_string().starts_with(SCRIPT) {
             error.to_string()
         } else if is_file(file) {
-            format!("Unable to parse file://{}\n  {error}", file.display())
+            format!("Unable to parse file://{}\n  {error}", paths::in_address(&file.text()))
         } else {
             let name = file.strip_prefix(&self.cwd).unwrap_or(file);
-            format!("Failed to resolve configuration file: \"{}\" referenced from \"./\"", name.display())
+            format!("Failed to resolve configuration file: \"{}\" referenced from \"./\"", name.show())
         };
-        format!("Error: Failed to read config file: \"{}\"\n  {reason}", file.display())
+        format!("Error: Failed to read config file: \"{}\"\n  {reason}", file.show())
     }
 
     fn read(&mut self, file: &Path) -> Result<Settings> {
@@ -474,11 +475,11 @@ impl Loader {
         let no_version = version.is_null() || version.as_str() == Some("");
         match v["globRoot"].as_str() {
             Some(r) if r.starts_with("${cwd}") => r.to_owned(),
-            Some(r) => resolve_path(r, dir).to_string_lossy().into_owned(),
+            Some(r) => resolve_path(r, dir).text().into_owned(),
             None if is_first || no_version && (self.glob_root.is_some() || file.parent().is_some_and(|d| d.ends_with(".vscode"))) => {
                 self.glob_root.clone().unwrap_or_else(|| CWD.to_owned())
             }
-            None => dir.to_string_lossy().into_owned(),
+            None => dir.text().into_owned(),
         }
     }
 }

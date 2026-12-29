@@ -1,4 +1,5 @@
 //! Glob matching with the rules of `cspell-glob` and the syntax of picomatch.
+use crate::paths::{self, PathText};
 use rustc_hash::FxHashSet;
 use std::cell::{Cell, RefCell};
 use std::path::{Component, Path, PathBuf};
@@ -21,17 +22,18 @@ impl PartialEq for GlobDef {
 
 // ---------------------------------------------------------------- paths
 
-/// Resolves `.` and `..` without touching the disk.
+/// Resolves `.` and `..` without touching the disk. Paths to other computers have to be allowed.
 pub fn normalize(path: &Path) -> PathBuf {
     let mut out = PathBuf::new();
     for c in path.components() {
         match c {
             Component::CurDir => {}
             Component::ParentDir => {
-                if !out.pop() {
+                if !out.pop() && !out.has_root() {
                     out.push("..");
                 }
             }
+            Component::Prefix(p) => out.extend(paths::prefix(p.kind(), p.as_os_str())),
             c => out.push(c),
         }
     }
@@ -40,7 +42,7 @@ pub fn normalize(path: &Path) -> PathBuf {
 
 /// Absolute folder with a trailing slash.
 pub fn dir(path: &str, base: &str) -> String {
-    let p = normalize(&Path::new(base).join(path)).to_string_lossy().into_owned();
+    let p = normalize(&Path::new(base).join(path)).text().into_owned();
     if p.ends_with('/') { p } else { p + "/" }
 }
 
@@ -52,6 +54,10 @@ pub fn relative(from: &str, to: &str) -> String {
     let a: Vec<&str> = from.trim_end_matches('/').split('/').collect();
     let b: Vec<&str> = to.split('/').collect();
     let same = a.iter().zip(&b).take_while(|(x, y)| x == y).count();
+    // Another drive.
+    if same == 0 && !to.starts_with('/') && paths::is_absolute(to) {
+        return to.to_owned();
+    }
     "../".repeat(a.len() - same) + &b[same.min(b.len())..].join("/")
 }
 
@@ -76,7 +82,7 @@ pub fn percent_decode(text: &str) -> Option<String> {
 }
 
 fn is_nested(rel: &str) -> bool {
-    !(rel == ".." || rel.starts_with("../") || rel.starts_with('/'))
+    !(rel == ".." || rel.starts_with("../") || paths::is_absolute(rel))
 }
 
 // ---------------------------------------------------------------- pattern syntax
@@ -613,8 +619,9 @@ fn place_cwd(mut g: Rooted) -> Rooted {
 
 /// `fileOrGlobToGlob` for text.
 pub fn from_text(glob: &str, root: &str) -> Rooted {
+    let glob = &*paths::slashes(glob);
     let global = is_global(glob);
-    let (path, rest) = if glob.starts_with('/') { split_glob(glob) } else { split_glob_rel(glob) };
+    let (path, rest) = if paths::is_absolute(glob) { split_glob(glob) } else { split_glob_rel(glob) };
     place_cwd(Rooted { glob: rest, root: dir(path.as_deref().unwrap_or("./"), root), global })
 }
 

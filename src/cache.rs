@@ -1,4 +1,5 @@
 //! Results of earlier runs. A result is used again while the file, its configuration, its dictionaries and the options are the same.
+use crate::paths::PathText;
 use crate::check::{FileConfig, Problem, surroundings};
 use crate::config::read_file;
 use crate::dict::Suggestion;
@@ -58,7 +59,7 @@ impl Cache {
         if file.is_dir() {
             file.push(".cspellcache");
         }
-        let base = crate::glob::dir(&file.parent().unwrap_or(Path::new("/")).to_string_lossy(), "/");
+        let base = crate::glob::dir(&file.parent().unwrap_or(Path::new("/")).text(), "/");
         // Builds of the same version can differ.
         let program = std::env::current_exe().and_then(|p| p.metadata()).map_or(0, |m| m.len());
         let options = format!("{} {program} {metadata} {} {options}", env!("CARGO_PKG_VERSION"), relative(&base, root));
@@ -74,7 +75,7 @@ impl Cache {
     }
 
     fn name(&self, path: &Path) -> String {
-        relative(&self.base, &path.to_string_lossy())
+        relative(&self.base, &path.text())
     }
 
     /// Key of a configuration: the files it was read from, its dictionaries and the folders of its globs.

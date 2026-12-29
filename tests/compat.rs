@@ -76,7 +76,7 @@ fn same_output_as_cspell() {
         fs::create_dir_all(dir.join(repo).join(".git")).unwrap();
     }
     link_folder("link_target", dir.join("git/linkdir")).unwrap();
-    link_file("src/ok.txt", dir.join("git/linkfile.txt")).unwrap();
+    link_file(if cfg!(windows) { r"src\ok.txt" } else { "src/ok.txt" }, dir.join("git/linkfile.txt")).unwrap();
 
     let real = std::env::var("CSPELL").ok();
     if let Some(modules) = real.as_ref().and_then(|p| Path::new(p).parent()?.parent()) {

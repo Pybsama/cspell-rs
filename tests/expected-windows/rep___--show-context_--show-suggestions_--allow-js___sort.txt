@@ -1,0 +1,46 @@
+	 Suggestions: [hello*, halo, held, hell, helm]
+	 Suggestions: [receive*, relieve, received, receiver, receives]
+	 Suggestions: [the*, hate, hae, hee, hie]
+	 Suggestions: [the*, hate, hae, hee, hie]
+	 Suggestions: [the*, hate, hae, hee, hie]
+	 Suggestions: [the*, hate, hae, hee, hie]
+	 Suggestions: [world*, World, wold, word, worlds]
+a.txt:1:1       - Unknown word (helo)       -- helo wrold
+a.txt:1:6       - Unknown word (wrold)      -- helo wrold
+a.txt:2:5       - Forbidden word (hte)        -- the hte recieve
+a.txt:2:9       - Unknown word (recieve)    -- the hte recieve
+cspell.json:1:84      - Forbidden word (hte)        -- errorcode"],"flagWords":["hte->the"]}
+get [{"x":1},{"relative":true,"mustFindFiles":true,"issues":true,"progress":true,"summary":true,"exitCode":true,"color":false,"showContext":true,"showSuggestions":true,"console":"[console]"}]
+issue [{"text":"helo","offset":0,"line":{"text":"helo wrold\n","offset":0},"length":4,"hasPreferredSuggestions":true,"hasSimpleSuggestions":true,"isFlagged":false,"isFound":false,"suggestions":["hello","halo","held","hell","helm"],"suggestionsEx":[{"word":"hello","isPreferred":true},{"word":"halo"},{"word":"held"},{"word":"hell"},{"word":"helm"}],"row":1,"col":1,"uri":"file://<DIR>/rep/a.txt","context":{"text":"helo wrold","offset":0}},{}]
+issue [{"text":"hte","offset":127,"line":{"text":"{\"reporters\":[[\"./all.mjs\",{\"features\":{\"unknownWords\":true,\"issueType\":true}}]],\"unknownWords\":\"report-flagged\",\"flagWords\":[\"hte->the\"]}\n","offset":0},"length":3,"hasPreferredSuggestions":true,"hasSimpleSuggestions":true,"isFlagged":true,"suggestions":["the","hate","hae","hee","hie"],"suggestionsEx":[{"word":"the","isPreferred":true},{"word":"hate"},{"word":"hae"},{"word":"hee"},{"word":"hie"}],"row":1,"col":128,"uri":"file://<DIR>/rep/sub/cspell.json","context":{"text":"flagged\",\"flagWords\":[\"hte->the\"]}","offset":104}},{"unknownWords":"report-flagged"}]
+issue [{"text":"hte","offset":15,"line":{"text":"the hte recieve\n","offset":11},"length":3,"hasPreferredSuggestions":true,"hasSimpleSuggestions":true,"isFlagged":true,"suggestions":["the","hate","hae","hee","hie"],"suggestionsEx":[{"word":"the","isPreferred":true},{"word":"hate"},{"word":"hae"},{"word":"hee"},{"word":"hie"}],"row":2,"col":5,"uri":"file://<DIR>/rep/a.txt","context":{"text":"the hte recieve","offset":11}},{}]
+issue [{"text":"hte","offset":15,"line":{"text":"the hte recieve\n","offset":11},"length":3,"hasPreferredSuggestions":true,"hasSimpleSuggestions":true,"isFlagged":true,"suggestions":["the","hate","hae","hee","hie"],"suggestionsEx":[{"word":"the","isPreferred":true},{"word":"hate"},{"word":"hae"},{"word":"hee"},{"word":"hie"}],"row":2,"col":5,"uri":"file://<DIR>/rep/sub/a.txt","context":{"text":"the hte recieve","offset":11}},{"unknownWords":"report-flagged"}]
+issue [{"text":"hte","offset":83,"line":{"text":"{\"reporters\":[\"default\",[\"./all.mjs\",{\"x\":1}]],\"words\":[\"errorcode\"],\"flagWords\":[\"hte->the\"]}\n","offset":0},"length":3,"hasPreferredSuggestions":true,"hasSimpleSuggestions":true,"isFlagged":true,"suggestions":["the","hate","hae","hee","hie"],"suggestionsEx":[{"word":"the","isPreferred":true},{"word":"hate"},{"word":"hae"},{"word":"hee"},{"word":"hie"}],"row":1,"col":84,"uri":"file://<DIR>/rep/cspell.json","context":{"text":"errorcode\"],\"flagWords\":[\"hte->the\"]}","offset":57}},{}]
+issue [{"text":"recieve","offset":19,"line":{"text":"the hte recieve\n","offset":11},"length":7,"hasPreferredSuggestions":true,"hasSimpleSuggestions":true,"isFlagged":false,"isFound":false,"suggestions":["receive","relieve","received","receiver","receives"],"suggestionsEx":[{"word":"receive","isPreferred":true},{"word":"relieve"},{"word":"received"},{"word":"receiver"},{"word":"receives"}],"row":2,"col":9,"uri":"file://<DIR>/rep/a.txt","context":{"text":"the hte recieve","offset":11}},{}]
+issue [{"text":"wrold","offset":5,"line":{"text":"helo wrold\n","offset":0},"length":5,"hasPreferredSuggestions":true,"hasSimpleSuggestions":true,"isFlagged":false,"isFound":false,"suggestions":["world","World","wold","word","worlds"],"suggestionsEx":[{"word":"world","isPreferred":true},{"word":"World"},{"word":"wold"},{"word":"word"},{"word":"worlds"}],"row":1,"col":6,"uri":"file://<DIR>/rep/a.txt","context":{"text":"helo wrold","offset":0}},{}]
+progress [{"type":"ProgressFileBegin","fileNum":1,"fileCount":7,"filename":"<DIR>\\rep\\a.txt"}]
+progress [{"type":"ProgressFileBegin","fileNum":2,"fileCount":7,"filename":"<DIR>\\rep\\all.mjs"}]
+progress [{"type":"ProgressFileBegin","fileNum":3,"fileCount":7,"filename":"<DIR>\\rep\\b.txt"}]
+progress [{"type":"ProgressFileBegin","fileNum":4,"fileCount":7,"filename":"<DIR>\\rep\\cspell.json"}]
+progress [{"type":"ProgressFileBegin","fileNum":5,"fileCount":7,"filename":"<DIR>\\rep\\sub\\a.txt"}]
+progress [{"type":"ProgressFileBegin","fileNum":6,"fileCount":7,"filename":"<DIR>\\rep\\sub\\all.mjs"}]
+progress [{"type":"ProgressFileBegin","fileNum":7,"fileCount":7,"filename":"<DIR>\\rep\\sub\\cspell.json"}]
+progress [{"type":"ProgressFileComplete","fileNum":1,"fileCount":7,"filename":"<DIR>\\rep\\a.txt","processed":true,"numErrors":4}]
+progress [{"type":"ProgressFileComplete","fileNum":2,"fileCount":7,"filename":"<DIR>\\rep\\all.mjs","processed":true,"numErrors":0}]
+progress [{"type":"ProgressFileComplete","fileNum":3,"fileCount":7,"filename":"<DIR>\\rep\\b.txt","processed":true,"numErrors":0}]
+progress [{"type":"ProgressFileComplete","fileNum":4,"fileCount":7,"filename":"<DIR>\\rep\\cspell.json","processed":true,"numErrors":1}]
+progress [{"type":"ProgressFileComplete","fileNum":5,"fileCount":7,"filename":"<DIR>\\rep\\sub\\a.txt","processed":true,"numErrors":1}]
+progress [{"type":"ProgressFileComplete","fileNum":6,"fileCount":7,"filename":"<DIR>\\rep\\sub\\all.mjs","processed":true,"numErrors":0}]
+progress [{"type":"ProgressFileComplete","fileNum":7,"fileCount":7,"filename":"<DIR>\\rep\\sub\\cspell.json","processed":true,"numErrors":1}]
+result [{"files":7,"filesWithIssues":{"set":["a.txt","cspell.json","sub/a.txt","sub/cspell.json"]},"issues":7,"errors":0,"cachedFiles":0,"skippedFiles":0}]
+sub/a.txt:2:5       - Forbidden word (hte)        -- the hte recieve
+sub/cspell.json:1:128     - Forbidden word (hte)        -- flagged","flagWords":["hte->the"]}
+--- exit code 0
+1/7 a.txt T X
+2/7 all.mjs T
+3/7 b.txt T
+4/7 cspell.json T X
+5/7 sub/a.txt T X
+6/7 sub/all.mjs T
+7/7 sub/cspell.json T X
+CSpell: Files checked: 7, Issues found: 7 in 4 files.

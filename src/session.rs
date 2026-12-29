@@ -1,4 +1,5 @@
 //! What the command line and the editor share: configuration of each folder, and the check of one file.
+use crate::paths::{self, PathText};
 use crate::check::{Checker, FileConfig, Prepared, Problem};
 use crate::config::{self, Loader};
 use crate::files::stdin_path;
@@ -51,8 +52,7 @@ impl Session {
     pub fn new(root: &str, cwd: &str, setup: Setup) -> Session {
         let Setup { glob_root, named, mut stops, extra } = setup;
         let mut loader = Loader::new(glob_root, cwd);
-        let bare = root.trim_end_matches('/');
-        let root_path = PathBuf::from(if bare.is_empty() { "/" } else { bare });
+        let root_path = PathBuf::from(paths::bare(root));
         let mut main = Settings::default();
         let mut found = false;
         let mut used = vec![];
@@ -227,8 +227,9 @@ impl Linter {
     }
 
     fn check_into(&self, path: &Path, config: &FileConfig, input: Input, r: &mut FileResult) {
-        let full = path.to_string_lossy();
+        let full = path.text();
         let name = stdin_path(&full).unwrap_or(&full);
+        let shown = paths::native(name);
         let mut skip = |reason: &str| r.reason = Some(reason.to_owned());
         let mut ids = filetypes::language_ids(name);
         let maybe_binary = ids.is_empty() && self.checker.language_id.is_none();
@@ -252,7 +253,7 @@ impl Linter {
         }
         r.config_errors = base.0.errors.clone();
         if let Some(e) = config.settings.errors.first() {
-            r.errors.push(format!("Failed to process \"{name}\" {e}"));
+            r.errors.push(format!("Failed to process \"{shown}\" {e}"));
             r.config_errors.splice(0..0, config.settings.errors.iter().map(|e| format!("Configuration {e}")));
             return;
         }
@@ -260,7 +261,7 @@ impl Linter {
             (Some(n), _) => Some(n),
             (None, Some(text)) => match parse_size(text) {
                 Ok(n) => Some(n),
-                Err(e) => return r.errors.push(format!("Failed to process \"{name}\" Error: {e}")),
+                Err(e) => return r.errors.push(format!("Failed to process \"{shown}\" Error: {e}")),
             },
             _ => None,
         };
@@ -281,16 +282,16 @@ impl Linter {
                     Err(_) if path.is_dir() => return,
                     Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
                         if self.must_find_files {
-                            r.errors.push(format!("Linter: File not found: \"{name}\""));
+                            r.errors.push(format!("Linter: File not found: \"{shown}\""));
                         }
                         return;
                     }
-                    Err(e) => return r.errors.push(format!("Linter: Failed to read \"{name}\": {e}")),
+                    Err(e) => return r.errors.push(format!("Linter: Failed to read \"{shown}\": {e}")),
                 };
                 r.hash = self.hash.map(|f| f(&bytes));
                 read = match config::decode(bytes) {
                     Ok(t) => t,
-                    Err(e) => return r.errors.push(format!("Linter: Failed to read \"{name}\": {e}")),
+                    Err(e) => return r.errors.push(format!("Linter: Failed to read \"{shown}\": {e}")),
                 };
                 &read
             }
@@ -305,7 +306,7 @@ impl Linter {
         let (problems, prepared) = self.checker.check(config, &base, text, self.context);
         if let Some(e) = &prepared.failure {
             r.processed = false;
-            return r.errors.push(format!("Failed to process \"{name}\" Error: {e}"));
+            return r.errors.push(format!("Failed to process \"{shown}\" Error: {e}"));
         }
         r.problems = problems;
         r.validate_directives = self.validate_directives.or(prepared.validate_directives);

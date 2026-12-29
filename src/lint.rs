@@ -1,4 +1,5 @@
 //! Checks files and prints what is wrong with them.
+use crate::paths::{self, PathText};
 use crate::cache::{self, Cache, Entry};
 use crate::check::{Checker, FileConfig};
 use crate::cli::{Lint, either};
@@ -48,7 +49,7 @@ impl Run {
             let forced = self.cli.force_check;
             let result = FileResult {
                 reason: (forced || self.cli.verbose > 0).then(|| REASON.to_owned()),
-                errors: if forced { vec![format!("Linter: File {REASON}: \"{}\"", path.display())] } else { vec![] },
+                errors: if forced { vec![format!("Linter: File {REASON}: \"{}\"", path.show())] } else { vec![] },
                 ..Default::default()
             };
             return Done { result, ms: ms(), entry: None };
@@ -204,7 +205,7 @@ fn open_cache(cli: &Lint, main: &Settings, root: &str, options: &str) -> Result<
     }
     let file = match (&cli.cache_location, &setting.location) {
         (Some(given), _) => glob::normalize(&Path::new(root).join(given)),
-        (None, Some(path)) => report::inside(path, Path::new(root)).map_err(|e| anyhow::anyhow!("No cache: {e}: \"{}\". Use --cache-location to allow it.", path.display()))?,
+        (None, Some(path)) => report::inside(path, Path::new(root)).map_err(|e| anyhow::anyhow!("No cache: {e}: \"{}\". Use --cache-location to allow it.", path.show()))?,
         (None, None) => Path::new(root).join(".cspellcache"),
     };
     let metadata = cli.cache_strategy.as_ref().map_or(setting.metadata == Some(true), |s| s == "metadata");
@@ -212,16 +213,18 @@ fn open_cache(cli: &Lint, main: &Settings, root: &str, options: &str) -> Result<
 }
 
 /// Name in progress lines, name in the list of problems and name in the report.
-fn names<'a>(full: &'a str, root: &str, relative: bool) -> (&'a str, &'a str, &'a str) {
+fn names(full: &str, root: &str, relative: bool) -> (String, String, String) {
     let Some(path) = files::stdin_path(full) else {
-        let name = full.strip_prefix(root).unwrap_or(full);
-        return (name, if relative { name } else { full }, name);
+        let name = full.strip_prefix(root).map_or_else(|| paths::native(full), str::to_owned);
+        return (name.clone(), if relative { name.clone() } else { paths::native(full) }, name);
     };
-    match path.strip_prefix(root).unwrap_or(path) {
+    let (a, b, c) = match path.strip_prefix(root).unwrap_or(path) {
         "/" => ("", "stdin", ""),
         "" => ("stdin", "stdin", "/"),
-        name => (name, if relative { name } else { full }, name),
-    }
+        name if relative => (name, name, name),
+        name => return (name.to_owned(), format!("stdin://{}", paths::in_address(path)), name.to_owned()),
+    };
+    (a.to_owned(), b.to_owned(), c.to_owned())
 }
 
 /// Files of `--file` and `--file-list`, and how many were left out because they do not exist.
@@ -292,7 +295,7 @@ fn header(cli: &Lint, session: &Session, globs: &[Vec<String>; 2]) -> String {
 
 /// Path as seen from a folder, if it is inside.
 fn shown_path(path: &Path, folder: &str) -> String {
-    path.strip_prefix(folder).unwrap_or(path).to_string_lossy().into_owned()
+    path.strip_prefix(folder).unwrap_or(path).text().into_owned()
 }
 
 /// What `-vv` says about a checked file.
@@ -330,7 +333,7 @@ pub fn run(cli: Lint) -> Result<ExitCode> {
         }
     }
     let max_file_size = cli.max_file_size.as_deref().map(parse_size).transpose().map_err(|e| anyhow::anyhow!("error: invalid option value for --max-file-size: {e}"))?;
-    let cwd = std::env::current_dir()?.to_string_lossy().into_owned();
+    let cwd = paths::cwd()?;
     let root = glob::dir(cli.root.as_deref().unwrap_or("."), &cwd);
     if !Path::new(&root).is_dir() {
         bail!("The --root path must be an existing folder.");
@@ -343,7 +346,7 @@ pub fn run(cli: Lint) -> Result<ExitCode> {
     let template = issue_template(&cli, paint)?;
 
     // Settings of the whole run.
-    let glob_root = cli.root.as_ref().map(|_| root.trim_end_matches('/').to_owned()).or_else(|| std::env::var("CSPELL_GLOB_ROOT").ok()).filter(|r| !r.is_empty());
+    let glob_root = cli.root.as_ref().map(|_| paths::bare(&root).to_owned()).or_else(|| std::env::var("CSPELL_GLOB_ROOT").ok()).filter(|r| !r.is_empty());
     crate::node::allow(cli.common.allow_js);
     let setup = Setup {
         glob_root,
@@ -462,7 +465,7 @@ pub fn run(cli: Lint) -> Result<ExitCode> {
     }
 
     // Texts from standard input use the main configuration.
-    let folder_of = |f: &'_ Path| -> Option<PathBuf> { files::stdin_path(&f.to_string_lossy()).is_none().then(|| f.parent().unwrap_or(Path::new("/")).to_owned()) };
+    let folder_of = |f: &'_ Path| -> Option<PathBuf> { files::stdin_path(&f.text()).is_none().then(|| f.parent().unwrap_or(Path::new("/")).to_owned()) };
     let mut by_folder: FxHashMap<Option<PathBuf>, usize> = FxHashMap::default();
     for f in &selection.files {
         let folder = folder_of(f);
@@ -536,7 +539,7 @@ pub fn run(cli: Lint) -> Result<ExitCode> {
             busy += ms;
             skipped += !r.processed as usize;
             cached += r.cached as usize;
-            let full = path.to_string_lossy();
+            let full = path.text();
             let (name, shown, report_name) = names(&full, &root, !cli.no_relative);
             if cache_in_use && files::stdin_path(&full).is_none() {
                 seen.push((path.clone(), r.cached, entry));
@@ -593,7 +596,7 @@ pub fn run(cli: Lint) -> Result<ExitCode> {
                     1000.0.. => paint.yellow(&time),
                     _ => paint.white(&time),
                 };
-                write!(console.err, "{done:>digits$}/{shown_total} {} {time}{state}{}", paint.gray(name), paint.red(if bad { " X" } else { "" }))?;
+                write!(console.err, "{done:>digits$}/{shown_total} {} {time}{state}{}", paint.gray(&name), paint.red(if bad { " X" } else { "" }))?;
                 if rewind && !bad && !is_slow(ms) {
                     console.err.flush()?;
                     console.err.get_mut().rewind()?;
@@ -608,7 +611,7 @@ pub fn run(cli: Lint) -> Result<ExitCode> {
                 for p in r.problems.iter().filter(|p| p.reported) {
                     if !cli.unique || unique.insert(p.text.clone()) {
                         width = f64::max(width * 0.999, uni::len16(&p.text) as f64).max(10.0);
-                        let place = Place { name: shown, uri: &uri, width: width.ceil() as usize };
+                        let place = Place { name: &shown, uri: &uri, width: width.ceil() as usize };
                         let suggestions = if p.directive || cli.show_suggestions { &p.suggestions } else { &p.fixes };
                         writeln!(console.out, "{}", template.show(p, &place, suggestions))?;
                     }
@@ -706,7 +709,7 @@ pub fn run(cli: Lint) -> Result<ExitCode> {
 /// Without arguments, cspell checks the `files` of the configuration.
 fn has_files_setting(root: &str) -> bool {
     let mut loader = config::Loader::new(None, root);
-    let dir = Path::new(root.trim_end_matches('/'));
+    let dir = Path::new(paths::bare(root));
     loader.search(dir, &[]).is_some_and(|f| !loader.load(&f).files.is_empty())
 }
 

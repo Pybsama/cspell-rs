@@ -1,4 +1,5 @@
 //! Works out the settings of a file and checks it.
+use crate::paths::PathText;
 use crate::bundled;
 use crate::config::{decode, gunzip, read_file};
 use crate::dict::{Collection, Dict, DictOptions, Hit, Suggestion, Typos, WordList, find_bundled, word_list_from_text};
@@ -239,12 +240,12 @@ fn load_dict(def: &DictDef, no_suggest: Option<bool>) -> Loaded {
         }
         Source::File(path) => {
             static COMPILED: LazyLock<regex::Regex> = LazyLock::new(|| regex::Regex::new(r"(?i)\.b?trie(?-u:\b)").unwrap());
-            let failed = |e: &dyn std::fmt::Display| format!("Error: failed to load '{}': {e}", path.display());
+            let failed = |e: &dyn std::fmt::Display| format!("Error: failed to load '{}': {e}", path.show());
             let io = |e: std::io::Error| match e.kind() {
-                std::io::ErrorKind::NotFound => format!("Error: ENOENT: no such file or directory, open '{}'", path.display()),
+                std::io::ErrorKind::NotFound => format!("Error: ENOENT: no such file or directory, open '{}'", path.show()),
                 _ => failed(&e),
             };
-            if COMPILED.is_match(&path.to_string_lossy()) || def.file_type == 'T' {
+            if COMPILED.is_match(&path.text()) || def.file_type == 'T' {
                 let bytes = read_file(path).and_then(gunzip).map_err(io)?;
                 let trie = Trie::decode(&bytes).map_err(|e| format!("Error: {e}"))?;
                 let list = || trie.words().map_err(|e| format!("Error: {e}"));

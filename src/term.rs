@@ -266,6 +266,28 @@ pub fn table(header: &[&str], rows: &[Vec<Cell>], total: usize, limits: &[Option
     out
 }
 
+/// Older consoles of Windows show codes for colors as text until they are told not to.
+#[cfg(windows)]
+pub fn enable_codes() {
+    use std::ffi::c_void;
+    unsafe extern "system" {
+        fn GetStdHandle(kind: u32) -> *mut c_void;
+        fn GetConsoleMode(handle: *mut c_void, mode: *mut u32) -> i32;
+        fn SetConsoleMode(handle: *mut c_void, mode: u32) -> i32;
+    }
+    // Output and errors.
+    for kind in [-11i32 as u32, -12i32 as u32] {
+        let mut mode = 0;
+        // SAFETY: these functions check the handle, and `mode` lives until they return.
+        unsafe {
+            let handle = GetStdHandle(kind);
+            if GetConsoleMode(handle, &mut mode) != 0 {
+                SetConsoleMode(handle, mode | 4);
+            }
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

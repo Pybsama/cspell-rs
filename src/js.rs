@@ -1,6 +1,7 @@
 //! Reads configuration files written in JavaScript or TypeScript without running them: a small
 //! interpreter knows what such files commonly use, and gives up on everything else. It can read
 //! files, as `import` in any configuration can, but it cannot write, start programs or use the network.
+use crate::paths::{self, PathText};
 use crate::config::read_plain;
 use crate::glob::normalize;
 use crate::js_parse::{self, Expr, Func, Item, Name, Pattern, Pos, Prop, Stmt};
@@ -71,7 +72,7 @@ fn text(s: &str) -> V {
 
 fn url(path: &Path) -> String {
     let mut out = String::from("file://");
-    for c in path.to_string_lossy().chars() {
+    for c in crate::paths::in_address(&path.text()).chars() {
         match c {
             '%' => out += "%25",
             ' ' => out += "%20",
@@ -84,7 +85,7 @@ fn url(path: &Path) -> String {
 }
 
 fn from_url(text: &str) -> Option<String> {
-    crate::glob::percent_decode(text.strip_prefix("file://")?)
+    crate::glob::percent_decode(text.strip_prefix("file://")?).map(|p| paths::from_address(&p).to_owned())
 }
 
 fn number_text(n: f64) -> String {
@@ -298,8 +299,10 @@ impl Machine<'_> {
         let plain = of.strip_prefix("node:").unwrap_or(of);
         let here = self.file.clone();
         let known = match plain {
-            "path" | "path/posix" if key == "default" || key == "posix" => return Ok(V::Native("path".into())),
-            "path" | "path/posix" if key == "sep" => return Ok(text("/")),
+            "path" | "path/posix" if key == "default" => return Ok(V::Native(plain.into())),
+            "path" | "path/posix" if key == "posix" => return Ok(V::Native("path/posix".into())),
+            "path" if key == "sep" => return Ok(text(std::path::MAIN_SEPARATOR_STR)),
+            "path/posix" if key == "sep" => return Ok(text("/")),
             "path" | "path/posix" => PATH.contains(&key),
             "fs" if key == "promises" || key == "default" => return Ok(V::Native("fs".into())),
             "fs/promises" if key == "default" => return Ok(V::Native("fs".into())),
@@ -313,8 +316,8 @@ impl Machine<'_> {
             "process" => key == "cwd",
             "process.env" => return Ok(std::env::var(key).map_or(V::Undefined, |v| text(&v))),
             "import.meta" if key == "url" => return Ok(text(&url(&here))),
-            "import.meta" if key == "filename" => return Ok(text(&here.to_string_lossy())),
-            "import.meta" if key == "dirname" => return Ok(text(&self.dir().to_string_lossy())),
+            "import.meta" if key == "filename" => return Ok(text(&here.show())),
+            "import.meta" if key == "dirname" => return Ok(text(&self.dir().show())),
             "import.meta" => key == "resolve",
             "require" => key == "resolve",
             "Object" => OBJECT.contains(&key),
@@ -337,7 +340,7 @@ impl Machine<'_> {
     fn path(&mut self, v: Option<&V>) -> Result<PathBuf> {
         match v {
             Some(V::Url(u)) => match from_url(u) {
-                Some(p) => Ok(p.into()),
+                Some(p) => Ok(normalize(Path::new(&p))),
                 None => self.fail("an address of the internet"),
             },
             // The folder that Node.js would run in is the current one.
@@ -347,7 +350,7 @@ impl Machine<'_> {
     }
 
     fn read(&mut self, path: &Path) -> Result<String> {
-        let out = read_plain(path).map_err(|e| anyhow!("Cannot read \"{}\": {e}", path.display()))?;
+        let out = read_plain(path).map_err(|e| anyhow!("Cannot read \"{}\": {e}", path.show()))?;
         self.work(out.len() / 16)?;
         self.files.push(path.to_owned());
         Ok(out)
@@ -366,14 +369,14 @@ impl Machine<'_> {
     fn locate(&self, name: &str) -> Result<PathBuf> {
         let from = self.file.clone();
         if let Some(p) = from_url(name) {
-            return Ok(p.into());
+            return Ok(normalize(Path::new(&p)));
         }
-        if !name.starts_with(['.', '/']) {
+        if !name.starts_with('.') && !paths::is_absolute(name) {
             return (self.resolve)(name, &from).ok_or_else(|| anyhow!("Cannot find package \"{name}\""));
         }
         let path = normalize(&self.dir().join(name));
         let mut options = vec![path.clone()];
-        let add = |e: &str| PathBuf::from(format!("{}{e}", path.display()));
+        let add = |e: &str| PathBuf::from(format!("{}{e}", path.text()));
         options.extend([".js", ".json", ".cjs", ".mjs", ".ts", "/index.js", "/index.ts"].map(add));
         // TypeScript files are imported with the name of the result.
         options.extend([("js", "ts"), ("mjs", "mts"), ("cjs", "cts")].iter().filter(|(e, _)| path.extension().is_some_and(|x| x == *e)).map(|(_, t)| path.with_extension(t)));
@@ -398,7 +401,7 @@ impl Machine<'_> {
                 let head = &source[..self.at.min(source.len())];
                 let row = head.matches('\n').count() + 1;
                 let col = head[head.rfind('\n').map_or(0, |i| i + 1)..].chars().count() + 1;
-                return Err(Located(format!("{}:{row}:{col} {e}", path.display())).into());
+                return Err(Located(format!("{}:{row}:{col} {e}", path.show())).into());
             }
         };
         (self.file, self.at) = before;
@@ -434,8 +437,8 @@ impl Machine<'_> {
             top.insert("exports".into(), exports.clone());
         }
         top.insert("require".into(), V::Native("require".into()));
-        top.insert("__filename".into(), text(&path.to_string_lossy()));
-        top.insert("__dirname".into(), text(&path.parent().unwrap_or(path).to_string_lossy()));
+        top.insert("__filename".into(), text(&path.text()));
+        top.insert("__dirname".into(), text(&path.parent().unwrap_or(path).text()));
         // Exports are filled at the end, when all names have their values.
         let late: Vec<&Stmt> = code.iter().filter(|s| matches!(s, Stmt::Export(..))).collect();
         self.hoist(&code, scope);
@@ -953,7 +956,7 @@ impl Machine<'_> {
                 let base = rest.first().cloned().unwrap_or(V::Undefined);
                 let base = self.show(&base)?;
                 let Some(folder) = from_url(&base[..base.rfind('/').map_or(0, |i| i + 1)]) else { return self.fail("this address") };
-                let mut path = normalize(&Path::new(&folder).join(crate::glob::percent_decode(&first).unwrap_or(first.clone()))).to_string_lossy().into_owned();
+                let mut path = normalize(&Path::new(&folder).join(crate::glob::percent_decode(&first).unwrap_or(first.clone()))).text().into_owned();
                 if first.ends_with('/') || first == "." || first == ".." {
                     path.push('/');
                 }
@@ -977,25 +980,25 @@ impl Machine<'_> {
             "require.resolve" | "import.meta.resolve" => {
                 let wanted = self.show(&first)?;
                 let path = self.locate(&wanted)?;
-                if name.starts_with('r') { text(&path.to_string_lossy()) } else { text(&url(&path)) }
+                if name.starts_with('r') { text(&path.show()) } else { text(&url(&path)) }
             }
-            "process.cwd" => text(&std::env::current_dir()?.to_string_lossy()),
+            "process.cwd" => text(&std::env::current_dir()?.show()),
             "path.join" | "path.resolve" | "path.normalize" | "path/posix.join" | "path/posix.resolve" | "path/posix.normalize" => {
                 let mut path = if name.ends_with("resolve") { std::env::current_dir()? } else { PathBuf::new() };
                 for (i, a) in args.iter().enumerate() {
                     let V::Str(a) = a else { return self.fail("a path is missing") };
                     // `join` puts an absolute path below the one before it.
-                    path.push(if name.ends_with("join") && i > 0 { a.trim_start_matches('/') } else { a });
+                    path.push(if name.ends_with("join") && i > 0 { a.trim_start_matches(['/', std::path::MAIN_SEPARATOR]) } else { a });
                 }
                 self.work(path.as_os_str().len())?;
-                text(&normalize(&path).to_string_lossy())
+                if name.starts_with("path/posix") { text(&normalize(&path).text()) } else { text(&normalize(&path).show()) }
             }
             "path.dirname" | "path.basename" | "path.extname" | "path/posix.dirname" | "path/posix.basename" | "path/posix.extname" => {
                 let p = self.show(&first)?;
                 let p = Path::new(&p);
                 let last = p.file_name().unwrap_or_default().to_string_lossy();
                 match &name[name.rfind('.').unwrap_or(0) + 1..] {
-                    "dirname" => text(&p.parent().map_or(".".into(), |d| if d.as_os_str().is_empty() { ".".into() } else { d.to_string_lossy() })),
+                    "dirname" => text(&p.parent().map_or(".".into(), |d| if d.as_os_str().is_empty() { ".".into() } else { d.text() })),
                     "basename" => {
                         let end = args.get(1).cloned().unwrap_or(text(""));
                         let end = self.show(&end)?;
@@ -1425,7 +1428,7 @@ pub fn load(path: &Path, resolve: Resolve) -> (Result<Value>, Vec<PathBuf>) {
         }
         match m.json(&v, 0)? {
             Some(v @ Value::Object(_)) => Ok(v),
-            _ => bail!("{} does not export settings", path.display()),
+            _ => bail!("{} does not export settings", path.show()),
         }
     };
     let value = run();

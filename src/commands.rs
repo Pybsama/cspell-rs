@@ -1,4 +1,5 @@
 //! The commands that look at words and dictionaries: `trace`, `suggestions`, `dictionaries` and `check`.
+use crate::paths::{self, PathText};
 use crate::check::{Checker, Named, apply_language};
 use crate::cli::{Check, Common, Dictionaries, Suggest, Trace, either};
 use crate::dict::{Hit, adjust_words};
@@ -22,7 +23,7 @@ use std::time::{Duration, Instant};
 const WIDTH: usize = 120;
 
 fn current_dir() -> Result<String> {
-    Ok(std::env::current_dir()?.to_string_lossy().into_owned())
+    paths::cwd().map_err(Into::into)
 }
 
 /// Configuration for the current folder. Mistakes in it end the command.
@@ -84,16 +85,17 @@ fn each_word(words: &[String], stdin: bool, prompt: bool, f: &mut dyn FnMut(&str
 fn location(place: &str, width: usize, format: &str, cwd: &str) -> String {
     let near = if Path::new(place).is_absolute() { glob::relative(cwd, place) } else { place.to_owned() };
     let module = near.rfind("node_modules");
+    let show = |text: &str| if Path::new(place).is_absolute() { paths::native(text) } else { text.to_owned() };
     match format {
         "hide" => String::new(),
         "short" => {
             let start = if module.is_some() { "[node_modules]/" } else if near.starts_with("../..") { "…/" } else if near.starts_with("../") { "../" } else { "" };
             format!("{start}{}", place.rsplit('/').next().unwrap_or(place))
         }
-        "full" => place.to_owned(),
+        "full" => show(place),
         _ => {
             let near = module.map_or(&*near, |i| &near[i..]);
-            cut_path(if near.len() < place.len() { near } else { place }, width)
+            show(&cut_path(if near.len() < place.len() { near } else { place }, width))
         }
     }
 }
@@ -130,9 +132,9 @@ fn place(d: &Named) -> String {
         return format!("From Settings `{}`", d.name.trim_matches(['[', ']']));
     };
     match &def.source {
-        Source::File(path) => path.to_string_lossy().into_owned(),
+        Source::File(path) => path.text().into_owned(),
         _ if d.bundled != 0 || def.bundled_suggestions => "[bundled]".into(),
-        _ => def.file.to_string_lossy().into_owned(),
+        _ => def.file.text().into_owned(),
     }
 }
 
@@ -166,7 +168,7 @@ fn rows(checker: &Checker, d: &Named, word: &str, ignore_case: bool, compounds: 
             let own = Named { dicts: checker.setting_words(*kind, &vec![group.clone()]).into_iter().collect(), ..Default::default() };
             let (hit, fixes) = (own.find(word, true, compounds), own.fixes(word));
             if hit.is_some() || !fixes.is_empty() {
-                out.push(row(hit, fixes, group.file.to_string_lossy().into_owned()));
+                out.push(row(hit, fixes, group.file.text().into_owned()));
             }
         }
     }
@@ -470,7 +472,7 @@ pub fn dictionaries(cli: Dictionaries) -> Result<ExitCode> {
     for d in s.dictionary_definitions.iter().filter(|d| show.is_none_or(|on| on == enabled.contains(&d.name))) {
         let place = match &d.source {
             Source::Bundled => Ok("[bundled]".into()),
-            Source::File(path) => Ok(path.to_string_lossy().into_owned()),
+            Source::File(path) => Ok(path.text().into_owned()),
             Source::Empty => Err(if d.bundled_suggestions { "[suggestWords]".into() } else { String::new() }),
             Source::Inline { words, flag, ignore, suggest } => {
                 let kinds = [("[words]", words, false), ("[flagWords]", flag, false), ("[ignoreWords]", ignore, false), ("[suggestWords]", suggest, d.bundled_suggestions)];

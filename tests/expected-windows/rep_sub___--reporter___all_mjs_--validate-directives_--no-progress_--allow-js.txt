@@ -1,0 +1,12 @@
+get [null,{"relative":true,"mustFindFiles":true,"issues":true,"progress":false,"summary":true,"exitCode":true,"color":false,"reporter":["./all.mjs"],"validateDirectives":true,"console":"[console]"}]
+progress [{"type":"ProgressFileBegin","fileNum":1,"fileCount":3,"filename":"<DIR>\\rep\\sub\\a.txt"}]
+progress [{"type":"ProgressFileComplete","fileNum":1,"fileCount":3,"filename":"<DIR>\\rep\\sub\\a.txt","processed":true,"numErrors":2}]
+issue [{"text":"hte","offset":15,"line":{"text":"the hte recieve\n","offset":11},"length":3,"hasPreferredSuggestions":true,"hasSimpleSuggestions":true,"isFlagged":true,"suggestions":["the"],"suggestionsEx":[{"word":"the","isPreferred":true}],"row":2,"col":5,"uri":"file://<DIR>/rep/sub/a.txt","context":{"text":"the hte recieve\n","offset":11}},{"unknownWords":"report-flagged","validateDirectives":true}]
+progress [{"type":"ProgressFileBegin","fileNum":2,"fileCount":3,"filename":"<DIR>\\rep\\sub\\all.mjs"}]
+progress [{"type":"ProgressFileComplete","fileNum":2,"fileCount":3,"filename":"<DIR>\\rep\\sub\\all.mjs","processed":true,"numErrors":0}]
+progress [{"type":"ProgressFileBegin","fileNum":3,"fileCount":3,"filename":"<DIR>\\rep\\sub\\cspell.json"}]
+progress [{"type":"ProgressFileComplete","fileNum":3,"fileCount":3,"filename":"<DIR>\\rep\\sub\\cspell.json","processed":true,"numErrors":1}]
+issue [{"text":"hte","offset":127,"line":{"text":"{\"reporters\":[[\"./all.mjs\",{\"features\":{\"unknownWords\":true,\"issueType\":true}}]],\"unknownWords\":\"report-flagged\",\"flagWords\":[\"hte->the\"]}\n","offset":0},"length":3,"hasPreferredSuggestions":true,"hasSimpleSuggestions":true,"isFlagged":true,"suggestions":["the"],"suggestionsEx":[{"word":"the","isPreferred":true}],"row":1,"col":128,"uri":"file://<DIR>/rep/sub/cspell.json","context":{"text":"{\"reporters\":[[\"./all.mjs\",{\"features\":{\"unknownWords\":true,\"issueType\":true}}]],\"unknownWords\":\"report-flagged\",\"flagWords\":[\"hte->the\"]}\n","offset":0}},{"unknownWords":"report-flagged","validateDirectives":true}]
+result [{"files":3,"filesWithIssues":{"set":["a.txt","cspell.json"]},"issues":3,"errors":0,"cachedFiles":0,"skippedFiles":0}]
+--- exit code 1
+

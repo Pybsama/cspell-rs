@@ -1,4 +1,5 @@
 //! Settings model: parsing of `cspell.json` values and the merge rules of `CSpellSettingsServer.ts`.
+use crate::paths::{self, PathText};
 use crate::glob::GlobDef;
 use crate::uni::{Lang, case_locale};
 use serde_json::Value;
@@ -266,7 +267,7 @@ fn words(v: &Value, origin: &Origin) -> Words {
 }
 
 fn globs(v: &Value, origin: &Origin) -> Vec<GlobDef> {
-    let source = Some(std::sync::Arc::from(&*origin.file.to_string_lossy()));
+    let source = Some(std::sync::Arc::from(&*origin.file.text()));
     let one = |v: &Value| match v {
         Value::String(s) => Some(GlobDef { glob: s.clone(), root: Some(origin.glob_root.clone()), source: source.clone() }),
         Value::Object(o) => {
@@ -295,7 +296,7 @@ fn definition(v: &Value, origin: &Origin) -> Option<DictDef> {
         if path.is_empty() {
             Source::Empty
         } else {
-            name = name.or_else(|| path.rsplit('/').next().map(str::to_owned));
+            name = name.or_else(|| paths::slashes(&path).rsplit('/').next().map(str::to_owned));
             Source::File(resolve_path(&path, origin.file.parent().unwrap_or(Path::new("/"))))
         }
     };
@@ -353,13 +354,13 @@ pub fn resolve_path(path: &str, dir: &Path) -> PathBuf {
     if path.starts_with(crate::config::VIRTUAL) {
         return path.into();
     }
-    let path = path.replace("${cwd}", &std::env::current_dir().unwrap_or_default().to_string_lossy());
+    let path = path.replace("${cwd}", &paths::cwd().unwrap_or_default());
     let path = expand_env(&path);
-    let path = match (path.strip_prefix('~'), std::env::var("HOME")) {
-        (Some(rest), Ok(home)) => format!("{home}{rest}"),
+    let path = match (path.strip_prefix('~'), paths::home()) {
+        (Some(rest), Some(home)) => format!("{}{rest}", home.text()),
         _ => path,
     };
-    let path = path.strip_prefix("file://").map(str::to_owned).unwrap_or(path);
+    let path = path.strip_prefix("file://").map(|p| paths::from_address(p).to_owned()).unwrap_or(path);
     crate::glob::normalize(&dir.join(path))
 }
 

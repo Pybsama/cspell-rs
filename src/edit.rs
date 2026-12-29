@@ -1,4 +1,5 @@
 //! Adds a word to a configuration file or word list, and leaves the rest of the text as it is.
+use crate::paths::PathText;
 use crate::config::{is_script, parse_text};
 use anyhow::{Result, anyhow, bail};
 use serde_json::Value;
@@ -297,9 +298,9 @@ pub fn change(path: &Path, text: &str, change: &Change, comment: Option<&str>) -
             }
         }
     };
-    let failed = || anyhow!("Could not change \"{key}\" in {}", path.display());
+    let failed = || anyhow!("Could not change \"{key}\" in {}", path.show());
     if is_script(path) {
-        bail!("{} is a program, so it cannot be changed", path.display());
+        bail!("{} is a program, so it cannot be changed", path.show());
     }
     let mut expected = parse_text(path, text)?;
     expected.as_object_mut().ok_or_else(failed)?.insert(key.to_owned(), value.clone());
@@ -333,7 +334,7 @@ pub fn remove_comments(path: &Path, text: &str) -> Result<String> {
         while let Some(i) = rest[at..].find('#').map(|i| at + i) {
             tries += 1;
             if tries > 2000 {
-                bail!("{} has too many comments", path.display());
+                bail!("{} has too many comments", path.show());
             }
             let end = rest[i..].find(['\r', '\n']).map_or(rest.len(), |n| i + n);
             let line = rest[..i].rfind('\n').map_or(0, |n| n + 1);
@@ -380,14 +381,14 @@ pub fn remove_comments(path: &Path, text: &str) -> Result<String> {
         }
     }
     if parse_text(path, &out)? != parse_text(path, text)? {
-        bail!("Could not remove the comments of {}", path.display());
+        bail!("Could not remove the comments of {}", path.show());
     }
     Ok(out)
 }
 
 /// Adds `word` to the list `key` of a configuration file. The result is read again to be sure that nothing else changed.
 pub fn add_to_config(path: &Path, text: &str, key: &str, word: &str) -> Result<String> {
-    let failed = || anyhow!("Could not add \"{word}\" to {}", path.display());
+    let failed = || anyhow!("Could not add \"{word}\" to {}", path.show());
     let mut expected = parse_text(path, text)?;
     let list = expected.as_object_mut().ok_or_else(failed)?.entry(key).or_insert_with(|| Value::Array(vec![]));
     let list = list.as_array_mut().ok_or_else(failed)?;

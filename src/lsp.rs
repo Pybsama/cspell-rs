@@ -1,4 +1,5 @@
 //! Language server on standard input and output: `cspell-rs lsp`.
+use crate::paths::{self, PathText};
 use crate::check::{self, Prepared, Problem};
 use crate::config;
 use crate::edit;
@@ -67,12 +68,18 @@ fn log(text: &str) {
 
 fn path_of(uri: &str) -> Option<PathBuf> {
     let rest = uri.strip_prefix("file://")?;
-    Some(glob::normalize(Path::new(&glob::percent_decode(&rest[rest.find('/')?..])?)))
+    let path = glob::percent_decode(&rest[rest.find('/')?..])?;
+    if cfg!(windows) && !rest.starts_with('/') {
+        let share = format!("//{}{path}", &rest[..rest.find('/')?]);
+        paths::allow_network(&share);
+        return Some(glob::normalize(Path::new(&share)));
+    }
+    Some(glob::normalize(Path::new(paths::from_address(&path))))
 }
 
 fn uri_of(path: &Path) -> String {
     let mut out = String::from("file://");
-    for b in path.to_string_lossy().bytes() {
+    for b in paths::in_address(&path.text()).bytes() {
         if b.is_ascii_alphanumeric() || b"/-._~".contains(&b) { out.push(b as char) } else { out += &format!("%{b:02X}") }
     }
     out
@@ -190,7 +197,7 @@ struct Workspace {
 
 impl Workspace {
     fn new(root: &str) -> Workspace {
-        let cwd = if root == "/" { root } else { root.trim_end_matches('/') };
+        let cwd = paths::bare(root);
         let glob_root = std::env::var("CSPELL_GLOB_ROOT").ok().filter(|r| !r.is_empty());
         let session = Session::new(root, cwd, Setup { glob_root, ..Default::default() });
         let main = &session.main;
@@ -333,7 +340,7 @@ impl Server {
     /// Folder whose configuration applies to a file: the innermost workspace folder, or the folder of the file.
     fn root_of(&self, path: &Path) -> String {
         let folder = self.folders.iter().filter(|f| path.starts_with(f)).max_by_key(|f| f.as_os_str().len());
-        glob::dir(&folder.map_or_else(|| path.parent().unwrap_or(Path::new("/")), |f| f.as_path()).to_string_lossy(), "/")
+        glob::dir(&folder.map_or_else(|| path.parent().unwrap_or(Path::new("/")), |f| f.as_path()).text(), "/")
     }
 
     fn check(&mut self, uri: &str) {
@@ -454,7 +461,7 @@ impl Server {
                 let real = |p: &Path| p.canonicalize().unwrap_or_else(|_| p.to_owned());
                 let target = real(&file);
                 let inside = target.starts_with(real(Path::new(&self.root_of(&path))));
-                let name = if inside { file.file_name().unwrap_or_default().to_string_lossy() } else { target.to_string_lossy() };
+                let name = if inside { file.file_name().unwrap_or_default().to_string_lossy() } else { target.show().into() };
                 let title = if flagged { format!("Ignore \"{word}\" in {name}") } else { format!("Add \"{word}\" to {name}") };
                 let argument = json!({ "word": word, "file": file, "list": list, "ignore": flagged });
                 let command = json!({ "title": title, "command": ADD_WORD, "arguments": [argument] });

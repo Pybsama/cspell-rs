@@ -1,4 +1,5 @@
 //! Runs JavaScript of a project with Node.js. Only `--allow-js` turns this on.
+use crate::paths::PathText;
 use anyhow::{Context, Result, bail};
 use serde_json::{Value, json};
 use std::io::{BufWriter, Read, Write};
@@ -38,7 +39,7 @@ pub fn settings(path: &Path) -> Result<Value> {
     "#;
     // The file can print something, too.
     let mark = format!("\n{:x}:", std::process::id() as u128 * std::time::UNIX_EPOCH.elapsed().map_or(1, |t| t.as_nanos()));
-    let out = command(PROGRAM, &[&path.to_string_lossy(), &mark]).stdin(Stdio::null()).stderr(Stdio::piped()).output().context("Cannot start Node.js")?;
+    let out = command(PROGRAM, &[&path.text(), &mark]).stdin(Stdio::null()).stderr(Stdio::piped()).output().context("Cannot start Node.js")?;
     if !out.status.success() {
         bail!("{}", String::from_utf8_lossy(&out.stderr).trim_end());
     }

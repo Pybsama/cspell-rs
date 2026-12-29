@@ -1,4 +1,5 @@
 //! Finds the files to check.
+use crate::paths::{self, PathText};
 use crate::config::read_plain;
 use crate::filetypes;
 use crate::glob::{CWD, GlobDef, Matcher, Options, Partial, Pattern, Rooted, dir, fixed_base, from_def, from_text, in_folder, normalize, percent_decode, relative};
@@ -34,7 +35,7 @@ fn submodules(repo: &Path) -> Vec<PathBuf> {
         if line.starts_with('[') {
             inside = line.to_lowercase().starts_with("[submodule");
         } else if inside && let Some(v) = line.strip_prefix("path").and_then(|r| r.trim_start().strip_prefix('=')) {
-            out.push(repo.join(v.trim().trim_matches('"')));
+            out.push(normalize(&repo.join(v.trim().trim_matches('"'))));
         }
     }
     out
@@ -47,7 +48,7 @@ impl GitIgnore {
             let cwd = Path::new(cwd);
             roots.push(cwd.ancestors().find(|d| is_repo(d)).unwrap_or(cwd).to_owned());
         }
-        let mut roots: Vec<String> = roots.iter().map(|r| dir(&r.to_string_lossy(), cwd)).collect();
+        let mut roots: Vec<String> = roots.iter().map(|r| dir(&r.text(), cwd)).collect();
         roots.sort_by_key(String::len);
         GitIgnore { roots, known: Default::default() }
     }
@@ -56,7 +57,7 @@ impl GitIgnore {
         if let Some(c) = self.known.lock().unwrap().get(folder) {
             return c.clone();
         }
-        let name = dir(&folder.to_string_lossy(), "/");
+        let name = dir(&folder.text(), "/");
         let root = self.roots.iter().rev().find(|r| name.starts_with(*r));
         let parent = folder.parent().filter(|_| root.is_none_or(|r| *r != name));
         let mut chain = Chain::default();
@@ -66,9 +67,9 @@ impl GitIgnore {
             } else if root.is_some() {
                 // A nested repository is ignored with its folder, unless it is a submodule.
                 let outer = self.chain(parent);
-                let hidden = outer.0.iter().any(|m| m.matches_folder(&folder.to_string_lossy()));
+                let hidden = outer.0.iter().any(|m| m.matches_folder(&folder.text()));
                 let repo = parent.ancestors().find(|d| is_repo(d));
-                if hidden && !repo.is_some_and(|r| !outer.ignored(&r.to_string_lossy()) && submodules(r).iter().any(|s| s == folder)) {
+                if hidden && !repo.is_some_and(|r| !outer.ignored(&r.text()) && submodules(r).iter().any(|s| s == folder)) {
                     self.known.lock().unwrap().insert(folder.to_owned(), outer.clone());
                     return outer;
                 }
@@ -142,10 +143,11 @@ pub fn named_file(name: &str, root: &str) -> Option<PathBuf> {
     }
     if let Some(path) = stdin_path(name) {
         let path = percent_decode(path).unwrap_or_else(|| path.to_owned());
-        let full = if path.trim_matches('/').is_empty() { root.to_owned() } else { normalize(&Path::new(root).join(&path)).to_string_lossy().into_owned() };
+        let path = paths::from_address(&path);
+        let full = if path.trim_matches('/').is_empty() { root.to_owned() } else { normalize(&Path::new(root).join(path)).text().into_owned() };
         return Some(format!("stdin://{full}").into());
     }
-    name.strip_prefix("file://").map(|p| normalize(&Path::new(root).join(percent_decode(p).unwrap_or_else(|| p.to_owned()))))
+    name.strip_prefix("file://").map(|p| normalize(&Path::new(root).join(paths::from_address(&percent_decode(p).unwrap_or_else(|| p.to_owned())))))
 }
 
 fn split_exclude(text: &str) -> Vec<String> {
@@ -169,8 +171,8 @@ fn split_exclude(text: &str) -> Vec<String> {
 /// Turns a folder into a glob for everything inside.
 fn folder_to_glob(glob: &str, root: &str) -> Option<String> {
     let special = glob.contains(['(', ')', '*', '?', '[', '{', '}']) || glob.contains("://");
-    let is_dir = !special && Path::new(root).join(glob).is_dir();
-    is_dir.then(|| in_folder(glob, "**"))
+    let is_dir = !special && normalize(&Path::new(root).join(glob)).is_dir();
+    is_dir.then(|| in_folder(&paths::slashes(glob), "**"))
 }
 
 /// Work trees of this repository that live below the root.
@@ -185,7 +187,7 @@ fn nested_worktrees(root: &str) -> Vec<String> {
         .into_iter()
         .flatten()
         .flatten()
-        .filter_map(|e| read(&e.path().join("gitdir"), &e.path())?.parent().map(|p| dir(&p.to_string_lossy(), "/")))
+        .filter_map(|e| read(&e.path().join("gitdir"), &e.path())?.parent().map(|p| dir(&p.text(), "/")))
         .filter(|p| p.starts_with(root) && p != root)
         .collect()
 }
@@ -209,7 +211,10 @@ impl Walk<'_> {
         for e in entries {
             let Ok(mut kind) = e.file_type() else { continue };
             let p = e.path();
-            let Some(text) = p.to_str() else { continue };
+            if p.to_str().is_none() {
+                continue;
+            }
+            let text = &*p.text();
             let rel = relative(self.root, text);
             let mut behind = behind.to_vec();
             if self.links && kind.is_symlink() {
@@ -221,7 +226,7 @@ impl Walk<'_> {
                 };
                 kind = m.file_type();
                 if kind.is_dir() {
-                    let Ok(real) = p.canonicalize() else { continue };
+                    let Ok(real) = paths::real(&p) else { continue };
                     // A link back to where the search came from has no end.
                     if behind.iter().any(|b| b.starts_with(&real) || real.starts_with(b)) {
                         continue;
@@ -248,7 +253,7 @@ pub fn through_link(root: &str, path: &Path) -> bool {
     if !path.starts_with(root) {
         return is_link(path);
     }
-    path.ancestors().take_while(|p| p.starts_with(root) && *p != Path::new(root.trim_end_matches('/'))).any(is_link)
+    path.ancestors().take_while(|p| p.starts_with(root) && *p != Path::new(paths::bare(root))).any(is_link)
 }
 
 pub fn select(req: &Request) -> Result<Selection> {
@@ -328,7 +333,7 @@ pub fn select(req: &Request) -> Result<Selection> {
     }
     let exclude = Matcher::new(&exclude, &o(true, true));
     let keep = |p: &PathBuf| {
-        let text = p.to_string_lossy();
+        let text = p.text();
         if req.force && req.files.is_some() {
             return !filetypes::is_binary(&filetypes::language_ids(stdin_path(&text).unwrap_or(&text)));
         }
@@ -351,13 +356,13 @@ pub fn select(req: &Request) -> Result<Selection> {
         let mut seen = files.len();
         let mut out = vec![];
         for f in files {
-            if (!globs.is_empty() && !(req.force && from_config)) && !filter.matches(stdin_path(&f.to_string_lossy()).unwrap_or(&f.to_string_lossy())) {
+            if (!globs.is_empty() && !(req.force && from_config)) && !filter.matches(stdin_path(&f.text()).unwrap_or(&f.text())) {
                 continue;
             }
             if keep(f) {
                 out.push(f.clone());
-            } else if let Some(i) = exclude.culprit(&f.to_string_lossy()).filter(|_| req.verbose > 0) {
-                notes.push(format!("Excluded File: {}; Excluded by {} from {}", relative(&root, &f.to_string_lossy()), sources[i].0, sources[i].1));
+            } else if let Some(i) = exclude.culprit(&f.text()).filter(|_| req.verbose > 0) {
+                notes.push(format!("Excluded File: {}; Excluded by {} from {}", relative(&root, &f.text()), sources[i].0, sources[i].1));
             }
         }
         seen -= out.len();
@@ -365,7 +370,7 @@ pub fn select(req: &Request) -> Result<Selection> {
     }
 
     let dot = req.dot.unwrap_or(false);
-    let (blocked, include): (Vec<String>, Vec<String>) = include.into_iter().partition(|g| !req.links && through_link(&root, &Path::new(&root).join(fixed_base(g))));
+    let (blocked, include): (Vec<String>, Vec<String>) = include.into_iter().partition(|g| !req.links && through_link(&root, &normalize(&Path::new(&root).join(fixed_base(g)))));
     if req.verbose > 0 {
         notes.extend(blocked.iter().map(|g| format!("Glob not searched: \"{g}\" goes through a symbolic link.")));
     }
@@ -404,7 +409,7 @@ pub fn select(req: &Request) -> Result<Selection> {
         let mut broken: Vec<PathBuf> = walk.broken.into_inner().unwrap().into_iter().filter(|f| keep(f)).collect();
         sort_like_node(&mut broken)?;
         broken.dedup();
-        notes.extend(broken.iter().map(|b| format!("Broken symbolic link skipped: \"{}\".", relative(&root, &b.to_string_lossy()))));
+        notes.extend(broken.iter().map(|b| format!("Broken symbolic link skipped: \"{}\".", relative(&root, &b.text()))));
     }
     files.splice(0..0, named.into_iter().filter(|f| keep(f)));
     Ok(Selection { files, skipped: 0, nothing_requested: false, warnings, notes, globs: shown })
@@ -415,6 +420,6 @@ fn sort_like_node(files: &mut [PathBuf]) -> Result<()> {
     let Ok(collator) = icu_collator::Collator::try_new(icu_locale_core::locale!("en").into(), Default::default()) else {
         bail!("Missing collation data");
     };
-    files.par_sort_by(|a, b| collator.compare(&a.to_string_lossy(), &b.to_string_lossy()));
+    files.par_sort_by(|a, b| collator.compare(&a.text(), &b.text()));
     Ok(())
 }

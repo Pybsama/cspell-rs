@@ -1,4 +1,5 @@
 //! The commands that write configuration: `init` and `link`.
+use crate::paths::PathText;
 use crate::cli::{Init, Link, LinkAction};
 use crate::config::{Loader, global_file, global_places, is_script, parse_text, read_text, search_places};
 use crate::edit::{Change, change, remove_comments, set_yaml_schema};
@@ -38,12 +39,12 @@ fn new_file(cli: &Init, cwd: &Path) -> PathBuf {
 
 /// Imports as they are written in the configuration file.
 fn imports(names: &[String], file: &Path, cwd: &Path) -> Result<Vec<String>> {
-    let dir = format!("{}/", file.parent().unwrap_or(Path::new("/")).to_string_lossy().trim_end_matches('/'));
-    let loader = Loader::new(None, &cwd.to_string_lossy());
+    let dir = format!("{}/", file.parent().unwrap_or(Path::new("/")).text().trim_end_matches('/'));
+    let loader = Loader::new(None, &cwd.text());
     let resolve = |name: &String| {
         let path = resolve_path(name, cwd);
         if path.is_file() {
-            let near = relative(&dir, &path.to_string_lossy());
+            let near = relative(&dir, &path.text());
             return Ok(if near.starts_with("../") { near } else { format!("./{near}") });
         }
         if loader.has_package(name, file) {
@@ -66,7 +67,7 @@ pub fn init(cli: Init) -> Result<ExitCode> {
         if cli.locale.is_none() && !cli.schema && import.is_empty() && cli.dictionary.is_empty() {
             return Ok(ExitCode::SUCCESS);
         }
-        import.insert(0, format!("./{}", relative(&format!("{}/", cwd.display()), &script.to_string_lossy())));
+        import.insert(0, format!("./{}", relative(&crate::glob::dir(&cwd.text(), "/"), &script.text())));
     }
     let file = match (file, &cli.config) {
         (Some(file), _) => file,
@@ -75,12 +76,12 @@ pub fn init(cli: Init) -> Result<ExitCode> {
     };
     if !named {
         // The name comes from the project, so a link must not lead somewhere else.
-        inside(&file, &cwd).with_context(|| format!("Not changed: {}", file.display()))?;
+        inside(&file, &cwd).with_context(|| format!("Not changed: {}", file.show()))?;
     }
     let yaml = has_ext(&file, &["yaml", "yml"]);
     let is_new = !file.exists();
     let mut text = if !is_new { read_text(&file)? } else if yaml || has_ext(&file, &["toml"]) { String::new() } else { "{}\n".into() };
-    let settings = if is_script(&file) { bail!("{} is a program, so it cannot be changed", file.display()) } else { parse_text(&file, &text).with_context(|| format!("Unable to parse {}", file.display()))? };
+    let settings = if is_script(&file) { bail!("{} is a program, so it cannot be changed", file.show()) } else { parse_text(&file, &text).with_context(|| format!("Unable to parse {}", file.show()))? };
     let has_settings = script.is_some() || settings.as_object().is_some_and(|s| !s.is_empty());
     let comments = cli.comments || !cli.no_comments && !cli.remove_comments && !has_ext(&file, &["json"]);
     let mut set = |change_: Change, comment: &str| -> Result<()> {
@@ -116,7 +117,7 @@ pub fn init(cli: Init) -> Result<ExitCode> {
         return Ok(ExitCode::SUCCESS);
     }
     std::fs::create_dir_all(file.parent().unwrap_or(Path::new("/")))?;
-    std::fs::write(&file, text).with_context(|| format!("Could not write {}", file.display()))?;
+    std::fs::write(&file, text).with_context(|| format!("Could not write {}", file.show()))?;
     Ok(ExitCode::SUCCESS)
 }
 
@@ -151,7 +152,7 @@ impl Linked {
 /// Shows and changes the files that the settings of the user import.
 pub fn link(cli: Link) -> Result<ExitCode> {
     let cwd = std::env::current_dir()?;
-    let loader = Loader::new(None, &cwd.to_string_lossy());
+    let loader = Loader::new(None, &cwd.text());
     let (place, mut settings) = match global_file() {
         Some(found) => found,
         None => (global_places().into_iter().next().context("The home folder is not known")?, json!({})),
@@ -174,19 +175,19 @@ pub fn link(cli: Link) -> Result<ExitCode> {
     let mut save = |list: Vec<String>| -> Result<()> {
         settings["import"] = list.into();
         std::fs::create_dir_all(dir)?;
-        std::fs::write(&place, format!("{}\n", serde_json::to_string_pretty(&settings)?)).with_context(|| format!("Could not write {}", place.display()))
+        std::fs::write(&place, format!("{}\n", serde_json::to_string_pretty(&settings)?)).with_context(|| format!("Could not write {}", place.show()))
     };
     match cli.action.unwrap_or(LinkAction::List) {
         LinkAction::List => {
             let row = |l: &Linked| {
-                let short = l.file.iter().rev().take(2).collect::<Vec<_>>().into_iter().rev().collect::<PathBuf>().display().to_string();
+                let short = l.file.iter().rev().take(2).collect::<Vec<_>>().into_iter().rev().collect::<PathBuf>().show();
                 let definitions = l.settings.as_ref().ok().and_then(|s| s["dictionaryDefinitions"].as_array());
                 let names: Vec<&str> = definitions.into_iter().flatten().filter_map(|d| d["name"].as_str()).collect();
                 vec![
                     l.text("id").unwrap_or_else(|| short.clone()),
                     l.package().unwrap_or_default(),
                     l.text("name").unwrap_or(short),
-                    l.file.display().to_string(),
+                    l.file.show(),
                     names.join(", "),
                     l.error(),
                 ]
@@ -196,13 +197,13 @@ pub fn link(cli: Link) -> Result<ExitCode> {
         LinkAction::Add { files } => {
             let new: Vec<Linked> = files.iter().map(|f| Linked::new(f, &cwd, &loader)).collect();
             println!("Adding:");
-            show(&["filename", "errors"], new.iter().map(|l| vec![l.file.display().to_string(), l.error()]).collect())?;
+            show(&["filename", "errors"], new.iter().map(|l| vec![l.file.show(), l.error()]).collect())?;
             out.flush()?;
             if new.iter().any(|l| l.settings.is_err()) {
                 bail!("Unable to resolve files.");
             }
-            let mut list: Vec<String> = known.iter().map(|l| l.file.display().to_string()).collect();
-            for l in new.iter().map(|l| l.file.display().to_string()) {
+            let mut list: Vec<String> = known.iter().map(|l| l.file.show()).collect();
+            for l in new.iter().map(|l| l.file.show()) {
                 if !list.contains(&l) {
                     list.push(l);
                 }
@@ -213,7 +214,7 @@ pub fn link(cli: Link) -> Result<ExitCode> {
             println!("Removing:");
             let (gone, kept): (Vec<_>, Vec<_>) = known.iter().zip(names).partition(|(l, _)| remove.iter().any(|r| l.is(r.trim())));
             for (l, _) in &gone {
-                writeln!(out, "{}", l.file.display())?;
+                writeln!(out, "{}", l.file.show())?;
             }
             if !gone.is_empty() {
                 save(kept.into_iter().map(|k| k.1).collect())?;

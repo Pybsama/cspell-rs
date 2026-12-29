@@ -1,4 +1,5 @@
 //! The report of `@cspell/cspell-json-reporter`, and safe places for files that a run writes.
+use crate::paths::{in_address, real};
 use crate::check::{self, Problem};
 use crate::dict::Suggestion;
 use crate::files::{is_repo, stdin_path};
@@ -50,9 +51,9 @@ pub struct Step<'a> {
 /// Address of a file as cspell writes it. Text without a name gets the current folder.
 pub fn address(path: &str, cwd: &str) -> String {
     let (mut out, path) = match stdin_path(path) {
-        Some("/") => (format!("stdin://{cwd}"), "/"),
-        Some(p) => ("stdin://".to_owned(), p),
-        None => ("file://".to_owned(), path),
+        Some("/") => (format!("stdin://{}", in_address(cwd)), "/".to_owned()),
+        Some(p) => ("stdin://".to_owned(), in_address(p)),
+        None => ("file://".to_owned(), in_address(path)),
     };
     for c in path.chars() {
         if c == '?' {
@@ -204,7 +205,7 @@ impl<'a> Issues<'a> {
 
 /// `ProgressFileBegin`
 pub fn begin(step: &Step) -> Value {
-    json!({ "type": "ProgressFileBegin", "fileNum": step.number, "fileCount": step.total.unwrap_or(step.number - 1), "filename": step.path })
+    json!({ "type": "ProgressFileBegin", "fileNum": step.number, "fileCount": step.total.unwrap_or(step.number - 1), "filename": crate::paths::native(step.path) })
 }
 
 /// `ProgressFileComplete`
@@ -214,7 +215,7 @@ pub fn end(step: &Step, r: &FileResult, issues: Vec<Value>) -> Value {
     put("type", json!("ProgressFileComplete"));
     put("fileNum", json!(step.number));
     put("fileCount", json!(step.total.unwrap_or(step.number)));
-    put("filename", json!(step.path));
+    put("filename", json!(crate::paths::native(step.path)));
     put("elapsedTimeMs", json!(step.ms));
     put("processed", json!(r.processed));
     r.reason.iter().for_each(|t| drop(put("skippedReason", json!(t))));
@@ -322,15 +323,19 @@ impl Json {
 
 /// Real place of a file that a configuration names. It has to be in the project: a cloned repository must not write anywhere else.
 pub fn inside(path: &Path, root: &Path) -> Result<PathBuf> {
-    let home = std::env::var_os("HOME").map(PathBuf::from);
-    let project = root.ancestors().take_while(|d| Some(*d) != home.as_deref()).find(|d| is_repo(d)).unwrap_or(root).canonicalize()?;
+    let home = crate::paths::home();
+    let project = real(root.ancestors().take_while(|d| Some(*d) != home.as_deref()).find(|d| is_repo(d)).unwrap_or(root))?;
     let known = path.ancestors().find(|p| p.symlink_metadata().is_ok()).unwrap_or(Path::new("/"));
     // A link to nowhere has no real place.
-    let real = known.canonicalize().unwrap_or_default();
+    let place = real(known).unwrap_or_default();
     let rest = path.strip_prefix(known)?;
-    let real = if rest.as_os_str().is_empty() { real } else { real.join(rest) };
-    match real.strip_prefix(&project) {
-        Ok(p) if !p.components().any(|c| c.as_os_str().eq_ignore_ascii_case(".git")) => Ok(real),
+    let place = if rest.as_os_str().is_empty() { place } else { place.join(rest) };
+    // A colon names a hidden part of a file on Windows.
+    if cfg!(windows) && rest.to_string_lossy().contains(':') {
+        bail!("the name has a colon");
+    }
+    match place.strip_prefix(&project) {
+        Ok(p) if !p.components().any(|c| c.as_os_str().eq_ignore_ascii_case(".git")) => Ok(place),
         _ => bail!("the place is outside the project"),
     }
 }

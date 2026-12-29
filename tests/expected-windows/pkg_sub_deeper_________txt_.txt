@@ -1,0 +1,6 @@
+<DIR>\pkg\sub\b.txt:1:6 - Unknown word (qwrt)
+c.txt:1:6 - Unknown word (qwrt)
+--- exit code 1
+1/2 <DIR>\pkg\sub\b.txt T X
+2/2 c.txt T X
+CSpell: Files checked: 2, Issues found: 2 in 2 files.
