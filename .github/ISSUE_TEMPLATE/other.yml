@@ -1,0 +1,11 @@
+name: Something else
+description: A crash, a slow project, the editor, an idea
+body:
+  - type: textarea
+    attributes:
+      label: What happens, and what did you expect?
+    validations: { required: true }
+  - type: input
+    attributes:
+      label: Version and system
+      placeholder: cspell-rs 0.1.0, VS Code 1.151, Windows 11 x64

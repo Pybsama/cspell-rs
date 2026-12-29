@@ -20,7 +20,7 @@ jobs:
           - { os: ubuntu-latest, target: x86_64-unknown-linux-musl, code: linux-x64 }
           - { os: ubuntu-24.04-arm, target: aarch64-unknown-linux-musl, code: linux-arm64 }
           - { os: macos-latest, target: aarch64-apple-darwin, code: darwin-arm64 }
-          - { os: macos-latest, target: x86_64-apple-darwin, code: darwin-x64 }
+          - { os: macos-15-intel, target: x86_64-apple-darwin, code: darwin-x64 }
           - { os: windows-latest, target: x86_64-pc-windows-msvc, code: win32-x64, exe: .exe }
           - { os: windows-11-arm, target: aarch64-pc-windows-msvc, code: win32-arm64, exe: .exe }
     runs-on: ${{ matrix.os }}
@@ -29,12 +29,9 @@ jobs:
       - run: rustup toolchain install stable --profile minimal && rustup default stable && rustup target add ${{ matrix.target }}
       - if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y musl-tools
-      # The Intel program cannot run on the Apple Silicon runner.
-      - if: matrix.target != 'x86_64-apple-darwin'
-        run: cargo test --locked --target ${{ matrix.target }}
+      - run: cargo test --locked --target ${{ matrix.target }}
       - run: cargo build --locked --release --target ${{ matrix.target }}
-      - if: matrix.target != 'x86_64-apple-darwin'
-        run: target/${{ matrix.target }}/release/cspell-rs${{ matrix.exe }} --no-progress --no-exit-code README.md
+      - run: target/${{ matrix.target }}/release/cspell-rs${{ matrix.exe }} --no-progress --no-exit-code README.md
       - name: Pack the program with its licences
         run: |
           name=cspell-rs-${{ matrix.target }}
@@ -56,19 +53,41 @@ jobs:
           curl -sSLo code.zip "https://update.code.visualstudio.com/latest/win32-x64-archive/stable"
           7z x -bso0 -ocode code.zip
           VSCODE="$PWD/code/Code.exe" VSIX="$(ls ../../out/*.vsix)" LIMIT=120000 node test/run.js
+      - name: Pack for npm, install and run it
+        run: |
+          node npm/pack.mjs out-npm ${{ matrix.code }} target/${{ matrix.target }}/release/cspell-rs${{ matrix.exe }}
+          mkdir -p npm-test/out && node npm/pack.mjs npm-test/out && cd npm-test && npm init -y
+          npm install --no-audit --no-fund ../out-npm/*.tgz ./out/*.tgz
+          echo helllo > a.md
+          npx --no-install cspell-rs --no-progress a.md | tee out.txt || true
+          grep -F 'a.md:1:1 - Unknown word (helllo)' out.txt
       - uses: actions/upload-artifact@v7
         with:
-          name: ${{ matrix.target }}
+          name: release-${{ matrix.target }}
           path: out/*
+      - uses: actions/upload-artifact@v7
+        with:
+          name: npm-${{ matrix.code }}
+          path: out-npm/*
+  # The package that users install; it takes the program from the others.
+  npm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: node npm/pack.mjs out-npm
+      - uses: actions/upload-artifact@v7
+        with:
+          name: npm-main
+          path: out-npm/*
   draft:
     if: startsWith(github.ref, 'refs/tags/')
-    needs: build
+    needs: [build, npm]
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/download-artifact@v8
-        with: { path: out, merge-multiple: true }
+        with: { path: out, pattern: 'release-*', merge-multiple: true }
       - run: cd out && sha256sum * > SHA256SUMS && gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft --generate-notes *
         env:
           GH_TOKEN: ${{ github.token }}

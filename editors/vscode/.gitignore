@@ -4,3 +4,4 @@ bin
 LICENSE
 *.vsix
 .vscode-test
+CHANGELOG.md

@@ -1,0 +1,4 @@
+contact_links:
+  - name: A word is missing in a dictionary
+    url: https://github.com/streetsidesoftware/cspell-dicts/issues
+    about: The dictionaries come from cspell-dicts.

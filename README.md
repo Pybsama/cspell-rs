@@ -224,6 +224,8 @@ Tested on macOS, Linux and Windows (x64 and ARM64). The output for the repositor
 
 ## Development
 
+Reports and changes are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ```bash
 cargo test
 ```
@@ -278,6 +280,7 @@ node tools/licences.mjs > THIRD-PARTY.txt
 | `tests/own.rs` | what cspell does not do: programs need permission, files keep their layout |
 | `tests/cache.rs` | when cached results are used, places that are never written |
 | `editors/vscode` | extension for VS Code |
+| `npm` | npm packages with the programs |
 
 ## Licence
 

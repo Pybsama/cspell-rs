@@ -1,0 +1,28 @@
+name: Output differs from cspell
+description: Another word, line, message or exit code than cspell 10.7.0
+labels: [compatibility]
+body:
+  - type: textarea
+    attributes:
+      label: Configuration and text
+      description: The smallest cspell.json and file that show it.
+      placeholder: |
+        cspell.json: { "words": ["foo"] }
+        a.md: some text
+    validations: { required: true }
+  - type: input
+    attributes:
+      label: Command
+      placeholder: cspell-rs --no-progress .
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Output of cspell, render: text }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Output of cspell-rs, render: text }
+    validations: { required: true }
+  - type: input
+    attributes:
+      label: Versions and system
+      placeholder: cspell-rs 0.1.0, cspell 10.7.0, macOS 15 ARM64
+    validations: { required: true }

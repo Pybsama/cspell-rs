@@ -10,7 +10,7 @@ fs.rmSync(bin, { recursive: true, force: true });
 fs.mkdirSync(bin);
 fs.copyFileSync(from, path.join(bin, name));
 fs.chmodSync(path.join(bin, name), 0o755);
-fs.copyFileSync(path.join(root, 'LICENSE'), path.join(__dirname, 'LICENSE'));
+for (const file of ['LICENSE', 'CHANGELOG.md']) fs.copyFileSync(path.join(root, file), path.join(__dirname, file));
 
 // The licences of the crates, then of the packages in dist/extension.js.
 const texts = [fs.readFileSync(path.join(root, 'THIRD-PARTY.txt'), 'utf8')];
