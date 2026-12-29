@@ -1,0 +1,23 @@
+version: "0.2"
+words: [yamlword]
+ignorePaths: ["**/skip/**", "*.log", "!keep.log", "docs/*.tmp"]
+files: ["**/*.{ts,md,txt}", "!**/x.txt", "src"]
+overrides:
+  - filename: "**/*.md"
+    words: [mdonly]
+    ignoreRegExpList: ["/`[^`]*`/g"]
+  - filename: ["src/**", "!src/x.ts"]
+    language: "en-GB"
+    dictionaries: ["!typescript", "latex"]
+  - filename: "off/**"
+    enabled: false
+languageSettings:
+  - languageId: typescript
+    words: [tsonly]
+    includeRegExpList: ["comments", "strings"]
+  - languageId: "!markdown"
+    locale: en
+    words: [notmd]
+patterns:
+  - {name: comments, pattern: "//.*"}
+  - {name: strings, pattern: "/\"[^\"]*\"/g"}

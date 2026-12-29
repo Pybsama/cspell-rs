@@ -1,0 +1,3 @@
+Negative glob exclusions are not supported: !keep.log
+--- exit code 1
+

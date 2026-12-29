@@ -1,0 +1,22 @@
+a.txt:1:84 - Forbidden word (recieve) fix: (receive)
+a.txt:2:77 - Forbidden word (hte) fix: (the)
+a.txt:2:81 - Forbidden word (Hte) fix: (The)
+a.txt:2:85 - Forbidden word (HTE) fix: (THE)
+a.txt:2:89 - Forbidden word (badword)
+a.txt:2:97 - Forbidden word (Badword)
+a.txt:2:114 - Forbidden word (crazzy) fix: (crazy)
+a.txt:2:121 - Forbidden word (multi) fix: (many, lots)
+a.txt:2:139 - Forbidden word (blacklist)
+a.txt:2:149 - Forbidden word (blackList)
+a.txt:2:159 - Forbidden word (BlackList)
+a.txt:3:5 - Forbidden word (hte) fix: (the)
+cspell.json:1:83 - Forbidden word (recieve) fix: (receive)
+cspell.json:1:184 - Forbidden word (hte) fix: (the)
+cspell.json:1:190 - Forbidden word (badword)
+cspell.json:1:200 - Forbidden word (crazzy) fix: (crazy)
+cspell.json:1:215 - Forbidden word (multi) fix: (many, lots)
+cspell.json:1:235 - Forbidden word (blacklist)
+--- exit code 1
+1/2 a.txt T X
+2/2 cspell.json T X
+CSpell: Files checked: 2, Issues found: 18 in 2 files.

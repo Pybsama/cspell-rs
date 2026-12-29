@@ -1,0 +1,5 @@
+src/ok.txt
+deep/inner.txt
+
+missing.txt
+./dx.txt

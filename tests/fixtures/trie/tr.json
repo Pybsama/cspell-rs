@@ -1,0 +1,23 @@
+{
+  "dictionaryDefinitions": [
+    {
+      "name": "tr",
+      "path": "./lib/tr.trie",
+      "dictionaryInformation": {
+        "locale": "tr-TR"
+      }
+    },
+    {
+      "name": "fix",
+      "path": "./lib/fix.trie"
+    }
+  ],
+  "dictionaries": [
+    "tr",
+    "fix"
+  ],
+  "language": "tr,en",
+  "suggestWords": [
+    "isik->ışık, iyilik"
+  ]
+}

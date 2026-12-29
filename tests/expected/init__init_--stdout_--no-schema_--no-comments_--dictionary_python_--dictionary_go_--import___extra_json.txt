@@ -1,0 +1,9 @@
+version: "0.2"
+language: en
+import:
+  - ./extra.json
+dictionaries:
+  - python
+  - go
+--- exit code 0
+

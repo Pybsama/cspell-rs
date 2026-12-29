@@ -1,0 +1,11 @@
+# c
+build/
+*.gen.ts
+!keep.gen.ts
+/rooted.txt
+src/gen
+nested/
+deep/**/z.txt
+**/any
+space\ name.txt
+[abc]x.txt

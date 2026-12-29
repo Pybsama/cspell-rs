@@ -1,0 +1,73 @@
+de.txt:1:1 - Unknown word (Straße)
+de.txt:1:8 - Unknown word (Strasse)
+de.txt:1:16 - Unknown word (STRASSE)
+de.txt:1:24 - Unknown word (strasse)
+de.txt:1:32 - Unknown word (Fußball)
+de.txt:1:40 - Unknown word (Fussball)
+de.txt:1:49 - Unknown word (FUSSBALL)
+de.txt:1:58 - Unknown word (fussball)
+de.txt:1:67 - Unknown word (Fußspielball)
+de.txt:1:80 - Unknown word (Fußspielspielball)
+de.txt:1:98 - Unknown word (Fussballkase)
+de.txt:1:111 - Unknown word (fussballkase)
+de.txt:1:124 - Unknown word (Käseball)
+de.txt:1:133 - Unknown word (Kaeseball)
+de.txt:1:143 - Unknown word (kaseball)
+de.txt:1:152 - Unknown word (Straßeball)
+de.txt:1:163 - Unknown word (ueber)
+de.txt:1:169 - Unknown word (UEBER)
+de.txt:1:175 - Unknown word (über)
+de.txt:1:180 - Unknown word (Fußweg)
+de.txt:1:187 - Unknown word (Fußx)
+de.txt:1:192 - Unknown word (spielball)
+de.txt:1:202 - Unknown word (Käsespielweg)
+de.txt:1:215 - Unknown word (Käsekäse)
+de.txt:1:224 - Unknown word (Straßeüber)
+de.txt:1:235 - Unknown word (Käseü)
+tr.json:21:6 - Unknown word (isik)
+tr.json:21:12 - Unknown word (ışık)
+tr.json:21:18 - Unknown word (iyilik)
+tr.txt:1:1 - Unknown word (kısa)
+tr.txt:1:6 - Unknown word (KISA)
+tr.txt:1:11 - Unknown word (Kısa)
+tr.txt:1:16 - Unknown word (kisa)
+tr.txt:1:21 - Unknown word (KİSA)
+tr.txt:1:26 - Unknown word (ışık)
+tr.txt:1:31 - Unknown word (IŞIK)
+tr.txt:1:36 - Unknown word (Işık)
+tr.txt:1:41 - Unknown word (ISIK)
+tr.txt:1:46 - Unknown word (isik)
+tr.txt:1:51 - Unknown word (Isik)
+tr.txt:1:56 - Unknown word (iyilik)
+tr.txt:1:63 - Unknown word (İYİLİK)
+tr.txt:1:70 - Unknown word (IYILIK)
+tr.txt:1:77 - Unknown word (İzmir)
+tr.txt:1:83 - Unknown word (İZMİR)
+tr.txt:1:95 - Unknown word (blurgword)
+tr.txt:1:105 - Unknown word (blorgword)
+tr.txt:1:115 - Unknown word (Blorgword)
+tr.txt:1:125 - Unknown word (BLORGWORD)
+tr.txt:1:135 - Unknown word (hteword)
+vi.txt:1:68 - Unknown word (duong)
+vi.txt:1:79 - Unknown word (nghiênh)
+vi.txt:1:87 - Unknown word (đưòng)
+vi.txt:2:81 - Unknown word (duong)
+vi.txt:2:92 - Unknown word (nghiênh)
+vi.txt:2:101 - Unknown word (đưòng)
+--- exit code 1
+ 1/15 bad.json T
+ 2/15 de.json T
+ 3/15 de.txt T X
+ 4/15 de2.json T
+ 5/15 kinds.json T
+ 6/15 lib/vi.btrie T skipped
+ 7/15 old.json T
+ 8/15 tr.json T X
+ 9/15 tr.txt T X
+10/15 v1.json T
+11/15 v2.json T
+12/15 v4.json T
+13/15 vb.json T
+14/15 vi.json T
+15/15 vi.txt T X
+CSpell: Files checked: 14, skipped: 1, Issues found: 56 in 4 files.

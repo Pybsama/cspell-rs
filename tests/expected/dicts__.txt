@@ -1,0 +1,31 @@
+base.json:1:65 - Forbidden word (baseflag)
+cspell.config.yaml:7:53 - Forbidden word (inlinebad)
+cspell.config.yaml:7:107 - Unknown word (inlinesug) fix: (inline)
+t.html:1:58 - Forbidden word (forbiddenword)
+t.html:1:72 - Unknown word (Forbiddenword)
+t.html:1:95 - Unknown word (splitme)
+t.html:1:183 - Forbidden word (inlinebad)
+t.html:1:203 - Unknown word (inlinesug) fix: (inline)
+t.html:1:220 - Unknown word (encyclopædix)
+t.html:1:273 - Forbidden word (baseflag)
+t.py:1:58 - Forbidden word (forbiddenword)
+t.py:1:72 - Unknown word (Forbiddenword)
+t.py:1:95 - Unknown word (splitme)
+t.py:1:183 - Forbidden word (inlinebad)
+t.py:1:203 - Unknown word (inlinesug) fix: (inline)
+t.py:1:220 - Unknown word (encyclopædix)
+t.py:1:273 - Forbidden word (baseflag)
+t.txt:1:58 - Forbidden word (forbiddenword)
+t.txt:1:72 - Unknown word (Forbiddenword)
+t.txt:1:95 - Unknown word (splitme)
+t.txt:1:183 - Forbidden word (inlinebad)
+t.txt:1:203 - Unknown word (inlinesug) fix: (inline)
+t.txt:1:220 - Unknown word (encyclopædix)
+t.txt:1:273 - Forbidden word (baseflag)
+--- exit code 1
+1/5 base.json T X
+2/5 cspell.config.yaml T X
+3/5 t.html T X
+4/5 t.py T X
+5/5 t.txt T X
+CSpell: Files checked: 5, Issues found: 24 in 5 files.

@@ -1,0 +1,8 @@
+Negative glob exclusions are not supported: !keep.log
+src/x.ts:2:4 - Unknown word (commentt)
+src/x.ts:2:13 - Unknown word (mdonly)
+src/x.ts:2:28 - Unknown word (stringg)
+src/x.ts:2:36 - Unknown word (colour)
+--- exit code 1
+1/1 src/x.ts T X
+CSpell: Files checked: 1, Issues found: 4 in 1 file.

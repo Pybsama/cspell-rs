@@ -1,0 +1,5 @@
+a.txt:1:22 - Unknown word (neext)
+--- exit code 1
+1/2 a.txt T X
+2/2 cspell.config.mjs T
+CSpell: Files checked: 2, Issues found: 1 in 1 file.

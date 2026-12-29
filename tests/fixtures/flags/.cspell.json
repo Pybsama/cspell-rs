@@ -1,0 +1,5 @@
+{
+  // comment
+  "version": "0.2", "caseSensitive": true, "allowCompoundWords": true, "minWordLength": 3, "maxDuplicateProblems": 2, "maxNumberOfProblems": 12,
+  "words": ["Paris", "Hanoi"], "ignoreRandomStrings": false, "minRandomLength": 10,
+}

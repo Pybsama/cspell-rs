@@ -1,0 +1,28 @@
+zrok:
+ - zork     -   75 in
+ - Zork     -   76 file
+ - grok     -  104 en-gb
+ - bork  X  -  180 en-gb, softwareTerms
+ - fork     -  180 en-gb, softwareTerms
+ - work     -  180 aws, en-gb
+ - York     -  180 companies, en-gb
+ - zero     -  200 en-gb
+ - zeros    -  200 en-gb
+ - zLog     -  200 softwareTerms
+ - zoo      -  200 en-gb
+ - zoom     -  200 en-gb, softwareTerms
+ - zoos     -  200 en-gb
+ - zPos     -  200 softwareTerms
+bork:
+ - bork  X  -    0 en-gb, softwareTerms
+ - fork  *  -    1 in, softwareTerms
+ - bark     -  100 en-gb
+ - berk     -  100 en-gb
+ - bock     -  100 en-gb
+ - bonk     -  100 en-gb
+ - book     -  100 aws, en-gb
+ - bore     -  100 en-gb
+ - borks    -  100 en-gb
+ - born     -  100 en-gb
+--- exit code 0
+

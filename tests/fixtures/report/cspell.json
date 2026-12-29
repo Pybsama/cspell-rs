@@ -1,0 +1,1 @@
+{"reporters": [["@cspell/cspell-json-reporter", {"progress": true, "verbose": true}]], "unknownWords": "report-common-typos", "ignorePaths": ["!zz", "ig.md"], "maxFileSize": "150b"}

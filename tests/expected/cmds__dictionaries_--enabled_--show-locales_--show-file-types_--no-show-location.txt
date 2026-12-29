@@ -1,0 +1,20 @@
+Dictionary                 Locales      File Types
+[flagWords]*
+[ignoreWords]*
+[suggestWords]*
+[words]*
+aws*
+coding-compound-terms*
+companies*
+computing-acronyms*
+cryptocurrencies*
+en_us*                     en,en-US     *
+en-common-misspellings*    en,en-gb,e…  *
+filetypes*
+public-licenses*
+software-term-suggestions*
+software-tools*
+softwareTerms*
+web-services*
+--- exit code 0
+

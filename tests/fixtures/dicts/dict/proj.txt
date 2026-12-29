@@ -1,0 +1,7 @@
+# comment
+ProjWord
+secondword # trailing
+two words
+!forbiddenword
+split_me
+camelCaseWord

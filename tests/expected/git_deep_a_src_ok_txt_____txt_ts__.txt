@@ -1,0 +1,11 @@
+deep/a/only.txt:1:1 - Unknown word (wrdd)
+dx.txt:1:1 - Unknown word (wrdd)
+keep.gen.ts:1:1 - Unknown word (wrdd)
+src/ok.txt:1:1 - Unknown word (wrdd)
+--- exit code 1
+1/5 deep/a/only.txt T X
+2/5 dx.txt T X
+3/5 keep.gen.ts T X
+4/5 list.txt T
+5/5 src/ok.txt T X
+CSpell: Files checked: 5, Issues found: 4 in 4 files.

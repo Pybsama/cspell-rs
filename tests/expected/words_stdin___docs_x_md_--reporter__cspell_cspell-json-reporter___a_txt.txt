@@ -1,0 +1,800 @@
+{
+    "issues": [
+        {
+            "text": "frobnicates",
+            "offset": 33,
+            "line": {
+                "text": "Frobnicate frobnicate FROBNICATE frobnicates foozle foozlebar xbarz barz qux doqux recieve zarg Zarg colour\n",
+                "offset": 0
+            },
+            "length": 11,
+            "isFlagged": false,
+            "isFound": false,
+            "row": 1,
+            "col": 34,
+            "uri": "stdin://<DIR>/words/docs/x.md",
+            "context": {
+                "text": "Frobnicate frobnicate FROBNICATE frobnicates foozle foozlebar xbarz barz qux doqux recieve zarg Zarg colour\n",
+                "offset": 0
+            }
+        },
+        {
+            "text": "foozlebar",
+            "offset": 52,
+            "line": {
+                "text": "Frobnicate frobnicate FROBNICATE frobnicates foozle foozlebar xbarz barz qux doqux recieve zarg Zarg colour\n",
+                "offset": 0
+            },
+            "length": 9,
+            "isFlagged": false,
+            "isFound": false,
+            "row": 1,
+            "col": 53,
+            "uri": "stdin://<DIR>/words/docs/x.md",
+            "context": {
+                "text": "Frobnicate frobnicate FROBNICATE frobnicates foozle foozlebar xbarz barz qux doqux recieve zarg Zarg colour\n",
+                "offset": 0
+            }
+        },
+        {
+            "text": "xbarz",
+            "offset": 62,
+            "line": {
+                "text": "Frobnicate frobnicate FROBNICATE frobnicates foozle foozlebar xbarz barz qux doqux recieve zarg Zarg colour\n",
+                "offset": 0
+            },
+            "length": 5,
+            "isFlagged": false,
+            "isFound": false,
+            "row": 1,
+            "col": 63,
+            "uri": "stdin://<DIR>/words/docs/x.md",
+            "context": {
+                "text": "Frobnicate frobnicate FROBNICATE frobnicates foozle foozlebar xbarz barz qux doqux recieve zarg Zarg colour\n",
+                "offset": 0
+            }
+        },
+        {
+            "text": "doqux",
+            "offset": 77,
+            "line": {
+                "text": "Frobnicate frobnicate FROBNICATE frobnicates foozle foozlebar xbarz barz qux doqux recieve zarg Zarg colour\n",
+                "offset": 0
+            },
+            "length": 5,
+            "isFlagged": false,
+            "isFound": false,
+            "row": 1,
+            "col": 78,
+            "uri": "stdin://<DIR>/words/docs/x.md",
+            "context": {
+                "text": "Frobnicate frobnicate FROBNICATE frobnicates foozle foozlebar xbarz barz qux doqux recieve zarg Zarg colour\n",
+                "offset": 0
+            }
+        },
+        {
+            "text": "recieve",
+            "offset": 83,
+            "line": {
+                "text": "Frobnicate frobnicate FROBNICATE frobnicates foozle foozlebar xbarz barz qux doqux recieve zarg Zarg colour\n",
+                "offset": 0
+            },
+            "length": 7,
+            "isFlagged": true,
+            "suggestions": [
+                "receive"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "receive",
+                    "isPreferred": true
+                }
+            ],
+            "row": 1,
+            "col": 84,
+            "uri": "stdin://<DIR>/words/docs/x.md",
+            "hasPreferredSuggestions": true,
+            "hasSimpleSuggestions": true,
+            "context": {
+                "text": "Frobnicate frobnicate FROBNICATE frobnicates foozle foozlebar xbarz barz qux doqux recieve zarg Zarg colour\n",
+                "offset": 0
+            }
+        },
+        {
+            "text": "myblurg",
+            "offset": 128,
+            "line": {
+                "text": "errorcode codeerror myblurg blurgy ablurgx ignoreme Ignoreme IGNOREME ztest hte Hte HTE badword Badword badwords crazzy multi foobaz wrod blacklist blackList BlackList black_list\n",
+                "offset": 108
+            },
+            "length": 7,
+            "isFlagged": false,
+            "isFound": false,
+            "row": 2,
+            "col": 21,
+            "uri": "stdin://<DIR>/words/docs/x.md",
+            "context": {
+                "text": "errorcode codeerror myblurg blurgy ablurgx ignoreme Ignoreme IGNOREME ztest hte Hte HTE badword Badword badwords crazzy multi foobaz wrod blacklist blackList BlackList black_list\n",
+                "offset": 108
+            }
+        },
+        {
+            "text": "blurgy",
+            "offset": 136,
+            "line": {
+                "text": "errorcode codeerror myblurg blurgy ablurgx ignoreme Ignoreme IGNOREME ztest hte Hte HTE badword Badword badwords crazzy multi foobaz wrod blacklist blackList BlackList black_list\n",
+                "offset": 108
+            },
+            "length": 6,
+            "isFlagged": false,
+            "isFound": false,
+            "row": 2,
+            "col": 29,
+            "uri": "stdin://<DIR>/words/docs/x.md",
+            "context": {
+                "text": "errorcode codeerror myblurg blurgy ablurgx ignoreme Ignoreme IGNOREME ztest hte Hte HTE badword Badword badwords crazzy multi foobaz wrod blacklist blackList BlackList black_list\n",
+                "offset": 108
+            }
+        },
+        {
+            "text": "ablurgx",
+            "offset": 143,
+            "line": {
+                "text": "errorcode codeerror myblurg blurgy ablurgx ignoreme Ignoreme IGNOREME ztest hte Hte HTE badword Badword badwords crazzy multi foobaz wrod blacklist blackList BlackList black_list\n",
+                "offset": 108
+            },
+            "length": 7,
+            "isFlagged": false,
+            "isFound": false,
+            "row": 2,
+            "col": 36,
+            "uri": "stdin://<DIR>/words/docs/x.md",
+            "context": {
+                "text": "errorcode codeerror myblurg blurgy ablurgx ignoreme Ignoreme IGNOREME ztest hte Hte HTE badword Badword badwords crazzy multi foobaz wrod blacklist blackList BlackList black_list\n",
+                "offset": 108
+            }
+        },
+        {
+            "text": "hte",
+            "offset": 184,
+            "line": {
+                "text": "errorcode codeerror myblurg blurgy ablurgx ignoreme Ignoreme IGNOREME ztest hte Hte HTE badword Badword badwords crazzy multi foobaz wrod blacklist blackList BlackList black_list\n",
+                "offset": 108
+            },
+            "length": 3,
+            "isFlagged": true,
+            "suggestions": [
+                "the"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "the",
+                    "isPreferred": true
+                }
+            ],
+            "row": 2,
+            "col": 77,
+            "uri": "stdin://<DIR>/words/docs/x.md",
+            "hasPreferredSuggestions": true,
+            "hasSimpleSuggestions": true,
+            "context": {
+                "text": "errorcode codeerror myblurg blurgy ablurgx ignoreme Ignoreme IGNOREME ztest hte Hte HTE badword Badword badwords crazzy multi foobaz wrod blacklist blackList BlackList black_list\n",
+                "offset": 108
+            }
+        },
+        {
+            "text": "Hte",
+            "offset": 188,
+            "line": {
+                "text": "errorcode codeerror myblurg blurgy ablurgx ignoreme Ignoreme IGNOREME ztest hte Hte HTE badword Badword badwords crazzy multi foobaz wrod blacklist blackList BlackList black_list\n",
+                "offset": 108
+            },
+            "length": 3,
+            "isFlagged": true,
+            "suggestions": [
+                "the"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "the",
+                    "wordAdjustedToMatchCase": "The",
+                    "isPreferred": true
+                }
+            ],
+            "row": 2,
+            "col": 81,
+            "uri": "stdin://<DIR>/words/docs/x.md",
+            "hasPreferredSuggestions": true,
+            "hasSimpleSuggestions": true,
+            "context": {
+                "text": "errorcode codeerror myblurg blurgy ablurgx ignoreme Ignoreme IGNOREME ztest hte Hte HTE badword Badword badwords crazzy multi foobaz wrod blacklist blackList BlackList black_list\n",
+                "offset": 108
+            }
+        },
+        {
+            "text": "HTE",
+            "offset": 192,
+            "line": {
+                "text": "errorcode codeerror myblurg blurgy ablurgx ignoreme Ignoreme IGNOREME ztest hte Hte HTE badword Badword badwords crazzy multi foobaz wrod blacklist blackList BlackList black_list\n",
+                "offset": 108
+            },
+            "length": 3,
+            "isFlagged": true,
+            "suggestions": [
+                "the"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "the",
+                    "wordAdjustedToMatchCase": "THE",
+                    "isPreferred": true
+                }
+            ],
+            "row": 2,
+            "col": 85,
+            "uri": "stdin://<DIR>/words/docs/x.md",
+            "hasPreferredSuggestions": true,
+            "hasSimpleSuggestions": true,
+            "context": {
+                "text": "errorcode codeerror myblurg blurgy ablurgx ignoreme Ignoreme IGNOREME ztest hte Hte HTE badword Badword badwords crazzy multi foobaz wrod blacklist blackList BlackList black_list\n",
+                "offset": 108
+            }
+        },
+        {
+            "text": "badword",
+            "offset": 196,
+            "line": {
+                "text": "errorcode codeerror myblurg blurgy ablurgx ignoreme Ignoreme IGNOREME ztest hte Hte HTE badword Badword badwords crazzy multi foobaz wrod blacklist blackList BlackList black_list\n",
+                "offset": 108
+            },
+            "length": 7,
+            "isFlagged": true,
+            "row": 2,
+            "col": 89,
+            "uri": "stdin://<DIR>/words/docs/x.md",
+            "context": {
+                "text": "errorcode codeerror myblurg blurgy ablurgx ignoreme Ignoreme IGNOREME ztest hte Hte HTE badword Badword badwords crazzy multi foobaz wrod blacklist blackList BlackList black_list\n",
+                "offset": 108
+            }
+        },
+        {
+            "text": "Badword",
+            "offset": 204,
+            "line": {
+                "text": "errorcode codeerror myblurg blurgy ablurgx ignoreme Ignoreme IGNOREME ztest hte Hte HTE badword Badword badwords crazzy multi foobaz wrod blacklist blackList BlackList black_list\n",
+                "offset": 108
+            },
+            "length": 7,
+            "isFlagged": true,
+            "row": 2,
+            "col": 97,
+            "uri": "stdin://<DIR>/words/docs/x.md",
+            "context": {
+                "text": "errorcode codeerror myblurg blurgy ablurgx ignoreme Ignoreme IGNOREME ztest hte Hte HTE badword Badword badwords crazzy multi foobaz wrod blacklist blackList BlackList black_list\n",
+                "offset": 108
+            }
+        },
+        {
+            "text": "badwords",
+            "offset": 212,
+            "line": {
+                "text": "errorcode codeerror myblurg blurgy ablurgx ignoreme Ignoreme IGNOREME ztest hte Hte HTE badword Badword badwords crazzy multi foobaz wrod blacklist blackList BlackList black_list\n",
+                "offset": 108
+            },
+            "length": 8,
+            "isFlagged": false,
+            "isFound": false,
+            "row": 2,
+            "col": 105,
+            "uri": "stdin://<DIR>/words/docs/x.md",
+            "context": {
+                "text": "errorcode codeerror myblurg blurgy ablurgx ignoreme Ignoreme IGNOREME ztest hte Hte HTE badword Badword badwords crazzy multi foobaz wrod blacklist blackList BlackList black_list\n",
+                "offset": 108
+            }
+        },
+        {
+            "text": "crazzy",
+            "offset": 221,
+            "line": {
+                "text": "errorcode codeerror myblurg blurgy ablurgx ignoreme Ignoreme IGNOREME ztest hte Hte HTE badword Badword badwords crazzy multi foobaz wrod blacklist blackList BlackList black_list\n",
+                "offset": 108
+            },
+            "length": 6,
+            "isFlagged": true,
+            "suggestions": [
+                "crazy"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "crazy",
+                    "isPreferred": true
+                }
+            ],
+            "row": 2,
+            "col": 114,
+            "uri": "stdin://<DIR>/words/docs/x.md",
+            "hasPreferredSuggestions": true,
+            "hasSimpleSuggestions": true,
+            "context": {
+                "text": "errorcode codeerror myblurg blurgy ablurgx ignoreme Ignoreme IGNOREME ztest hte Hte HTE badword Badword badwords crazzy multi foobaz wrod blacklist blackList BlackList black_list\n",
+                "offset": 108
+            }
+        },
+        {
+            "text": "multi",
+            "offset": 228,
+            "line": {
+                "text": "errorcode codeerror myblurg blurgy ablurgx ignoreme Ignoreme IGNOREME ztest hte Hte HTE badword Badword badwords crazzy multi foobaz wrod blacklist blackList BlackList black_list\n",
+                "offset": 108
+            },
+            "length": 5,
+            "isFlagged": true,
+            "suggestions": [
+                "many",
+                "lots"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "many",
+                    "isPreferred": true
+                },
+                {
+                    "word": "lots",
+                    "isPreferred": true
+                }
+            ],
+            "row": 2,
+            "col": 121,
+            "uri": "stdin://<DIR>/words/docs/x.md",
+            "hasPreferredSuggestions": true,
+            "hasSimpleSuggestions": true,
+            "context": {
+                "text": "errorcode codeerror myblurg blurgy ablurgx ignoreme Ignoreme IGNOREME ztest hte Hte HTE badword Badword badwords crazzy multi foobaz wrod blacklist blackList BlackList black_list\n",
+                "offset": 108
+            }
+        },
+        {
+            "text": "foobaz",
+            "offset": 234,
+            "line": {
+                "text": "errorcode codeerror myblurg blurgy ablurgx ignoreme Ignoreme IGNOREME ztest hte Hte HTE badword Badword badwords crazzy multi foobaz wrod blacklist blackList BlackList black_list\n",
+                "offset": 108
+            },
+            "length": 6,
+            "isFlagged": false,
+            "isFound": false,
+            "suggestions": [
+                "foobar"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "foobar",
+                    "isPreferred": true
+                }
+            ],
+            "row": 2,
+            "col": 127,
+            "uri": "stdin://<DIR>/words/docs/x.md",
+            "hasPreferredSuggestions": true,
+            "hasSimpleSuggestions": true,
+            "context": {
+                "text": "errorcode codeerror myblurg blurgy ablurgx ignoreme Ignoreme IGNOREME ztest hte Hte HTE badword Badword badwords crazzy multi foobaz wrod blacklist blackList BlackList black_list\n",
+                "offset": 108
+            }
+        },
+        {
+            "text": "wrod",
+            "offset": 241,
+            "line": {
+                "text": "errorcode codeerror myblurg blurgy ablurgx ignoreme Ignoreme IGNOREME ztest hte Hte HTE badword Badword badwords crazzy multi foobaz wrod blacklist blackList BlackList black_list\n",
+                "offset": 108
+            },
+            "length": 4,
+            "isFlagged": false,
+            "isFound": false,
+            "suggestions": [
+                "word",
+                "rod"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "word",
+                    "isPreferred": true
+                },
+                {
+                    "word": "rod",
+                    "isPreferred": true
+                }
+            ],
+            "row": 2,
+            "col": 134,
+            "uri": "stdin://<DIR>/words/docs/x.md",
+            "hasPreferredSuggestions": true,
+            "hasSimpleSuggestions": true,
+            "context": {
+                "text": "errorcode codeerror myblurg blurgy ablurgx ignoreme Ignoreme IGNOREME ztest hte Hte HTE badword Badword badwords crazzy multi foobaz wrod blacklist blackList BlackList black_list\n",
+                "offset": 108
+            }
+        },
+        {
+            "text": "blacklist",
+            "offset": 246,
+            "line": {
+                "text": "errorcode codeerror myblurg blurgy ablurgx ignoreme Ignoreme IGNOREME ztest hte Hte HTE badword Badword badwords crazzy multi foobaz wrod blacklist blackList BlackList black_list\n",
+                "offset": 108
+            },
+            "length": 9,
+            "isFlagged": true,
+            "row": 2,
+            "col": 139,
+            "uri": "stdin://<DIR>/words/docs/x.md",
+            "context": {
+                "text": "errorcode codeerror myblurg blurgy ablurgx ignoreme Ignoreme IGNOREME ztest hte Hte HTE badword Badword badwords crazzy multi foobaz wrod blacklist blackList BlackList black_list\n",
+                "offset": 108
+            }
+        },
+        {
+            "text": "blackList",
+            "offset": 256,
+            "line": {
+                "text": "errorcode codeerror myblurg blurgy ablurgx ignoreme Ignoreme IGNOREME ztest hte Hte HTE badword Badword badwords crazzy multi foobaz wrod blacklist blackList BlackList black_list\n",
+                "offset": 108
+            },
+            "length": 9,
+            "isFlagged": true,
+            "row": 2,
+            "col": 149,
+            "uri": "stdin://<DIR>/words/docs/x.md",
+            "context": {
+                "text": "errorcode codeerror myblurg blurgy ablurgx ignoreme Ignoreme IGNOREME ztest hte Hte HTE badword Badword badwords crazzy multi foobaz wrod blacklist blackList BlackList black_list\n",
+                "offset": 108
+            }
+        },
+        {
+            "text": "BlackList",
+            "offset": 266,
+            "line": {
+                "text": "errorcode codeerror myblurg blurgy ablurgx ignoreme Ignoreme IGNOREME ztest hte Hte HTE badword Badword badwords crazzy multi foobaz wrod blacklist blackList BlackList black_list\n",
+                "offset": 108
+            },
+            "length": 9,
+            "isFlagged": true,
+            "row": 2,
+            "col": 159,
+            "uri": "stdin://<DIR>/words/docs/x.md",
+            "context": {
+                "text": "errorcode codeerror myblurg blurgy ablurgx ignoreme Ignoreme IGNOREME ztest hte Hte HTE badword Badword badwords crazzy multi foobaz wrod blacklist blackList BlackList black_list\n",
+                "offset": 108
+            }
+        },
+        {
+            "text": "hte",
+            "offset": 291,
+            "line": {
+                "text": "the hte helo helo helo helo helo helo helo helo wrold ERRORs APIs URLs JSONs LSTMs hellooooo aaaaaaa café cafe naive naïve Zürich résumé\n",
+                "offset": 287
+            },
+            "length": 3,
+            "isFlagged": true,
+            "suggestions": [
+                "the"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "the",
+                    "isPreferred": true
+                }
+            ],
+            "row": 3,
+            "col": 5,
+            "uri": "stdin://<DIR>/words/docs/x.md",
+            "hasPreferredSuggestions": true,
+            "hasSimpleSuggestions": true,
+            "context": {
+                "text": "the hte helo helo helo helo helo helo helo helo wrold ERRORs APIs URLs JSONs LSTMs hellooooo aaaaaaa café cafe naive naïve Zürich résumé\n",
+                "offset": 287
+            }
+        },
+        {
+            "text": "helo",
+            "offset": 295,
+            "line": {
+                "text": "the hte helo helo helo helo helo helo helo helo wrold ERRORs APIs URLs JSONs LSTMs hellooooo aaaaaaa café cafe naive naïve Zürich résumé\n",
+                "offset": 287
+            },
+            "length": 4,
+            "isFlagged": false,
+            "isFound": false,
+            "suggestions": [
+                "hello"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "hello",
+                    "isPreferred": true
+                }
+            ],
+            "row": 3,
+            "col": 9,
+            "uri": "stdin://<DIR>/words/docs/x.md",
+            "hasPreferredSuggestions": true,
+            "hasSimpleSuggestions": true,
+            "context": {
+                "text": "the hte helo helo helo helo helo helo helo helo wrold ERRORs APIs URLs JSONs LSTMs hellooooo aaaaaaa café cafe naive naïve Zürich résumé\n",
+                "offset": 287
+            }
+        },
+        {
+            "text": "helo",
+            "offset": 300,
+            "line": {
+                "text": "the hte helo helo helo helo helo helo helo helo wrold ERRORs APIs URLs JSONs LSTMs hellooooo aaaaaaa café cafe naive naïve Zürich résumé\n",
+                "offset": 287
+            },
+            "length": 4,
+            "isFlagged": false,
+            "isFound": false,
+            "suggestions": [
+                "hello"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "hello",
+                    "isPreferred": true
+                }
+            ],
+            "row": 3,
+            "col": 14,
+            "uri": "stdin://<DIR>/words/docs/x.md",
+            "hasPreferredSuggestions": true,
+            "hasSimpleSuggestions": true,
+            "context": {
+                "text": "the hte helo helo helo helo helo helo helo helo wrold ERRORs APIs URLs JSONs LSTMs hellooooo aaaaaaa café cafe naive naïve Zürich résumé\n",
+                "offset": 287
+            }
+        },
+        {
+            "text": "helo",
+            "offset": 305,
+            "line": {
+                "text": "the hte helo helo helo helo helo helo helo helo wrold ERRORs APIs URLs JSONs LSTMs hellooooo aaaaaaa café cafe naive naïve Zürich résumé\n",
+                "offset": 287
+            },
+            "length": 4,
+            "isFlagged": false,
+            "isFound": false,
+            "suggestions": [
+                "hello"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "hello",
+                    "isPreferred": true
+                }
+            ],
+            "row": 3,
+            "col": 19,
+            "uri": "stdin://<DIR>/words/docs/x.md",
+            "hasPreferredSuggestions": true,
+            "hasSimpleSuggestions": true,
+            "context": {
+                "text": "the hte helo helo helo helo helo helo helo helo wrold ERRORs APIs URLs JSONs LSTMs hellooooo aaaaaaa café cafe naive naïve Zürich résumé\n",
+                "offset": 287
+            }
+        },
+        {
+            "text": "helo",
+            "offset": 310,
+            "line": {
+                "text": "the hte helo helo helo helo helo helo helo helo wrold ERRORs APIs URLs JSONs LSTMs hellooooo aaaaaaa café cafe naive naïve Zürich résumé\n",
+                "offset": 287
+            },
+            "length": 4,
+            "isFlagged": false,
+            "isFound": false,
+            "suggestions": [
+                "hello"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "hello",
+                    "isPreferred": true
+                }
+            ],
+            "row": 3,
+            "col": 24,
+            "uri": "stdin://<DIR>/words/docs/x.md",
+            "hasPreferredSuggestions": true,
+            "hasSimpleSuggestions": true,
+            "context": {
+                "text": "the hte helo helo helo helo helo helo helo helo wrold ERRORs APIs URLs JSONs LSTMs hellooooo aaaaaaa café cafe naive naïve Zürich résumé\n",
+                "offset": 287
+            }
+        },
+        {
+            "text": "helo",
+            "offset": 315,
+            "line": {
+                "text": "the hte helo helo helo helo helo helo helo helo wrold ERRORs APIs URLs JSONs LSTMs hellooooo aaaaaaa café cafe naive naïve Zürich résumé\n",
+                "offset": 287
+            },
+            "length": 4,
+            "isFlagged": false,
+            "isFound": false,
+            "suggestions": [
+                "hello"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "hello",
+                    "isPreferred": true
+                }
+            ],
+            "row": 3,
+            "col": 29,
+            "uri": "stdin://<DIR>/words/docs/x.md",
+            "hasPreferredSuggestions": true,
+            "hasSimpleSuggestions": true,
+            "context": {
+                "text": "the hte helo helo helo helo helo helo helo helo wrold ERRORs APIs URLs JSONs LSTMs hellooooo aaaaaaa café cafe naive naïve Zürich résumé\n",
+                "offset": 287
+            }
+        },
+        {
+            "text": "wrold",
+            "offset": 335,
+            "line": {
+                "text": "the hte helo helo helo helo helo helo helo helo wrold ERRORs APIs URLs JSONs LSTMs hellooooo aaaaaaa café cafe naive naïve Zürich résumé\n",
+                "offset": 287
+            },
+            "length": 5,
+            "isFlagged": false,
+            "isFound": false,
+            "suggestions": [
+                "world"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "world",
+                    "isPreferred": true
+                }
+            ],
+            "row": 3,
+            "col": 49,
+            "uri": "stdin://<DIR>/words/docs/x.md",
+            "hasPreferredSuggestions": true,
+            "hasSimpleSuggestions": true,
+            "context": {
+                "text": "the hte helo helo helo helo helo helo helo helo wrold ERRORs APIs URLs JSONs LSTMs hellooooo aaaaaaa café cafe naive naïve Zürich résumé\n",
+                "offset": 287
+            }
+        },
+        {
+            "text": "LSTMs",
+            "offset": 364,
+            "line": {
+                "text": "the hte helo helo helo helo helo helo helo helo wrold ERRORs APIs URLs JSONs LSTMs hellooooo aaaaaaa café cafe naive naïve Zürich résumé\n",
+                "offset": 287
+            },
+            "length": 5,
+            "isFlagged": false,
+            "isFound": false,
+            "row": 3,
+            "col": 78,
+            "uri": "stdin://<DIR>/words/docs/x.md",
+            "context": {
+                "text": "the hte helo helo helo helo helo helo helo helo wrold ERRORs APIs URLs JSONs LSTMs hellooooo aaaaaaa café cafe naive naïve Zürich résumé\n",
+                "offset": 287
+            }
+        },
+        {
+            "text": "hellooooo",
+            "offset": 370,
+            "line": {
+                "text": "the hte helo helo helo helo helo helo helo helo wrold ERRORs APIs URLs JSONs LSTMs hellooooo aaaaaaa café cafe naive naïve Zürich résumé\n",
+                "offset": 287
+            },
+            "length": 9,
+            "isFlagged": false,
+            "isFound": false,
+            "row": 3,
+            "col": 84,
+            "uri": "stdin://<DIR>/words/docs/x.md",
+            "context": {
+                "text": "the hte helo helo helo helo helo helo helo helo wrold ERRORs APIs URLs JSONs LSTMs hellooooo aaaaaaa café cafe naive naïve Zürich résumé\n",
+                "offset": 287
+            }
+        },
+        {
+            "text": "résumé",
+            "offset": 417,
+            "line": {
+                "text": "the hte helo helo helo helo helo helo helo helo wrold ERRORs APIs URLs JSONs LSTMs hellooooo aaaaaaa café cafe naive naïve Zürich résumé\n",
+                "offset": 287
+            },
+            "length": 6,
+            "isFlagged": false,
+            "isFound": false,
+            "row": 3,
+            "col": 131,
+            "uri": "stdin://<DIR>/words/docs/x.md",
+            "context": {
+                "text": "the hte helo helo helo helo helo helo helo helo wrold ERRORs APIs URLs JSONs LSTMs hellooooo aaaaaaa café cafe naive naïve Zürich résumé\n",
+                "offset": 287
+            }
+        },
+        {
+            "text": "theyre",
+            "offset": 480,
+            "line": {
+                "text": "don't doesn't won’t can\\'t rock'n'roll 'quoted' o'clock theyre dont HTMLElement parseHTMLstring XMLHttpRequest getURLs\n",
+                "offset": 424
+            },
+            "length": 6,
+            "isFlagged": false,
+            "isFound": false,
+            "suggestions": [
+                "their",
+                "there",
+                "they're"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "their",
+                    "isPreferred": true
+                },
+                {
+                    "word": "there",
+                    "isPreferred": true
+                },
+                {
+                    "word": "they're",
+                    "isPreferred": true
+                }
+            ],
+            "row": 4,
+            "col": 57,
+            "uri": "stdin://<DIR>/words/docs/x.md",
+            "hasPreferredSuggestions": true,
+            "hasSimpleSuggestions": true,
+            "context": {
+                "text": "don't doesn't won’t can\\'t rock'n'roll 'quoted' o'clock theyre dont HTMLElement parseHTMLstring XMLHttpRequest getURLs\n",
+                "offset": 424
+            }
+        },
+        {
+            "text": "dont",
+            "offset": 487,
+            "line": {
+                "text": "don't doesn't won’t can\\'t rock'n'roll 'quoted' o'clock theyre dont HTMLElement parseHTMLstring XMLHttpRequest getURLs\n",
+                "offset": 424
+            },
+            "length": 4,
+            "isFlagged": false,
+            "isFound": false,
+            "row": 4,
+            "col": 64,
+            "uri": "stdin://<DIR>/words/docs/x.md",
+            "context": {
+                "text": "don't doesn't won’t can\\'t rock'n'roll 'quoted' o'clock theyre dont HTMLElement parseHTMLstring XMLHttpRequest getURLs\n",
+                "offset": 424
+            }
+        }
+    ],
+    "info": [],
+    "debug": [],
+    "error": [],
+    "progress": [],
+    "result": {
+        "files": 1,
+        "filesWithIssues": [
+            "docs/x.md"
+        ],
+        "issues": 33,
+        "errors": 0,
+        "cachedFiles": 0,
+        "skippedFiles": 0
+    }
+}
+--- exit code 1
+

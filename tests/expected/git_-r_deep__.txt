@@ -1,0 +1,6 @@
+a/only.txt:1:1 - Unknown word (wrdd)
+rooted.txt:1:1 - Unknown word (wrdd)
+--- exit code 1
+1/2 a/only.txt T X
+2/2 rooted.txt T X
+CSpell: Files checked: 2, Issues found: 2 in 2 files.

@@ -1,0 +1,36 @@
+stdin://<DIR>/words/x.md:1:34      - Unknown word (frobnicates) -- frobnicate FROBNICATE frobnicates foozle foozlebar xbarz
+stdin://<DIR>/words/x.md:1:53      - Unknown word (foozlebar)   -- FROBNICATE frobnicates foozle foozlebar xbarz barz qux doqux
+stdin://<DIR>/words/x.md:1:63      - Unknown word (xbarz)       -- frobnicates foozle foozlebar xbarz barz qux doqux recieve
+stdin://<DIR>/words/x.md:1:78      - Unknown word (doqux)       -- foozlebar xbarz barz qux doqux recieve zarg Zarg colour
+stdin://<DIR>/words/x.md:1:84      - Forbidden word (recieve)     -- xbarz barz qux doqux recieve zarg Zarg colour
+stdin://<DIR>/words/x.md:2:21      - Unknown word (myblurg)     -- errorcode codeerror myblurg blurgy ablurgx ignoreme
+stdin://<DIR>/words/x.md:2:29      - Unknown word (blurgy)      -- errorcode codeerror myblurg blurgy ablurgx ignoreme Ignoreme
+stdin://<DIR>/words/x.md:2:36      - Unknown word (ablurgx)     -- codeerror myblurg blurgy ablurgx ignoreme Ignoreme IGNOREME
+stdin://<DIR>/words/x.md:2:77      - Forbidden word (hte)         -- Ignoreme IGNOREME ztest hte Hte HTE badword Badword
+stdin://<DIR>/words/x.md:2:81      - Forbidden word (Hte)         -- Ignoreme IGNOREME ztest hte Hte HTE badword Badword
+stdin://<DIR>/words/x.md:2:85      - Forbidden word (HTE)         -- IGNOREME ztest hte Hte HTE badword Badword badwords
+stdin://<DIR>/words/x.md:2:89      - Forbidden word (badword)     -- IGNOREME ztest hte Hte HTE badword Badword badwords crazzy
+stdin://<DIR>/words/x.md:2:97      - Forbidden word (Badword)     -- hte Hte HTE badword Badword badwords crazzy multi
+stdin://<DIR>/words/x.md:2:105     - Unknown word (badwords)    -- HTE badword Badword badwords crazzy multi foobaz
+stdin://<DIR>/words/x.md:2:114     - Forbidden word (crazzy)      -- badword Badword badwords crazzy multi foobaz wrod blacklist
+stdin://<DIR>/words/x.md:2:121     - Forbidden word (multi)       -- Badword badwords crazzy multi foobaz wrod blacklist
+stdin://<DIR>/words/x.md:2:127     - Unknown word (foobaz)      -- badwords crazzy multi foobaz wrod blacklist blackList
+stdin://<DIR>/words/x.md:2:134     - Unknown word (wrod)        -- crazzy multi foobaz wrod blacklist blackList
+stdin://<DIR>/words/x.md:2:139     - Forbidden word (blacklist)   -- crazzy multi foobaz wrod blacklist blackList BlackList
+stdin://<DIR>/words/x.md:2:149     - Forbidden word (blackList)   -- foobaz wrod blacklist blackList BlackList black_list
+stdin://<DIR>/words/x.md:2:159     - Forbidden word (BlackList)   -- blacklist blackList BlackList black_list
+stdin://<DIR>/words/x.md:3:5       - Forbidden word (hte)         -- the hte helo helo helo helo
+stdin://<DIR>/words/x.md:3:9       - Unknown word (helo)        -- the hte helo helo helo helo helo
+stdin://<DIR>/words/x.md:3:14      - Unknown word (helo)        -- the hte helo helo helo helo helo helo
+stdin://<DIR>/words/x.md:3:19      - Unknown word (helo)        -- the hte helo helo helo helo helo helo helo
+stdin://<DIR>/words/x.md:3:24      - Unknown word (helo)        -- the hte helo helo helo helo helo helo helo helo
+stdin://<DIR>/words/x.md:3:29      - Unknown word (helo)        -- helo helo helo helo helo helo helo helo wrold
+stdin://<DIR>/words/x.md:3:49      - Unknown word (wrold)       -- helo helo helo helo wrold ERRORs APIs URLs JSONs
+stdin://<DIR>/words/x.md:3:78      - Unknown word (LSTMs)       -- ERRORs APIs URLs JSONs LSTMs hellooooo aaaaaaa café
+stdin://<DIR>/words/x.md:3:84      - Unknown word (hellooooo)   -- APIs URLs JSONs LSTMs hellooooo aaaaaaa café cafe naive
+stdin://<DIR>/words/x.md:3:131     - Unknown word (résumé)      -- cafe naive naïve Zürich résumé
+stdin://<DIR>/words/x.md:4:57      - Unknown word (theyre)      -- roll 'quoted' o'clock theyre dont HTMLElement parseHTMLstr
+stdin://<DIR>/words/x.md:4:64      - Unknown word (dont)        -- quoted' o'clock theyre dont HTMLElement parseHTMLstring
+--- exit code 1
+1/1 x.md T X
+CSpell: Files checked: 1, Issues found: 33 in 1 file.

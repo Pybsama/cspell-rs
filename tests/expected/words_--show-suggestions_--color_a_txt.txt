@@ -1,0 +1,36 @@
+[32ma.txt[39m:[33m1:34[39m - Unknown word ([31mfrobnicates[39m) Suggestions: [33m[frobnicate, Frobnicate, fornicates, fornicate, fornicated][39m
+[32ma.txt[39m:[33m1:53[39m - Unknown word ([31mfoozlebar[39m) Suggestions: [33m[foozlebarz, foobar, foozle, footgear, footwear][39m
+[32ma.txt[39m:[33m1:63[39m - Unknown word ([31mxbarz[39m) Suggestions: [33m[barz, braz, Braz, xware, Xware][39m
+[32ma.txt[39m:[33m1:78[39m - Unknown word ([31mdoqux[39m) Suggestions: [33m[deux, docx, dosu, dotx, doug][39m
+[32ma.txt[39m:[33m1:84[39m - Forbidden word ([31mrecieve[39m) Suggestions: [33m[[3m[1mreceive[22m[23m*, relieve, received, receiver, receives][39m
+[32ma.txt[39m:[33m2:21[39m - Unknown word ([31mmyblurg[39m) Suggestions: [33m[blurg, mylar, mylars, mcclure][39m
+[32ma.txt[39m:[33m2:29[39m - Unknown word ([31mblurgy[39m) Suggestions: [33m[blurg, blurry, lurgy, bulgy, blur][39m
+[32ma.txt[39m:[33m2:36[39m - Unknown word ([31mablurgx[39m) Suggestions: [33m[blurg, alborg, Alborg, abler, abjure][39m
+[32ma.txt[39m:[33m2:77[39m - Forbidden word ([31mhte[39m) Suggestions: [33m[[3m[1mthe[22m[23m*, hate, hae, hee, hie][39m
+[32ma.txt[39m:[33m2:81[39m - Forbidden word ([31mHte[39m) Suggestions: [33m[[3m[1mThe[22m[23m*, Hate, Hae, hee, Hee][39m
+[32ma.txt[39m:[33m2:85[39m - Forbidden word ([31mHTE[39m) Suggestions: [33m[[3m[1mTHE[22m[23m*, HATE, HAE, HEE, HIE][39m
+[32ma.txt[39m:[33m2:89[39m - Forbidden word ([31mbadword[39m) Suggestions: [33m[bagworm, baywood, bedford, Bedford, bawdry][39m
+[32ma.txt[39m:[33m2:97[39m - Forbidden word ([31mBadword[39m) Suggestions: [33m[Byword, Bagworm, Baywood, bedford, Bedford][39m
+[32ma.txt[39m:[33m2:105[39m - Unknown word ([31mbadwords[39m) Suggestions: [33m[bagworms, baywoods, bards, bawds, badgers][39m
+[32ma.txt[39m:[33m2:114[39m - Forbidden word ([31mcrazzy[39m) Suggestions: [33m[[3m[1mcrazy[22m[23m*, craze, cray, crapy, crabby][39m
+[32ma.txt[39m:[33m2:121[39m - Forbidden word ([31mmulti[39m) Suggestions: [33m[[3m[1mmany[22m[23m*, [3m[1mlots[22m[23m*, mufti, multo, milit][39m
+[32ma.txt[39m:[33m2:127[39m - Unknown word ([31mfoobaz[39m) Suggestions: [33m[[3m[1mfoobar[22m[23m*, foal, foam, fobs, fora][39m
+[32ma.txt[39m:[33m2:134[39m - Unknown word ([31mwrod[39m) Suggestions: [33m[[3m[1mword[22m[23m*, [3m[1mrod[22m[23m*, wood, Wood, prod][39m
+[32ma.txt[39m:[33m2:139[39m - Forbidden word ([31mblacklist[39m) Suggestions: [33m[backlist, blacklists, backlit, blackest, blackish][39m
+[32ma.txt[39m:[33m2:149[39m - Forbidden word ([31mblackList[39m) Suggestions: [33m[backlist, blacklists, backlit, blackest, blackish][39m
+[32ma.txt[39m:[33m2:159[39m - Forbidden word ([31mBlackList[39m) Suggestions: [33m[backlist, blacklists, backlit, blackest, blackish][39m
+[32ma.txt[39m:[33m3:5[39m - Forbidden word ([31mhte[39m) Suggestions: [33m[[3m[1mthe[22m[23m*, hate, hae, hee, hie][39m
+[32ma.txt[39m:[33m3:9[39m - Unknown word ([31mhelo[39m) Suggestions: [33m[[3m[1mhello[22m[23m*, halo, held, hell, helm][39m
+[32ma.txt[39m:[33m3:14[39m - Unknown word ([31mhelo[39m) Suggestions: [33m[[3m[1mhello[22m[23m*, halo, held, hell, helm][39m
+[32ma.txt[39m:[33m3:19[39m - Unknown word ([31mhelo[39m) Suggestions: [33m[[3m[1mhello[22m[23m*, halo, held, hell, helm][39m
+[32ma.txt[39m:[33m3:24[39m - Unknown word ([31mhelo[39m) Suggestions: [33m[[3m[1mhello[22m[23m*, halo, held, hell, helm][39m
+[32ma.txt[39m:[33m3:29[39m - Unknown word ([31mhelo[39m) Suggestions: [33m[[3m[1mhello[22m[23m*, halo, held, hell, helm][39m
+[32ma.txt[39m:[33m3:49[39m - Unknown word ([31mwrold[39m) Suggestions: [33m[[3m[1mworld[22m[23m*, World, wold, word, worlds][39m
+[32ma.txt[39m:[33m3:78[39m - Unknown word ([31mLSTMs[39m) Suggestions: [33m[slams, slims, slums, lams, lats][39m
+[32ma.txt[39m:[33m3:84[39m - Unknown word ([31mhellooooo[39m) Suggestions: [33m[][39m
+[32ma.txt[39m:[33m3:131[39m - Unknown word ([31mrésumé[39m) Suggestions: [33m[resume, relume, resumed, resumer, resumes][39m
+[32ma.txt[39m:[33m4:57[39m - Unknown word ([31mtheyre[39m) Suggestions: [33m[[3m[1mtheir[22m[23m*, [3m[1mthere[22m[23m*, [3m[1mthey're[22m[23m*, tuyere, thee][39m
+[32ma.txt[39m:[33m4:64[39m - Unknown word ([31mdont[39m) Suggestions: [33m[dent, dint, doit, dolt, dona][39m
+--- exit code 1
+1/1 [90ma.txt[39m T X[39m
+CSpell: Files checked: 1, Issues found: 33 in 1 file.

@@ -1,0 +1,8 @@
+a.yaml:1:12      - Unknown word (wrld's)     -- a: 'don''t wrld's helo'''
+a.yaml:1:20      - Unknown word (helo)       -- a: 'don''t wrld''s helo'''
+b.tex:1:27      - Unknown word (wrldē)      -- e na\"ive fa\c{c}ade wrldē
+b.tex:2:18      - Unknown word (helo)       -- \begin{document} helo \end{document}
+--- exit code 1
+1/2 a.yaml T X
+2/2 b.tex T X
+CSpell: Files checked: 2, Issues found: 4 in 2 files.

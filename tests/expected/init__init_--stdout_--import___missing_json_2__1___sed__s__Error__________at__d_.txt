@@ -1,0 +1,3 @@
+Cannot resolve import: ./missing.json
+--- exit code 0
+

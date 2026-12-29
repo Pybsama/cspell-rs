@@ -1,0 +1,15 @@
+b.md:1:1       - Unknown word (paris)      -- paris Paris PARIS hanoi HaNoi
+b.md:1:19      - Unknown word (hanoi)      -- paris Paris PARIS hanoi HaNoi errorcode zzx
+b.md:1:27      - Unknown word (Noi)        -- Paris PARIS hanoi HaNoi errorcode zzx abq helo
+b.md:1:41      - Unknown word (zzx)        -- hanoi HaNoi errorcode zzx abq helo helo helo wrold
+b.md:1:45      - Unknown word (abq)        -- HaNoi errorcode zzx abq helo helo helo wrold
+b.md:1:49      - Unknown word (helo)       -- HaNoi errorcode zzx abq helo helo helo wrold wrld
+b.md:1:54      - Unknown word (helo)       -- errorcode zzx abq helo helo helo wrold wrld tst
+b.md:1:64      - Unknown word (wrold)      -- zzx abq helo helo helo wrold wrld tst
+b.md:1:70      - Unknown word (wrld)       -- helo helo helo wrold wrld tst
+b.md:1:75      - Unknown word (tst)        -- helo helo wrold wrld tst
+b.md:3:1       - Unknown word (qqq)        -- qqq www eee rrr ttt yyy
+b.md:3:9       - Unknown word (eee)        -- qqq www eee rrr ttt yyy uuu iii
+--- exit code 1
+1/1 b.md T X
+CSpell: Files checked: 1, Issues found: 12 in 1 file.

@@ -1,0 +1,7 @@
+[1m[4mWord  [24m[22m [1m[4mF[24m[22m [1m[4mDictionary         [24m[22m
+[32mcolour[39m [97m*[39m [38;5;179mcpp [39m
+[32mcolour[39m [97m*[39m [38;5;179mcpp-compound-words [39m
+[32mcolour[39m [97m*[39m [38;5;179men-gb [39m
+[32mcolour[39m [97m*[39m [38;5;179mpython [39m
+--- exit code 0
+

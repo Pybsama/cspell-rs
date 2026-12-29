@@ -1,0 +1,9 @@
+vi.txt:1:68 - Unknown word (duong)
+vi.txt:1:79 - Unknown word (nghiênh)
+vi.txt:1:87 - Unknown word (đưòng)
+vi.txt:2:81 - Unknown word (duong)
+vi.txt:2:92 - Unknown word (nghiênh)
+vi.txt:2:101 - Unknown word (đưòng)
+--- exit code 1
+1/1 vi.txt T X
+CSpell: Files checked: 1, Issues found: 6 in 1 file.

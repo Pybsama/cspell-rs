@@ -1,0 +1,30 @@
+{
+  "dictionaryDefinitions": [
+    {
+      "name": "a",
+      "path": "./lib/vi.trie.gz",
+      "kind": "flag-words"
+    },
+    {
+      "name": "b",
+      "path": "./lib/fix.trie",
+      "kind": "suggest-words"
+    },
+    {
+      "name": "c",
+      "path": "./lib/de.trie",
+      "kind": "ignore-words"
+    },
+    {
+      "name": "d",
+      "path": "./lib/tr.trie",
+      "noSuggest": true
+    }
+  ],
+  "dictionaries": [
+    "a",
+    "b",
+    "c",
+    "d"
+  ]
+}

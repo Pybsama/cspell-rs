@@ -1,0 +1,4 @@
+<DIR>/git/src/ok.txt:1:1 - Unknown word (wrdd)
+--- exit code 1
+1/1 <DIR>/git/src/ok.txt T X
+CSpell: Files checked: 1, Issues found: 1 in 1 file.

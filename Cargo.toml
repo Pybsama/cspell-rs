@@ -1,0 +1,57 @@
+[package]
+name = "cspell-rs"
+version = "0.1.0"
+edition = "2024"
+description = "Fast spell checker CLI that reads cspell configuration and prints cspell output"
+license = "MIT"
+repository = "https://github.com/tranhuuhuy297/cspell-rs"
+
+[[bin]]
+name = "cspell-rs"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+memchr = "2"
+mimalloc = { version = "0.1", default-features = false }
+flate2 = "1"
+serde = "1"
+icu_casemap = "2"
+icu_collator = "2"
+icu_locale_core = "2"
+icu_segmenter = "2"
+rayon = "1"
+regex = "1"
+regex-syntax = "0.8"
+regress = { path = "vendor/regress" }
+rustc-hash = "2"
+serde_json = { version = "1", features = ["preserve_order"] }
+serde_yaml_ng = "0.10"
+terminal_size = "0.4"
+toml = "1"
+unicode-normalization = "0.1"
+
+[build-dependencies]
+zstd = "0.13"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+strip = true
+
+# Quick optimised builds while working on the code.
+[profile.dev-fast]
+inherits = "release"
+lto = false
+codegen-units = 16
+incremental = true
+strip = false
+
+# Tests run this one; suggestions stop after a time limit, so it must not be slow.
+[profile.dev]
+opt-level = 2
+
+[lints.clippy]
+type_complexity = "allow"
+needless_range_loop = "allow"

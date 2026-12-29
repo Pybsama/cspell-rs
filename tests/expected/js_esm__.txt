@@ -1,0 +1,11 @@
+a.txt:1:6 - Unknown word (wrld)
+a.txt:2:1 - Unknown word (helo) fix: (hello)
+a.txt:2:15 - Unknown word (wrld)
+shared.js:1:50 - Unknown word (helo) fix: (hello)
+--- exit code 1
+1/5 a.txt T X
+2/5 cspell.config.mjs T
+3/5 package.json T
+4/5 shared.js T X
+5/5 w.txt T
+CSpell: Files checked: 5, Issues found: 4 in 2 files.

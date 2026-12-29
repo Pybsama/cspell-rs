@@ -1,0 +1,3 @@
+Unresolved template variable: '$x'
+--- exit code 1
+

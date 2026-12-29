@@ -1,0 +1,4 @@
+--- exit code 1
+Configuration Configuration Loader Error: Failed to resolve configuration file: "./nope.json" referenced from "./d/cspell.json"
+-------------------------------------------
+CSpell: Files checked: 0, Issues found: 0 in 0 files with 1 error.

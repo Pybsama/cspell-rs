@@ -1,0 +1,18 @@
+a.txt:1:1 - Unknown word (helo) fix: (hello)
+a.txt:1:6 - Unknown word (wrold) fix: (world)
+a.txt:2:5 - Forbidden word (hte) fix: (the)
+a.txt:2:9 - Unknown word (recieve) fix: (receive)
+get [{"x":1},{"relative":true,"mustFindFiles":true,"issues":true,"progress":true,"summary":true,"exitCode":true,"color":false,"console":"[console]"}]
+issue [{"text":"helo","offset":0,"line":{"text":"helo wrold\n","offset":0},"length":4,"hasPreferredSuggestions":true,"hasSimpleSuggestions":true,"isFlagged":false,"isFound":false,"suggestions":["hello"],"suggestionsEx":[{"word":"hello","isPreferred":true}],"row":1,"col":1,"uri":"file://<DIR>/rep/a.txt","context":{"text":"helo wrold\n","offset":0}},{}]
+issue [{"text":"hte","offset":15,"line":{"text":"the hte recieve\n","offset":11},"length":3,"hasPreferredSuggestions":true,"hasSimpleSuggestions":true,"isFlagged":true,"suggestions":["the"],"suggestionsEx":[{"word":"the","isPreferred":true}],"row":2,"col":5,"uri":"file://<DIR>/rep/a.txt","context":{"text":"the hte recieve\n","offset":11}},{}]
+issue [{"text":"recieve","offset":19,"line":{"text":"the hte recieve\n","offset":11},"length":7,"hasPreferredSuggestions":true,"hasSimpleSuggestions":true,"isFlagged":false,"isFound":false,"suggestions":["receive"],"suggestionsEx":[{"word":"receive","isPreferred":true}],"row":2,"col":9,"uri":"file://<DIR>/rep/a.txt","context":{"text":"the hte recieve\n","offset":11}},{}]
+issue [{"text":"wrold","offset":5,"line":{"text":"helo wrold\n","offset":0},"length":5,"hasPreferredSuggestions":true,"hasSimpleSuggestions":true,"isFlagged":false,"isFound":false,"suggestions":["world"],"suggestionsEx":[{"word":"world","isPreferred":true}],"row":1,"col":6,"uri":"file://<DIR>/rep/a.txt","context":{"text":"helo wrold\n","offset":0}},{}]
+progress [{"type":"ProgressFileBegin","fileNum":1,"fileCount":2,"filename":"<DIR>/rep/a.txt"}]
+progress [{"type":"ProgressFileBegin","fileNum":2,"fileCount":2,"filename":"<DIR>/rep/b.txt"}]
+progress [{"type":"ProgressFileComplete","fileNum":1,"fileCount":2,"filename":"<DIR>/rep/a.txt","processed":true,"numErrors":4}]
+progress [{"type":"ProgressFileComplete","fileNum":2,"fileCount":2,"filename":"<DIR>/rep/b.txt","processed":true,"numErrors":0}]
+result [{"files":2,"filesWithIssues":{"set":["a.txt"]},"issues":4,"errors":0,"cachedFiles":0,"skippedFiles":0}]
+--- exit code 0
+1/2 a.txt T X
+2/2 b.txt T
+CSpell: Files checked: 2, Issues found: 4 in 1 file.

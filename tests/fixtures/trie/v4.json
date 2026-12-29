@@ -1,0 +1,21 @@
+{
+  "dictionaryDefinitions": [
+    {
+      "name": "vi",
+      "path": "./lib/vi4.trie",
+      "dictionaryInformation": {
+        "locale": "vi-VN"
+      }
+    }
+  ],
+  "languageSettings": [
+    {
+      "languageId": "*",
+      "locale": "vi",
+      "dictionaries": [
+        "vi"
+      ]
+    }
+  ],
+  "language": "en,vi"
+}

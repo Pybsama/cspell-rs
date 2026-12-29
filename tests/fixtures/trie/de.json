@@ -1,0 +1,30 @@
+{
+  "dictionaryDefinitions": [
+    {
+      "name": "de",
+      "path": "./lib/de.trie",
+      "repMap": [
+        [
+          "ss",
+          "ß"
+        ],
+        [
+          "ae",
+          "ä"
+        ],
+        [
+          "ue|UE",
+          "ü"
+        ]
+      ],
+      "dictionaryInformation": {
+        "locale": "de_DE",
+        "ignore": "-."
+      }
+    }
+  ],
+  "dictionaries": [
+    "de"
+  ],
+  "caseSensitive": true
+}

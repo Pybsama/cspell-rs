@@ -1,0 +1,4 @@
+--- exit code 1
+1/2 a.txt T X
+2/2 cspell.json T X
+CSpell: Files checked: 2, Issues found: 41 in 2 files.

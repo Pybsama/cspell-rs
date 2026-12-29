@@ -1,0 +1,11 @@
+b.txt:1:1 - Unknown word (wrdd)
+b.txt:1:6 - Unknown word (qwrt)
+deeper/c.txt:1:1 - Unknown word (wrdd)
+deeper/c.txt:1:6 - Unknown word (qwrt)
+ig.txt:1:1 - Unknown word (wrdd)
+ig.txt:1:6 - Unknown word (qwrt)
+--- exit code 1
+1/3 b.txt T X
+2/3 deeper/c.txt T X
+3/3 ig.txt T X
+CSpell: Files checked: 3, Issues found: 6 in 3 files.

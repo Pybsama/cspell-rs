@@ -1,0 +1,1 @@
+ProjWord projword PROJWORD secondword trailing words two forbiddenword Forbiddenword split_me splitme camelCaseWord camelcaseword quietword quietcase codeWordOne codeword inlineword inlinebad inlineign inlinesug gzword encyclopædix encyclopaedix munlun munlunmun baseword baseflag bonjour voiture

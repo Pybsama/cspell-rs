@@ -1,0 +1,14 @@
+#!/usr/bin/env cspell-trie reader
+TrieXv3
+base=10
+# Data:
+__DATA__
+\!
+h
+teword$8
+\:
+b
+lorgword\:\0\:blurgword$9<2\1\:blurgwords$9<4$9<
+b
+l
+orgword$7urgword$9

@@ -1,0 +1,24 @@
+deep/a/b/z.txt:1:1 - Unknown word (wrdd)
+deep/a/only.txt:1:1 - Unknown word (wrdd)
+deep/any:1:1 - Unknown word (wrdd)
+deep/rooted.txt:1:1 - Unknown word (wrdd)
+deep/x.gen.ts:1:1 - Unknown word (wrdd)
+dx.txt:1:1 - Unknown word (wrdd)
+keep.gen.ts:1:1 - Unknown word (wrdd)
+link_target/l.txt:1:1 - Unknown word (wrdd)
+nested/n.txt:1:1 - Unknown word (wrdd)
+src/ok.txt:1:1 - Unknown word (wrdd)
+--- exit code 1
+ 1/12 cspell.json T
+ 2/12 deep/a/b/z.txt T X
+ 3/12 deep/a/only.txt T X
+ 4/12 deep/any T X
+ 5/12 deep/rooted.txt T X
+ 6/12 deep/x.gen.ts T X
+ 7/12 dx.txt T X
+ 8/12 keep.gen.ts T X
+ 9/12 link_target/l.txt T X
+10/12 list.txt T
+11/12 nested/n.txt T X
+12/12 src/ok.txt T X
+CSpell: Files checked: 12, Issues found: 10 in 10 files.

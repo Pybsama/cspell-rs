@@ -1,0 +1,15 @@
+b.md:1:1 - Unknown word (paris)
+b.md:1:19 - Unknown word (hanoi)
+b.md:1:27 - Unknown word (Noi)
+b.md:1:41 - Unknown word (zzx)
+b.md:1:45 - Unknown word (abq)
+b.md:1:49 - Unknown word (helo) fix: (hello)
+b.md:1:54 - Unknown word (helo) fix: (hello)
+b.md:1:64 - Unknown word (wrold) fix: (world)
+b.md:1:70 - Unknown word (wrld)
+b.md:1:75 - Unknown word (tst)
+b.md:3:1 - Unknown word (qqq)
+b.md:3:9 - Unknown word (eee)
+--- exit code 1
+1/1 b.md T X
+CSpell: Files checked: 1, Issues found: 12 in 1 file.

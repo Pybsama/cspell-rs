@@ -1,0 +1,207 @@
+words|.
+words|--show-context .
+words|--no-show-suggestions a.txt
+words|--words-only -u .
+words|--legacy .
+words|--quiet .
+words|-s .
+words|--no-exit-code .
+words|--report typos .
+words|--report flagged .
+words|--no-issues .
+words|--no-relative .
+words|--no-default-configuration .
+words|--locale en-GB .
+words|--locale fr --language-id python .
+words|--disable-dictionary en_us .
+words|--dictionary fr --dictionary latex .
+flags|.
+flags|--show-context b.md
+overrides|.
+overrides|
+overrides|--dot .
+overrides|"**/*.md" "!a.md"
+overrides|-e "sub src/y.ts" .
+overrides|-e "!sub" .
+overrides|src sub
+overrides|--file a.md src/y.ts keep.log nofile.md
+overrides|--file a.md src/y.ts --no-must-find-files
+overrides|"nothing/**"
+overrides|"nothing/**" --no-must-find-files
+overrides|--fail-fast --no-progress .
+overrides|-r src .
+overrides|--max-file-size 10B .
+dicts|.
+dicts|--no-config-search .
+dicts|-c base.json .
+dicts|-c missing.json .
+indoc|.
+texts|--dot .
+texts|--show-context .
+texts|--locale en .
+multi|.
+multi|a c
+multi|-c c/.vscode/cspell.json .
+multi|--no-config-search .
+toml|.
+errs|.
+errs|-c d/cspell.json .
+errs|--continue-on-error -c d/cspell.json .
+errs|-c dict.json b.txt
+errs|-s .
+errs|--quiet .
+errs|--no-exit-code -c d/cspell.json .
+errs|--no-exit-code -c dict.json b.txt
+words|--max-file-size 0.5KB .
+overrides|-s .
+overrides|--quiet .
+overrides|--show-context --no-relative -u src
+git|.
+git|--no-gitignore .
+git|--dot .
+git|--gitignore --gitignore-root deep .
+git|--dot "**" "!src"
+git|--file-list list.txt
+git|--file-list list.txt "**/*.txt" --no-must-find-files
+git|--file-list list.txt "src/**"
+git|"linkdir/**" "linkfile.txt"
+git|linkdir
+git|deep/a src/ok.txt "*.{txt,ts}"
+git|"{src,deep}/**/!(inner).txt"
+git|"d*/?(a)/*.txt" "[b-e]x.txt"
+git|./src "./deep/*.txt"
+git|"$PWD/src" "$PWD/deep/*.txt"
+git|-r deep .
+git|-r deep --gitignore "**"
+git|--file src/ok.txt src/ok.txt build/a.txt
+git|-e "**/a" -e "*.ts" .
+git|-e "src deep/a/" --no-gitignore .
+git|-e "/deep" .
+git/deep|.
+git/deep|"../src/**"
+git/deep|"**" --gitignore
+git/deep/a|-r .. "a/**"
+pkg|.
+pkg/sub|.
+pkg/sub/deeper|. "../*.txt"
+pkg/sub|-r .. .
+pkg/sub|-c ../package.json .
+pkg|--stop-config-search-at sub .
+pkg/sub|--stop-config-search-at . .
+overrides|-c cspell.yaml "src/**" --locale en-GB
+overrides|--show-context --no-summary .
+pv/sub|.
+pv|.
+pv|-r sub .
+multi|-r a .
+multi/c|.
+multi/a/b|-r .. .
+errs|-r d --continue-on-error .
+trie|-c vi.json .
+trie|-c v1.json vi.txt
+trie|-c v2.json vi.txt
+trie|-c v4.json vi.txt
+trie|-c vb.json vi.txt
+trie|-c vi.json --locale en vi.txt
+trie|-c bad.json vi.txt
+trie|-c old.json vi.txt
+trie|-c de.json de.txt
+trie|-c de2.json de.txt
+trie|-c tr.json tr.txt
+trie|-c tr.json --show-context tr.txt
+trie|-c kinds.json "*.txt"
+words|--show-suggestions a.txt
+words|--show-suggestions --show-context a.txt
+words|--show-suggestions --no-show-suggestions a.txt
+words|--no-show-suggestions --show-suggestions a.txt
+words|--show-suggestions --words-only --unique a.txt
+words|--show-suggestions --color a.txt
+trie|--show-suggestions .
+words|stdin < a.txt
+words|stdin://docs/x.md < a.txt
+words|stdin:// --no-relative < a.txt
+words|stdin://x.md --no-relative --show-context < a.txt
+words|stdin stdin a.txt < a.txt
+words|stdin://x.png < a.txt
+words|stdin --exclude "*" < a.txt
+words|a.txt stdin://a%20b.txt --words-only < a.txt
+words|--file stdin://z.md "*.md" < a.txt
+words|--file a.txt nofile.txt --no-must-find-files
+words|file://a.txt a.txt file://nofile.txt
+words|file://$PWD/a.txt
+overrides|stdin://src/x.ts < a.md
+overrides|stdin://src/x.md < a.md
+words|. --reporter @cspell/cspell-json-reporter
+words|. --reporter @cspell/cspell-json-reporter --show-context --no-exit-code
+words|. --reporter @cspell/cspell-json-reporter --show-suggestions
+words|a.txt --reporter @cspell/cspell-json-reporter --reporter default --unique
+words|stdin --reporter @cspell/cspell-json-reporter < a.txt
+words|stdin://docs/x.md --reporter @cspell/cspell-json-reporter < a.txt
+words|"zz*" --reporter @cspell/cspell-json-reporter
+report|.
+report|. -c all.json --show-context
+report|. -c file.json --no-progress; cat .out/r.json
+texts|. --reporter @cspell/cspell-json-reporter --no-exit-code
+flags|. --reporter @cspell/cspell-json-reporter
+words|. --cache --cache-location ../k1 > /dev/null 2>&1; {} . --cache --cache-location ../k1
+words|. --cache --cache-location ../k2 --cache-strategy metadata > /dev/null 2>&1; {} . --cache --cache-location ../k2 --cache-strategy metadata --show-context
+texts|. --cache --cache-location ../k3 > /dev/null 2>&1; {} . --cache --cache-location ../k3 --reporter @cspell/cspell-json-reporter
+report|. --cache --cache-location ../k4 > /dev/null 2>&1; {} . --cache --cache-location ../k4
+words|. --cache --cache-location ../k5 > /dev/null 2>&1; {} . --cache --cache-location ../k5 --cache-reset
+words|. --cache --cache-location ../k6 > /dev/null 2>&1; {} . --cache-location ../k6
+words|--report simple .
+words|--report simple --show-suggestions .
+flags|--validate-directives .
+flags|--validate-directives --show-suggestions . --reporter @cspell/cspell-json-reporter
+overrides|--force-check .
+overrides|--force-check "**/*.log" keep.log
+git|--follow-symlinks linkdir linkfile.txt
+git|--file linkfile.txt src/ok.txt --no-follow-symlinks
+git|--glob-symlinks "**/*.txt"
+git|-v --no-progress . 2>&1 | grep -v Elapsed
+words|a.txt --issue-template "$uri|$filename|$row|$col|$text|$message|$suggestions"
+words|a.txt --issue-template "{red $text} {bold.blue $row:$col} \$x" --color 2>&1
+words|a.txt --issue-template "{nope $text}" 2>&1
+embed|.
+embed|--show-context .
+embed|--show-suggestions . --reporter @cspell/cspell-json-reporter
+xdg|.
+xdg|. > /dev/null; XDG_CONFIG_HOME=$PWD/home {} .
+js/esm|.
+js/ts|.
+js/cjs|.
+js/dyn|. --allow-js
+rep|a.txt b.txt --allow-js | sort
+rep|. --show-context --show-suggestions --allow-js | sort
+rep/sub|. --allow-js
+rep/sub|. --reporter ./all.mjs --validate-directives --no-progress --allow-js
+rep|a.txt --reporter ./nope.txt --allow-js 2>&1
+cmds|$trace hello --dictionary-path hide
+cmds|$trace colour --only-found --color --dictionary-path hide
+cmds|$trace errorcode helloWorld --allow-compound-words --dictionary-path hide
+cmds|$trace hte foobar helo recieve --only-found --dictionary-path hide
+cmds|$trace zzzz --dictionary-path hide
+cmds|$trace zzzz --all --dictionary-path hide
+cmds|$trace HELLO Paris cafe --no-ignore-case --only-found --dictionary-path hide
+cmds|$trace hello --locale en-GB --language-id cpp --dictionary-path hide
+cmds|$dictionaries --path-format hide
+cmds|$dictionaries --enabled --show-locales --show-file-types --no-show-location
+cmds/bad|$dictionaries --no-enabled --color --path-format hide
+cmds|$suggestions helo wrold
+cmds|$suggestions -v helo Recieve zzxxqq --num-suggestions 4
+cmds|$suggestions -v --dictionary en-gb colur --color
+cmds|$suggestions --dictionary nope x
+cmds|$suggestions -v errorcodd definately --no-include-ties
+cmds|$suggestions --stdin < bad/f.txt
+cmds/bad|$suggestions -v zrok bork
+cmds|$check a.md
+cmds|$check a.md --color
+cmds|$check --json a.md
+cmds|$check --json a.md nofile --no-exit-code
+cmds|$check nofile
+init|$init --stdout
+init|$init --stdout --format json --locale fr --dictionary python --import ./extra.json
+init|$init --stdout --format jsonc --locale fr,en --dictionary python
+init|$init --stdout --no-schema --no-comments --dictionary python --dictionary go --import ./extra.json
+init|$init --output new/x.yml --schema; cat new/x.yml
+init|$init --stdout --import ./missing.json 2>&1 | sed "s/^Error: //; /^ *at /d"

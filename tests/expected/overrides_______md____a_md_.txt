@@ -1,0 +1,5 @@
+Negative glob exclusions are not supported: !keep.log
+--- exit code 1
+1/1 off/q.md T skipped (Excluded by overrides or languageSettings.)
+CSpell: Files checked: 0, skipped: 1, Issues found: 0 in 0 files.
+No files found to check (1 skipped).

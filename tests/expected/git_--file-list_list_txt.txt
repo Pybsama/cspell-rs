@@ -1,0 +1,9 @@
+src/ok.txt:1:1 - Unknown word (wrdd)
+dx.txt:1:1 - Unknown word (wrdd)
+--- exit code 1
+1/1 src/ok.txt T X
+Linter: File not found: "<DIR>/git/missing.txt"
+2/2 missing.txt T skipped X
+3/3 dx.txt T X
+-------------------------------------------
+CSpell: Files checked: 2, skipped: 2, Issues found: 2 in 3 files with 1 error.

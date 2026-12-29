@@ -1,0 +1,19 @@
+a.txt:1:1 - Unknown word (rootword)
+a.txt:1:16 - Unknown word (cword)
+a.txt:1:22 - Unknown word (pword)
+b/abs.txt:1:1 - Unknown word (rootword)
+b/abs.txt:1:16 - Unknown word (cword)
+b/abs.txt:1:22 - Unknown word (pword)
+b/b.txt:1:1 - Unknown word (rootword)
+b/b.txt:1:16 - Unknown word (cword)
+b/b.txt:1:22 - Unknown word (pword)
+igdir/i.txt:1:1 - Unknown word (rootword)
+igdir/i.txt:1:16 - Unknown word (cword)
+igdir/i.txt:1:22 - Unknown word (pword)
+--- exit code 1
+1/5 a.txt T X
+2/5 b/abs.txt T X
+3/5 b/b.txt T X
+4/5 cspell.json T
+5/5 igdir/i.txt T X
+CSpell: Files checked: 5, Issues found: 12 in 4 files.

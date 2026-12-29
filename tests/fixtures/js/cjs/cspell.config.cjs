@@ -1,0 +1,1 @@
+"use strict"; const { join } = require("path"); /** @type {import("cspell").CSpellSettings} */ module.exports = async () => ({ words: ["helo"], dictionaryDefinitions: [{ name: "d", path: join(__dirname, "d.txt") }], dictionaries: ["d"] })

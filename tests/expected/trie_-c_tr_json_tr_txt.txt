@@ -1,0 +1,8 @@
+tr.txt:1:16 - Unknown word (kisa)
+tr.txt:1:21 - Unknown word (KİSA)
+tr.txt:1:46 - Unknown word (isik) fix: (ışık, iyilik)
+tr.txt:1:51 - Unknown word (Isik) fix: (Işık, İyilik)
+tr.txt:1:135 - Forbidden word (hteword)
+--- exit code 1
+1/1 tr.txt T X
+CSpell: Files checked: 1, Issues found: 5 in 1 file.

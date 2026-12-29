@@ -1,0 +1,30 @@
+Word  F Dictionary
+hello - [flagWords]*
+hello - [ignoreWords]*
+hello - [suggestWords]*
+hello - [words]*
+hello - aws*
+hello - coding-compound-ter*
+hello - companies*
+hello - computing-acronyms*
+hello * cpp*
+hello * cpp-compound-words*
+hello - cpp-legacy*
+hello - cpp-refined*
+hello * cryptocurrencies*
+hello - cuda*
+hello * en_us
+hello - en-common-misspelli*
+hello * en-gb*
+hello - en-gb-common-misspe*
+hello - filetypes*
+hello - fullstack*
+hello * golang
+hello * node
+hello - public-licenses*
+hello - software-term-sugge*
+hello - software-tools*
+hello - softwareTerms*
+hello - web-services*
+--- exit code 0
+

@@ -1,0 +1,42 @@
+a.gen.ts:1:1 - Unknown word (wrdd)
+any:1:1 - Unknown word (wrdd)
+ax.txt:1:1 - Unknown word (wrdd)
+build/a.txt:1:1 - Unknown word (wrdd)
+deep/a/b/z.txt:1:1 - Unknown word (wrdd)
+deep/a/inner.txt:1:1 - Unknown word (wrdd)
+deep/a/only.txt:1:1 - Unknown word (wrdd)
+deep/any:1:1 - Unknown word (wrdd)
+deep/inner.txt:1:1 - Unknown word (wrdd)
+deep/only.txt:1:1 - Unknown word (wrdd)
+deep/rooted.txt:1:1 - Unknown word (wrdd)
+deep/x.gen.ts:1:1 - Unknown word (wrdd)
+dx.txt:1:1 - Unknown word (wrdd)
+keep.gen.ts:1:1 - Unknown word (wrdd)
+link_target/l.txt:1:1 - Unknown word (wrdd)
+nested/n.txt:1:1 - Unknown word (wrdd)
+rooted.txt:1:1 - Unknown word (wrdd)
+src/gen/g.txt:1:1 - Unknown word (wrdd)
+src/ok.txt:1:1 - Unknown word (wrdd)
+--- exit code 1
+ 1/21 a.gen.ts T X
+ 2/21 any T X
+ 3/21 ax.txt T X
+ 4/21 build/a.txt T X
+ 5/21 cspell.json T
+ 6/21 deep/a/b/z.txt T X
+ 7/21 deep/a/inner.txt T X
+ 8/21 deep/a/only.txt T X
+ 9/21 deep/any T X
+10/21 deep/inner.txt T X
+11/21 deep/only.txt T X
+12/21 deep/rooted.txt T X
+13/21 deep/x.gen.ts T X
+14/21 dx.txt T X
+15/21 keep.gen.ts T X
+16/21 link_target/l.txt T X
+17/21 list.txt T
+18/21 nested/n.txt T X
+19/21 rooted.txt T X
+20/21 src/gen/g.txt T X
+21/21 src/ok.txt T X
+CSpell: Files checked: 21, Issues found: 19 in 19 files.

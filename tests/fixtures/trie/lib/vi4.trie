@@ -1,0 +1,67 @@
+#!/usr/bin/env cspell-trie reader
+TrieXv4
+base=10
+# 
+# Data:
+__DATA__
+[
+
+]
+V
+/* V */
+i
+/* Vi */
+ệt$4
+b
+/* b */
+u
+/* bu */
+ýt$4
+k
+/* k */
+h
+/* kh */
+uỷu$3ỏe$4
+n
+/* n */
+g
+/* ng */
+hiêng$3ệp$6
+t
+/* t */
+h
+/* th */
+ủy$4
+x
+/* x */
+ă
+/* xă */
+ng$4
+\~
+/* \~ */
+b
+/* \~b */
+uyt$4
+k
+/* \~k */
+hoe$2uyu$5
+n
+/* \~n */
+ghieng$2p$6
+t
+/* \~t */
+huy$4
+v
+/* \~v */
+iet$2ệt$4
+x
+/* \~x */
+ang$4
+đ
+/* \~đ */
+uong$6
+đ
+/* đ */
+ư
+/* đư */
+ờng$5

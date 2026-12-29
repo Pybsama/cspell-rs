@@ -1,0 +1,14 @@
+de.txt:1:24 - Unknown word (strasse)
+de.txt:1:58 - Unknown word (fussball)
+de.txt:1:98 - Forbidden word (Fussballkase)
+de.txt:1:111 - Forbidden word (fussballkase)
+de.txt:1:143 - Unknown word (kaseball)
+de.txt:1:152 - Forbidden word (Straßeball)
+de.txt:1:187 - Unknown word (Fußx)
+de.txt:1:192 - Unknown word (spielball)
+de.txt:1:215 - Unknown word (Käsekäse)
+de.txt:1:224 - Unknown word (Straßeüber)
+de.txt:1:235 - Unknown word (Käseü)
+--- exit code 1
+1/1 de.txt T X
+CSpell: Files checked: 1, Issues found: 11 in 1 file.

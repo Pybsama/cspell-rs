@@ -1,0 +1,195 @@
+{
+    "issues": [
+        {
+            "text": "wrld's",
+            "offset": 11,
+            "line": {
+                "text": "a: 'don''t wrld''s helo'''\n",
+                "offset": 0
+            },
+            "length": 7,
+            "isFlagged": false,
+            "isFound": false,
+            "suggestions": [
+                "wald's",
+                "weld's",
+                "wild's",
+                "wold's",
+                "world's"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "wald's"
+                },
+                {
+                    "word": "weld's"
+                },
+                {
+                    "word": "wild's"
+                },
+                {
+                    "word": "wold's"
+                },
+                {
+                    "word": "world's"
+                }
+            ],
+            "row": 1,
+            "col": 12,
+            "uri": "file://<DIR>/embed/a.yaml",
+            "context": {
+                "text": "a: 'don''t wrld''s helo'''\n",
+                "offset": 0
+            }
+        },
+        {
+            "text": "helo",
+            "offset": 19,
+            "line": {
+                "text": "a: 'don''t wrld''s helo'''\n",
+                "offset": 0
+            },
+            "length": 4,
+            "isFlagged": false,
+            "isFound": false,
+            "suggestions": [
+                "hello",
+                "halo",
+                "held",
+                "hell",
+                "helm"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "hello",
+                    "isPreferred": true
+                },
+                {
+                    "word": "halo"
+                },
+                {
+                    "word": "held"
+                },
+                {
+                    "word": "hell"
+                },
+                {
+                    "word": "helm"
+                }
+            ],
+            "row": 1,
+            "col": 20,
+            "uri": "file://<DIR>/embed/a.yaml",
+            "hasPreferredSuggestions": true,
+            "hasSimpleSuggestions": true,
+            "context": {
+                "text": "a: 'don''t wrld''s helo'''\n",
+                "offset": 0
+            }
+        },
+        {
+            "text": "wrldē",
+            "offset": 26,
+            "line": {
+                "text": "caf\\'e na\\\"ive fa\\c{c}ade wrld\\=e\n",
+                "offset": 0
+            },
+            "length": 7,
+            "isFlagged": false,
+            "isFound": false,
+            "suggestions": [
+                "wilde",
+                "Wilde",
+                "wald",
+                "weld",
+                "wild"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "wilde"
+                },
+                {
+                    "word": "Wilde"
+                },
+                {
+                    "word": "wald"
+                },
+                {
+                    "word": "weld"
+                },
+                {
+                    "word": "wild"
+                }
+            ],
+            "row": 1,
+            "col": 27,
+            "uri": "file://<DIR>/embed/b.tex",
+            "context": {
+                "text": "caf\\'e na\\\"ive fa\\c{c}ade wrld\\=e\n",
+                "offset": 0
+            }
+        },
+        {
+            "text": "helo",
+            "offset": 51,
+            "line": {
+                "text": "\\begin{document} helo \\end{document}\n",
+                "offset": 34
+            },
+            "length": 4,
+            "isFlagged": false,
+            "isFound": false,
+            "suggestions": [
+                "hello",
+                "halo",
+                "held",
+                "hell",
+                "helm"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "hello",
+                    "isPreferred": true
+                },
+                {
+                    "word": "halo"
+                },
+                {
+                    "word": "held"
+                },
+                {
+                    "word": "hell"
+                },
+                {
+                    "word": "helm"
+                }
+            ],
+            "row": 2,
+            "col": 18,
+            "uri": "file://<DIR>/embed/b.tex",
+            "hasPreferredSuggestions": true,
+            "hasSimpleSuggestions": true,
+            "context": {
+                "text": "\\begin{document} helo \\end{document}\n",
+                "offset": 34
+            }
+        }
+    ],
+    "info": [],
+    "debug": [],
+    "error": [],
+    "progress": [],
+    "result": {
+        "files": 2,
+        "filesWithIssues": [
+            "a.yaml",
+            "b.tex"
+        ],
+        "issues": 4,
+        "errors": 0,
+        "cachedFiles": 0,
+        "skippedFiles": 0
+    }
+}
+--- exit code 1
+

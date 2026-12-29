@@ -1,0 +1,12 @@
+deep/rooted.txt:1:1 - Unknown word (wrdd)
+dx.txt:1:1 - Unknown word (wrdd)
+link_target/l.txt:1:1 - Unknown word (wrdd)
+src/ok.txt:1:1 - Unknown word (wrdd)
+--- exit code 1
+1/6 cspell.json T
+2/6 deep/rooted.txt T X
+3/6 dx.txt T X
+4/6 link_target/l.txt T X
+5/6 list.txt T
+6/6 src/ok.txt T X
+CSpell: Files checked: 6, Issues found: 4 in 4 files.

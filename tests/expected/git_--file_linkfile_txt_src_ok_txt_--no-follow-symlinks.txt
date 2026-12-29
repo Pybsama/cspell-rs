@@ -1,0 +1,5 @@
+src/ok.txt:1:1 - Unknown word (wrdd)
+--- exit code 1
+1/2 linkfile.txt T skipped
+2/2 src/ok.txt T X
+CSpell: Files checked: 1, skipped: 1, Issues found: 1 in 1 file.

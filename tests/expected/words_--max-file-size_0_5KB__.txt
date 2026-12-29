@@ -1,0 +1,12 @@
+cspell.json:1:83 - Forbidden word (recieve) fix: (receive)
+cspell.json:1:184 - Forbidden word (hte) fix: (the)
+cspell.json:1:190 - Forbidden word (badword)
+cspell.json:1:200 - Forbidden word (crazzy) fix: (crazy)
+cspell.json:1:215 - Forbidden word (multi) fix: (many, lots)
+cspell.json:1:235 - Forbidden word (blacklist)
+cspell.json:1:264 - Unknown word (foobaz) fix: (foobar)
+cspell.json:1:280 - Unknown word (wrod) fix: (word, rod)
+--- exit code 1
+1/2 a.txt T skipped (File exceeded max file size of 512)
+2/2 cspell.json T X
+CSpell: Files checked: 1, skipped: 1, Issues found: 8 in 1 file.

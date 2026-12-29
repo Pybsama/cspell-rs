@@ -1,0 +1,4 @@
+Check file: nofile
+
+--- exit code 1
+File not found "nofile"

@@ -1,0 +1,12 @@
+version: '0.2'
+import: [./base.json]
+dictionaryDefinitions:
+  - {name: proj, path: ./dict/proj.txt, addWords: true}
+  - {name: quiet, path: ./dict/quiet.txt, noSuggest: true}
+  - {name: bad, path: ./dict/bad.txt, type: C, flagWords: []}
+  - {name: inline, words: [inlineword], flagWords: [inlinebad], ignoreWords: [inlineign], suggestWords: ["inlinesug:inline"]}
+  - {name: gz, path: ./dict/g.txt.gz}
+  - {name: rep, path: ./dict/rep.txt, repMap: [["ae","æ"]]}
+  - {name: comp, path: ./dict/comp.txt, useCompounds: true}
+dictionaries: [proj, quiet, bad, inline, gz, rep, comp, "!python", "nope", "!!html", fr, "!proj2"]
+noSuggestDictionaries: [quiet]

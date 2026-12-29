@@ -1,0 +1,6 @@
+deep/rooted.txt:1:1 - Unknown word (wrdd)
+src/ok.txt:1:1 - Unknown word (wrdd)
+--- exit code 1
+1/2 deep/rooted.txt T X
+2/2 src/ok.txt T X
+CSpell: Files checked: 2, Issues found: 2 in 2 files.

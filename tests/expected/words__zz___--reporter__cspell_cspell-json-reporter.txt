@@ -1,0 +1,17 @@
+{
+    "issues": [],
+    "info": [],
+    "debug": [],
+    "error": [],
+    "progress": [],
+    "result": {
+        "files": 0,
+        "filesWithIssues": [],
+        "issues": 0,
+        "errors": 0,
+        "cachedFiles": 0,
+        "skippedFiles": 0
+    }
+}
+--- exit code 1
+No files found to check.

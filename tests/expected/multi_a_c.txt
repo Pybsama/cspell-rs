@@ -1,0 +1,20 @@
+a/a.txt:1:16 - Unknown word (cword)
+a/a.txt:1:22 - Unknown word (pword)
+a/b/abs.txt:1:16 - Unknown word (cword)
+a/b/abs.txt:1:22 - Unknown word (pword)
+a/b/b.txt:1:16 - Unknown word (cword)
+a/b/b.txt:1:22 - Unknown word (pword)
+a/igdir/i.txt:1:16 - Unknown word (cword)
+a/igdir/i.txt:1:22 - Unknown word (pword)
+c/c.txt:1:10 - Unknown word (aword)
+c/c.txt:1:22 - Unknown word (pword)
+--- exit code 1
+1/8 a/a.txt T X
+2/8 a/abs.txt T skipped (Excluded by ignorePaths.)
+3/8 a/b/abs.txt T X
+4/8 a/b/b.txt T X
+5/8 a/b/b2.txt T skipped (Excluded by ignorePaths.)
+6/8 a/cspell.json T
+7/8 a/igdir/i.txt T X
+8/8 c/c.txt T X
+CSpell: Files checked: 6, skipped: 2, Issues found: 10 in 5 files.

@@ -1,0 +1,5 @@
+--- exit code 1
+Configuration Error: Failed to read config file: "<DIR>/dicts/missing.json"
+  Failed to resolve configuration file: "missing.json" referenced from "./"
+-------------------------------------------
+CSpell: Files checked: 0, Issues found: 0 in 0 files with 1 error.

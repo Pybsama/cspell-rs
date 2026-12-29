@@ -1,0 +1,12 @@
+[93mCheck file: a.md[39m
+
+[97m# Hello [39m[31mwrold[39m[97m[39m
+[97m[39m
+[97mSee [39m[90mhttp://exmaple.com/foo[39m[97m now. [39m[90mcspell:ignore zork[39m[97m[39m
+[97mzork [39m[31mblahh[39m[97m <!-- [39m[90mcspell:disable -->[39m
+[90mqwerti[39m
+[90m<!-- cspell:enable[39m[97m --> [39m[31mendd[39m[97m[39m
+[97m[39m
+
+--- exit code 1
+

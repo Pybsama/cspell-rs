@@ -1,0 +1,1 @@
+wrdd deep/a/b/z.txt

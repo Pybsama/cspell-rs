@@ -1,0 +1,94 @@
+[
+  {
+    "filename": "a.md",
+    "items": [
+      {
+        "text": "# Hello ",
+        "startPos": 0,
+        "endPos": 8,
+        "flagIE": "I"
+      },
+      {
+        "text": "wrold",
+        "startPos": 8,
+        "endPos": 13,
+        "flagIE": "I",
+        "isError": true
+      },
+      {
+        "text": "\n\nSee ",
+        "startPos": 13,
+        "endPos": 19,
+        "flagIE": "I"
+      },
+      {
+        "text": "http://exmaple.com/foo",
+        "startPos": 19,
+        "endPos": 41,
+        "flagIE": "E"
+      },
+      {
+        "text": " now. ",
+        "startPos": 41,
+        "endPos": 47,
+        "flagIE": "I"
+      },
+      {
+        "text": "cspell:ignore zork",
+        "startPos": 47,
+        "endPos": 65,
+        "flagIE": "E"
+      },
+      {
+        "text": "\nzork ",
+        "startPos": 65,
+        "endPos": 71,
+        "flagIE": "I"
+      },
+      {
+        "text": "blahh",
+        "startPos": 71,
+        "endPos": 76,
+        "flagIE": "I",
+        "isError": true
+      },
+      {
+        "text": " <!-- ",
+        "startPos": 76,
+        "endPos": 82,
+        "flagIE": "I"
+      },
+      {
+        "text": "cspell:disable -->\nqwerti\n<!-- cspell:enable",
+        "startPos": 82,
+        "endPos": 126,
+        "flagIE": "E"
+      },
+      {
+        "text": " --> ",
+        "startPos": 126,
+        "endPos": 131,
+        "flagIE": "I"
+      },
+      {
+        "text": "endd",
+        "startPos": 131,
+        "endPos": 135,
+        "flagIE": "I",
+        "isError": true
+      },
+      {
+        "text": "\n",
+        "startPos": 135,
+        "endPos": 136,
+        "flagIE": "I"
+      }
+    ]
+  },
+  {
+    "filename": "nofile",
+    "error": "File not found"
+  }
+]
+--- exit code 1
+

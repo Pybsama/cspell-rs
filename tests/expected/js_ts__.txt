@@ -1,0 +1,8 @@
+a.txt:1:1 - Unknown word (helo) fix: (hello)
+a.txt:1:22 - Unknown word (neext)
+a.txt:2:1 - Unknown word (helo) fix: (hello)
+a.txt:3:7 - Unknown word (helo) fix: (hello)
+--- exit code 1
+1/2 a.txt T X
+2/2 cspell.config.ts T
+CSpell: Files checked: 2, Issues found: 4 in 1 file.

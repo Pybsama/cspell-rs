@@ -1,0 +1,5 @@
+de.txt:1:187 - Unknown word (Fußx)
+de.txt:1:235 - Unknown word (Käseü)
+--- exit code 1
+1/1 de.txt T X
+CSpell: Files checked: 1, Issues found: 2 in 1 file.

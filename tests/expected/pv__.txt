@@ -1,0 +1,7 @@
+sub/b.txt:1:6 - Unknown word (qwrt)
+sub/ig2.txt:1:6 - Unknown word (qwrt)
+--- exit code 1
+1/3 cspell.json T
+2/3 sub/b.txt T X
+3/3 sub/ig2.txt T X
+CSpell: Files checked: 3, Issues found: 2 in 2 files.

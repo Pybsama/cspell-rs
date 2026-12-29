@@ -1,0 +1,3 @@
+Negative glob exclusions are not supported: !keep.log
+--- exit code 0
+CSpell: Files checked: 0, Issues found: 0 in 0 files.

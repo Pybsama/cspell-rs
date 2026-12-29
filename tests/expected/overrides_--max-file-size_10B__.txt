@@ -1,0 +1,12 @@
+Negative glob exclusions are not supported: !keep.log
+--- exit code 1
+1/8 a.md T skipped (File exceeded max file size of 10)
+2/8 cspell.yaml T skipped (File exceeded max file size of 10)
+3/8 off/q.md T skipped (Excluded by overrides or languageSettings.)
+4/8 src/x.ts T skipped (File exceeded max file size of 10)
+5/8 src/y.ts T skipped (File exceeded max file size of 10)
+6/8 src/z.json T skipped (File exceeded max file size of 10)
+7/8 sub/n.txt T skipped (File exceeded max file size of 10)
+8/8 x.txt T skipped (File exceeded max file size of 10)
+CSpell: Files checked: 0, skipped: 8, Issues found: 0 in 0 files.
+No files found to check (8 skipped).

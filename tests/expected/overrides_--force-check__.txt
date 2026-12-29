@@ -1,0 +1,2 @@
+--- exit code 1
+error: --force-check requires --file, --files, or --file-list to be specified

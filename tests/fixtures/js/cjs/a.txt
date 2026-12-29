@@ -1,0 +1,3 @@
+helo wrld abc-12 ABC neext
+helo xx/yy/zz wrld // tail
+block helo wrld end

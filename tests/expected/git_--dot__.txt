@@ -1,0 +1,22 @@
+.dotfile:1:1 - Unknown word (wrdd)
+.github:1:1 - Unknown word (wrdd)
+deep/a/only.txt:1:1 - Unknown word (wrdd)
+deep/rooted.txt:1:1 - Unknown word (wrdd)
+dx.txt:1:1 - Unknown word (wrdd)
+keep.gen.ts:1:1 - Unknown word (wrdd)
+link_target/l.txt:1:1 - Unknown word (wrdd)
+src/ok.txt:1:1 - Unknown word (wrdd)
+--- exit code 1
+ 1/12 .dotfile T X
+ 2/12 .github T X
+ 3/12 .gitignore T
+ 4/12 cspell.json T
+ 5/12 deep/.gitignore T
+ 6/12 deep/a/only.txt T X
+ 7/12 deep/rooted.txt T X
+ 8/12 dx.txt T X
+ 9/12 keep.gen.ts T X
+10/12 link_target/l.txt T X
+11/12 list.txt T
+12/12 src/ok.txt T X
+CSpell: Files checked: 12, Issues found: 8 in 8 files.

@@ -1,0 +1,20 @@
+Word F Dictionary
+zzzz - [flagWords]*
+zzzz - [ignoreWords]*
+zzzz - [suggestWords]*
+zzzz - [words]*
+zzzz - aws*
+zzzz - coding-compound-ter*
+zzzz - companies*
+zzzz - computing-acronyms*
+zzzz - cryptocurrencies*
+zzzz - en_us*
+zzzz - en-common-misspelli*
+zzzz - filetypes*
+zzzz - public-licenses*
+zzzz - software-term-sugge*
+zzzz - software-tools*
+zzzz - softwareTerms*
+zzzz - web-services*
+--- exit code 1
+No matches found

@@ -1,0 +1,42 @@
+[33mcolur[39m:
+ - colour     - [33m 100[39m [90men-gb[39m
+ - Coeur      - [33m 101[39m [90men-gb[39m
+ - choler     - [33m 200[39m [90men-gb[39m
+ - cloud      - [33m 200[39m [90men-gb[39m
+ - clout      - [33m 200[39m [90men-gb[39m
+ - club       - [33m 200[39m [90men-gb[39m
+ - clue       - [33m 200[39m [90men-gb[39m
+ - coaler     - [33m 200[39m [90men-gb[39m
+ - coder      - [33m 200[39m [90men-gb[39m
+ - cola       - [33m 200[39m [90men-gb[39m
+ - colas      - [33m 200[39m [90men-gb[39m
+ - cold       - [33m 200[39m [90men-gb[39m
+ - colder     - [33m 200[39m [90men-gb[39m
+ - colds      - [33m 200[39m [90men-gb[39m
+ - coleus     - [33m 200[39m [90men-gb[39m
+ - coli       - [33m 200[39m [90men-gb[39m
+ - colic      - [33m 200[39m [90men-gb[39m
+ - coll       - [33m 200[39m [90men-gb[39m
+ - collar     - [33m 200[39m [90men-gb[39m
+ - colon      - [33m 200[39m [90men-gb[39m
+ - colours    - [33m 200[39m [90men-gb[39m
+ - cols       - [33m 200[39m [90men-gb[39m
+ - colt       - [33m 200[39m [90men-gb[39m
+ - colter     - [33m 200[39m [90men-gb[39m
+ - colts      - [33m 200[39m [90men-gb[39m
+ - column     - [33m 200[39m [90men-gb[39m
+ - comer      - [33m 200[39m [90men-gb[39m
+ - concur     - [33m 200[39m [90men-gb[39m
+ - cooler     - [33m 200[39m [90men-gb[39m
+ - coper      - [33m 200[39m [90men-gb[39m
+ - corer      - [33m 200[39m [90men-gb[39m
+ - corr       - [33m 200[39m [90men-gb[39m
+ - could      - [33m 200[39m [90men-gb[39m
+ - coup       - [33m 200[39m [90men-gb[39m
+ - court      - [33m 200[39m [90men-gb[39m
+ - cover      - [33m 200[39m [90men-gb[39m
+ - cower      - [33m 200[39m [90men-gb[39m
+ - coyer      - [33m 200[39m [90men-gb[39m
+ - occur      - [33m 200[39m [90men-gb[39m
+--- exit code 0
+

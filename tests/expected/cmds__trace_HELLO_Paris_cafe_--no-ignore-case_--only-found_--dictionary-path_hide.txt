@@ -1,0 +1,17 @@
+Word  F Dictionary
+hello * cpp
+hello * cpp-compound-words
+HELLO * cryptocurrencies*
+hello * en_us*
+hello * en-gb
+hello * golang
+hello * node
+Word  F Dictionary
+Paris * companies*
+Paris * en_us*
+Paris * en-gb
+Word F Dictionary
+cafe * en_us*
+cafe * en-gb
+--- exit code 0
+

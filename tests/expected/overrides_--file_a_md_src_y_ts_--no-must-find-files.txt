@@ -1,0 +1,18 @@
+Negative glob exclusions are not supported: !keep.log
+a.md:1:17 - Unknown word (tsonly)
+a.md:1:30 - Unknown word (colour)
+a.md:1:55 - Unknown word (nonword)
+a.md:2:4 - Unknown word (commentt)
+a.md:2:20 - Unknown word (tsonly)
+a.md:2:28 - Unknown word (stringg)
+a.md:2:36 - Unknown word (colour)
+a.md:3:7 - Unknown word (keywordd)
+a.md:3:19 - Unknown word (tsonly)
+src/y.ts:2:4 - Unknown word (commentt)
+src/y.ts:2:13 - Unknown word (mdonly)
+src/y.ts:2:28 - Unknown word (stringg)
+src/y.ts:3:26 - Unknown word (flavor)
+--- exit code 1
+1/1 a.md T X
+2/2 src/y.ts T X
+CSpell: Files checked: 2, Issues found: 13 in 2 files.

@@ -1,0 +1,8 @@
+a.yaml:1:12 - Unknown word (wrld's)
+a.yaml:1:20 - Unknown word (helo) fix: (hello)
+b.tex:1:27 - Unknown word (wrldē)
+b.tex:2:18 - Unknown word (helo) fix: (hello)
+--- exit code 1
+1/2 a.yaml T X
+2/2 b.tex T X
+CSpell: Files checked: 2, Issues found: 4 in 2 files.

@@ -1,0 +1,9 @@
+a.txt:1:6 - Unknown word (qwrt)
+sub/b.txt:1:6 - Unknown word (qwrt)
+sub/deeper/c.txt:1:6 - Unknown word (qwrt)
+--- exit code 1
+1/4 a.txt T X
+2/4 package.json T
+3/4 sub/b.txt T X
+4/4 sub/deeper/c.txt T X
+CSpell: Files checked: 4, Issues found: 3 in 3 files.

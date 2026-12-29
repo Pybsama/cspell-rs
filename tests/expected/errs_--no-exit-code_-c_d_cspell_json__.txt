@@ -1,0 +1,15 @@
+--- exit code 1
+Configuration Configuration Loader Error: Failed to resolve configuration file: "./nope.json" referenced from "./d/cspell.json"
+Failed to process "<DIR>/errs/b.txt" Configuration Loader Error: Failed to resolve configuration file: "./nope.json" referenced from "./d/cspell.json"
+Dictionary Error with (m) Error: ENOENT: no such file or directory, open '<DIR>/errs/d/missing.txt'
+1/5 b.txt T skipped X
+Failed to process "<DIR>/errs/bad.json" Configuration Loader Error: Failed to resolve configuration file: "./nope.json" referenced from "./d/cspell.json"
+2/5 bad.json T skipped X
+Failed to process "<DIR>/errs/d/a.txt" Configuration Loader Error: Failed to resolve configuration file: "./nope.json" referenced from "./d/cspell.json"
+3/5 d/a.txt T skipped X
+Failed to process "<DIR>/errs/d/cspell.json" Configuration Loader Error: Failed to resolve configuration file: "./nope.json" referenced from "./d/cspell.json"
+4/5 d/cspell.json T skipped X
+Failed to process "<DIR>/errs/dict.json" Configuration Loader Error: Failed to resolve configuration file: "./nope.json" referenced from "./d/cspell.json"
+5/5 dict.json T skipped X
+-------------------------------------------
+CSpell: Files checked: 0, skipped: 5, Issues found: 0 in 5 files with 6 errors.

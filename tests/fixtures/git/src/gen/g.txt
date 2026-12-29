@@ -1,0 +1,1 @@
+wrdd src/gen/g.txt

@@ -1,0 +1,36 @@
+a/a.txt:1:1 - Unknown word (rootword)
+a/a.txt:1:22 - Unknown word (pword)
+a/b/abs.txt:1:1 - Unknown word (rootword)
+a/b/abs.txt:1:22 - Unknown word (pword)
+a/b/b.txt:1:1 - Unknown word (rootword)
+a/b/b.txt:1:22 - Unknown word (pword)
+a/igdir/i.txt:1:1 - Unknown word (rootword)
+a/igdir/i.txt:1:22 - Unknown word (pword)
+c/c.txt:1:1 - Unknown word (rootword)
+c/c.txt:1:10 - Unknown word (aword)
+c/c.txt:1:22 - Unknown word (pword)
+cspell.json:1:12 - Unknown word (rootword)
+cspell.json:1:39 - Unknown word (igdir)
+igdir/i.txt:1:1 - Unknown word (rootword)
+igdir/i.txt:1:10 - Unknown word (aword)
+igdir/i.txt:1:22 - Unknown word (pword)
+pk/p.txt:1:1 - Unknown word (rootword)
+pk/p.txt:1:10 - Unknown word (aword)
+r.txt:1:1 - Unknown word (rootword)
+r.txt:1:10 - Unknown word (aword)
+r.txt:1:22 - Unknown word (pword)
+--- exit code 1
+ 1/13 a/a.txt T X
+ 2/13 a/abs.txt T skipped (Excluded by ignorePaths.)
+ 3/13 a/b/abs.txt T X
+ 4/13 a/b/b.txt T X
+ 5/13 a/b/b2.txt T skipped (Excluded by ignorePaths.)
+ 6/13 a/cspell.json T
+ 7/13 a/igdir/i.txt T X
+ 8/13 c/c.txt T X
+ 9/13 cspell.json T X
+10/13 igdir/i.txt T X
+11/13 pk/p.txt T X
+12/13 pk/package.json T
+13/13 r.txt T X
+CSpell: Files checked: 11, skipped: 2, Issues found: 21 in 9 files.

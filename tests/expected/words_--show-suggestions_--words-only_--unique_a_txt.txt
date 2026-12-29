@@ -1,0 +1,31 @@
+frobnicates
+foozlebar
+xbarz
+doqux
+recieve
+myblurg
+blurgy
+ablurgx
+hte
+Hte
+HTE
+badword
+Badword
+badwords
+crazzy
+multi
+foobaz
+wrod
+blacklist
+blackList
+BlackList
+helo
+wrold
+LSTMs
+hellooooo
+résumé
+theyre
+dont
+--- exit code 1
+1/1 a.txt T X
+CSpell: Files checked: 1, Issues found: 33 in 1 file.

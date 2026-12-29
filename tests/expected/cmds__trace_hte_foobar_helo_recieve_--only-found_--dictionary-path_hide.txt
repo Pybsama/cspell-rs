@@ -1,0 +1,18 @@
+Word       F Dictionary
+hte->(the) ! [flagWords]*
+hte->(the) - en-common-misspelli*
+Word   F Dictionary
+foobar * [words]*
+foobar * cpp
+foobar * cpp-compound-words
+foobar * en_us*
+foobar * en-gb
+Word          F Dictionary
+helo          I [ignoreWords]*
+helo->(hello) - en-common-misspelli*
+helo          * python
+Word               F Dictionary
+recieve->(receive) - [suggestWords]*
+recieve->(receive) - en-common-misspelli*
+--- exit code 0
+

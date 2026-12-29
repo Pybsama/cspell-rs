@@ -1,0 +1,635 @@
+{
+    "issues": [
+        {
+            "uri": "file://<DIR>/texts/a.txt",
+            "text": "helllo",
+            "offset": 0,
+            "length": 6,
+            "row": 1,
+            "col": 1,
+            "line": {
+                "text": "helllo wrold\r\n",
+                "offset": 0
+            },
+            "isFlagged": false,
+            "context": {
+                "text": "helllo wrold\r\n",
+                "offset": 0
+            }
+        },
+        {
+            "uri": "file://<DIR>/texts/a.txt",
+            "text": "wrold",
+            "offset": 7,
+            "length": 5,
+            "row": 1,
+            "col": 8,
+            "line": {
+                "text": "helllo wrold\r\n",
+                "offset": 0
+            },
+            "isFlagged": false,
+            "suggestions": [
+                "world"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "world",
+                    "isPreferred": true
+                }
+            ],
+            "hasPreferredSuggestions": true,
+            "hasSimpleSuggestions": true,
+            "context": {
+                "text": "helllo wrold\r\n",
+                "offset": 0
+            }
+        },
+        {
+            "uri": "file://<DIR>/texts/a.txt",
+            "text": "linne",
+            "offset": 21,
+            "length": 5,
+            "row": 2,
+            "col": 8,
+            "line": {
+                "text": "second linne\rthird linee\n",
+                "offset": 14
+            },
+            "isFlagged": false,
+            "context": {
+                "text": "second linne\rthird linee\n",
+                "offset": 14
+            }
+        },
+        {
+            "uri": "file://<DIR>/texts/a.txt",
+            "text": "linee",
+            "offset": 33,
+            "length": 5,
+            "row": 2,
+            "col": 20,
+            "line": {
+                "text": "second linne\rthird linee\n",
+                "offset": 14
+            },
+            "isFlagged": false,
+            "context": {
+                "text": "second linne\rthird linee\n",
+                "offset": 14
+            }
+        },
+        {
+            "uri": "file://<DIR>/texts/a.txt",
+            "text": "tabbbed",
+            "offset": 40,
+            "length": 7,
+            "row": 3,
+            "col": 2,
+            "line": {
+                "text": "\ttabbbed 😀😀 emojii 日本語wordd 한국어 кирилица ελληνικα\n",
+                "offset": 39
+            },
+            "isFlagged": false,
+            "context": {
+                "text": "\ttabbbed 😀😀 emojii 日本語wordd 한국어 кирилица ελληνικα\n",
+                "offset": 39
+            }
+        },
+        {
+            "uri": "file://<DIR>/texts/a.txt",
+            "text": "emojii",
+            "offset": 53,
+            "length": 6,
+            "row": 3,
+            "col": 15,
+            "line": {
+                "text": "\ttabbbed 😀😀 emojii 日本語wordd 한국어 кирилица ελληνικα\n",
+                "offset": 39
+            },
+            "isFlagged": false,
+            "suggestions": [
+                "emoji"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "emoji",
+                    "isPreferred": true
+                }
+            ],
+            "hasPreferredSuggestions": true,
+            "hasSimpleSuggestions": true,
+            "context": {
+                "text": "\ttabbbed 😀😀 emojii 日本語wordd 한국어 кирилица ελληνικα\n",
+                "offset": 39
+            }
+        },
+        {
+            "uri": "file://<DIR>/texts/a.txt",
+            "text": "wordd",
+            "offset": 63,
+            "length": 5,
+            "row": 3,
+            "col": 25,
+            "line": {
+                "text": "\ttabbbed 😀😀 emojii 日本語wordd 한국어 кирилица ελληνικα\n",
+                "offset": 39
+            },
+            "isFlagged": false,
+            "suggestions": [
+                "world",
+                "word"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "world",
+                    "isPreferred": true
+                },
+                {
+                    "word": "word",
+                    "isPreferred": true
+                }
+            ],
+            "hasPreferredSuggestions": true,
+            "hasSimpleSuggestions": true,
+            "context": {
+                "text": "\ttabbbed 😀😀 emojii 日本語wordd 한국어 кирилица ελληνικα\n",
+                "offset": 39
+            }
+        },
+        {
+            "uri": "file://<DIR>/texts/a.txt",
+            "text": "кирилица",
+            "offset": 73,
+            "length": 8,
+            "row": 3,
+            "col": 35,
+            "line": {
+                "text": "\ttabbbed 😀😀 emojii 日本語wordd 한국어 кирилица ελληνικα\n",
+                "offset": 39
+            },
+            "isFlagged": false,
+            "context": {
+                "text": "\ttabbbed 😀😀 emojii 日本語wordd 한국어 кирилица ελληνικα\n",
+                "offset": 39
+            }
+        },
+        {
+            "uri": "file://<DIR>/texts/a.txt",
+            "text": "ελληνικα",
+            "offset": 82,
+            "length": 8,
+            "row": 3,
+            "col": 44,
+            "line": {
+                "text": "\ttabbbed 😀😀 emojii 日本語wordd 한국어 кирилица ελληνικα\n",
+                "offset": 39
+            },
+            "isFlagged": false,
+            "context": {
+                "text": "\ttabbbed 😀😀 emojii 日本語wordd 한국어 кирилица ελληνικα\n",
+                "offset": 39
+            }
+        },
+        {
+            "uri": "file://<DIR>/texts/a.txt",
+            "text": "hyphenn",
+            "offset": 96,
+            "length": 7,
+            "row": 4,
+            "col": 6,
+            "line": {
+                "text": "soft­hyphenn écoleq naïve\n",
+                "offset": 91
+            },
+            "isFlagged": false,
+            "context": {
+                "text": "soft­hyphenn écoleq naïve\n",
+                "offset": 91
+            }
+        },
+        {
+            "uri": "file://<DIR>/texts/a.txt",
+            "text": "écoleq",
+            "offset": 104,
+            "length": 7,
+            "row": 4,
+            "col": 14,
+            "line": {
+                "text": "soft­hyphenn écoleq naïve\n",
+                "offset": 91
+            },
+            "isFlagged": false,
+            "context": {
+                "text": "soft­hyphenn écoleq naïve\n",
+                "offset": 91
+            }
+        },
+        {
+            "uri": "file://<DIR>/texts/a.txt",
+            "text": "abcdq",
+            "offset": 142,
+            "length": 5,
+            "row": 5,
+            "col": 24,
+            "line": {
+                "text": "0xdeadbeef #ff00aa 1234abcdq 5mm 10px foo_barrq SNAKE_CASEE kebab-casee https://exmple.com/pathh?qq=1 a@bcdef.com\n",
+                "offset": 119
+            },
+            "isFlagged": false,
+            "context": {
+                "text": "0xdeadbeef #ff00aa 1234abcdq 5mm 10px foo_barrq SNAKE_CASEE kebab-casee https://exmple.com/pathh?qq=1 a@bcdef.com\n",
+                "offset": 119
+            }
+        },
+        {
+            "uri": "file://<DIR>/texts/a.txt",
+            "text": "barrq",
+            "offset": 161,
+            "length": 5,
+            "row": 5,
+            "col": 43,
+            "line": {
+                "text": "0xdeadbeef #ff00aa 1234abcdq 5mm 10px foo_barrq SNAKE_CASEE kebab-casee https://exmple.com/pathh?qq=1 a@bcdef.com\n",
+                "offset": 119
+            },
+            "isFlagged": false,
+            "context": {
+                "text": "0xdeadbeef #ff00aa 1234abcdq 5mm 10px foo_barrq SNAKE_CASEE kebab-casee https://exmple.com/pathh?qq=1 a@bcdef.com\n",
+                "offset": 119
+            }
+        },
+        {
+            "uri": "file://<DIR>/texts/a.txt",
+            "text": "CASEE",
+            "offset": 173,
+            "length": 5,
+            "row": 5,
+            "col": 55,
+            "line": {
+                "text": "0xdeadbeef #ff00aa 1234abcdq 5mm 10px foo_barrq SNAKE_CASEE kebab-casee https://exmple.com/pathh?qq=1 a@bcdef.com\n",
+                "offset": 119
+            },
+            "isFlagged": false,
+            "context": {
+                "text": "0xdeadbeef #ff00aa 1234abcdq 5mm 10px foo_barrq SNAKE_CASEE kebab-casee https://exmple.com/pathh?qq=1 a@bcdef.com\n",
+                "offset": 119
+            }
+        },
+        {
+            "uri": "file://<DIR>/texts/a.txt",
+            "text": "casee",
+            "offset": 185,
+            "length": 5,
+            "row": 5,
+            "col": 67,
+            "line": {
+                "text": "0xdeadbeef #ff00aa 1234abcdq 5mm 10px foo_barrq SNAKE_CASEE kebab-casee https://exmple.com/pathh?qq=1 a@bcdef.com\n",
+                "offset": 119
+            },
+            "isFlagged": false,
+            "context": {
+                "text": "0xdeadbeef #ff00aa 1234abcdq 5mm 10px foo_barrq SNAKE_CASEE kebab-casee https://exmple.com/pathh?qq=1 a@bcdef.com\n",
+                "offset": 119
+            }
+        },
+        {
+            "uri": "file://<DIR>/texts/hash.txt",
+            "text": "integrityy",
+            "offset": 82,
+            "length": 10,
+            "row": 1,
+            "col": 83,
+            "line": {
+                "text": "sha512-abcDEFghiJKLmnoPQRstuVWXyz0123456789abcDEFghiJKLmnoPQRstuVWXyz0123456789== integrityy\n",
+                "offset": 0
+            },
+            "isFlagged": false,
+            "context": {
+                "text": "sha512-abcDEFghiJKLmnoPQRstuVWXyz0123456789abcDEFghiJKLmnoPQRstuVWXyz0123456789== integrityy\n",
+                "offset": 0
+            }
+        },
+        {
+            "uri": "file://<DIR>/texts/hash.txt",
+            "text": "beefdeadbeefq",
+            "offset": 186,
+            "length": 13,
+            "row": 3,
+            "col": 38,
+            "line": {
+                "text": "9f86d081-884c-7d65-9a2f-eaa0c55ad015 beefdeadbeefq\n",
+                "offset": 149
+            },
+            "isFlagged": false,
+            "context": {
+                "text": "9f86d081-884c-7d65-9a2f-eaa0c55ad015 beefdeadbeefq\n",
+                "offset": 149
+            }
+        },
+        {
+            "uri": "file://<DIR>/texts/l1.txt",
+            "text": "brokenn",
+            "offset": 16,
+            "length": 7,
+            "row": 1,
+            "col": 17,
+            "line": {
+                "text": "caf� latin1x �� brokenn\n",
+                "offset": 0
+            },
+            "isFlagged": false,
+            "context": {
+                "text": "caf� latin1x �� brokenn\n",
+                "offset": 0
+            }
+        },
+        {
+            "uri": "file://<DIR>/texts/noext",
+            "text": "plainn",
+            "offset": 0,
+            "length": 6,
+            "row": 1,
+            "col": 1,
+            "line": {
+                "text": "plainn noext",
+                "offset": 0
+            },
+            "isFlagged": false,
+            "context": {
+                "text": "plainn noext",
+                "offset": 0
+            }
+        },
+        {
+            "uri": "file://<DIR>/texts/noext",
+            "text": "noext",
+            "offset": 7,
+            "length": 5,
+            "row": 1,
+            "col": 8,
+            "line": {
+                "text": "plainn noext",
+                "offset": 0
+            },
+            "isFlagged": false,
+            "context": {
+                "text": "plainn noext",
+                "offset": 0
+            }
+        },
+        {
+            "uri": "file://<DIR>/texts/u16.txt",
+            "text": "helllo",
+            "offset": 0,
+            "length": 6,
+            "row": 1,
+            "col": 1,
+            "line": {
+                "text": "helllo wrold\n",
+                "offset": 0
+            },
+            "isFlagged": false,
+            "context": {
+                "text": "helllo wrold\n",
+                "offset": 0
+            }
+        },
+        {
+            "uri": "file://<DIR>/texts/u16.txt",
+            "text": "wrold",
+            "offset": 7,
+            "length": 5,
+            "row": 1,
+            "col": 8,
+            "line": {
+                "text": "helllo wrold\n",
+                "offset": 0
+            },
+            "isFlagged": false,
+            "suggestions": [
+                "world"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "world",
+                    "isPreferred": true
+                }
+            ],
+            "hasPreferredSuggestions": true,
+            "hasSimpleSuggestions": true,
+            "context": {
+                "text": "helllo wrold\n",
+                "offset": 0
+            }
+        },
+        {
+            "uri": "file://<DIR>/texts/u16.txt",
+            "text": "linne",
+            "offset": 13,
+            "length": 5,
+            "row": 2,
+            "col": 1,
+            "line": {
+                "text": "linne2 linnee",
+                "offset": 13
+            },
+            "isFlagged": false,
+            "context": {
+                "text": "linne2 linnee",
+                "offset": 13
+            }
+        },
+        {
+            "uri": "file://<DIR>/texts/u16.txt",
+            "text": "linnee",
+            "offset": 20,
+            "length": 6,
+            "row": 2,
+            "col": 8,
+            "line": {
+                "text": "linne2 linnee",
+                "offset": 13
+            },
+            "isFlagged": false,
+            "context": {
+                "text": "linne2 linnee",
+                "offset": 13
+            }
+        },
+        {
+            "uri": "file://<DIR>/texts/uni.txt",
+            "text": "ŒUVRE",
+            "offset": 0,
+            "length": 5,
+            "row": 1,
+            "col": 1,
+            "line": {
+                "text": "ŒUVRE ÆON İstanbul ǅungla ﬁnnish straße STRASSE Straẞe ’tis ‘quot’ l’école aujourd’huii\n",
+                "offset": 0
+            },
+            "isFlagged": false,
+            "context": {
+                "text": "ŒUVRE ÆON İstanbul ǅungla ﬁnnish straße STRASSE Straẞe ’tis ‘quot’ l’école aujourd’huii\n",
+                "offset": 0
+            }
+        },
+        {
+            "uri": "file://<DIR>/texts/uni.txt",
+            "text": "İstanbul",
+            "offset": 10,
+            "length": 8,
+            "row": 1,
+            "col": 11,
+            "line": {
+                "text": "ŒUVRE ÆON İstanbul ǅungla ﬁnnish straße STRASSE Straẞe ’tis ‘quot’ l’école aujourd’huii\n",
+                "offset": 0
+            },
+            "isFlagged": false,
+            "context": {
+                "text": "ŒUVRE ÆON İstanbul ǅungla ﬁnnish straße STRASSE Straẞe ’tis ‘quot’ l’école aujourd’huii\n",
+                "offset": 0
+            }
+        },
+        {
+            "uri": "file://<DIR>/texts/uni.txt",
+            "text": "ǅungla",
+            "offset": 19,
+            "length": 6,
+            "row": 1,
+            "col": 20,
+            "line": {
+                "text": "ŒUVRE ÆON İstanbul ǅungla ﬁnnish straße STRASSE Straẞe ’tis ‘quot’ l’école aujourd’huii\n",
+                "offset": 0
+            },
+            "isFlagged": false,
+            "context": {
+                "text": "ŒUVRE ÆON İstanbul ǅungla ﬁnnish straße STRASSE Straẞe ’tis ‘quot’ l’école aujourd’huii\n",
+                "offset": 0
+            }
+        },
+        {
+            "uri": "file://<DIR>/texts/uni.txt",
+            "text": "ﬁnnish",
+            "offset": 26,
+            "length": 6,
+            "row": 1,
+            "col": 27,
+            "line": {
+                "text": "ŒUVRE ÆON İstanbul ǅungla ﬁnnish straße STRASSE Straẞe ’tis ‘quot’ l’école aujourd’huii\n",
+                "offset": 0
+            },
+            "isFlagged": false,
+            "context": {
+                "text": "ŒUVRE ÆON İstanbul ǅungla ﬁnnish straße STRASSE Straẞe ’tis ‘quot’ l’école aujourd’huii\n",
+                "offset": 0
+            }
+        },
+        {
+            "uri": "file://<DIR>/texts/uni.txt",
+            "text": "straße",
+            "offset": 33,
+            "length": 6,
+            "row": 1,
+            "col": 34,
+            "line": {
+                "text": "ŒUVRE ÆON İstanbul ǅungla ﬁnnish straße STRASSE Straẞe ’tis ‘quot’ l’école aujourd’huii\n",
+                "offset": 0
+            },
+            "isFlagged": false,
+            "context": {
+                "text": "ŒUVRE ÆON İstanbul ǅungla ﬁnnish straße STRASSE Straẞe ’tis ‘quot’ l’école aujourd’huii\n",
+                "offset": 0
+            }
+        },
+        {
+            "uri": "file://<DIR>/texts/uni.txt",
+            "text": "STRASSE",
+            "offset": 40,
+            "length": 7,
+            "row": 1,
+            "col": 41,
+            "line": {
+                "text": "ŒUVRE ÆON İstanbul ǅungla ﬁnnish straße STRASSE Straẞe ’tis ‘quot’ l’école aujourd’huii\n",
+                "offset": 0
+            },
+            "isFlagged": false,
+            "context": {
+                "text": "ŒUVRE ÆON İstanbul ǅungla ﬁnnish straße STRASSE Straẞe ’tis ‘quot’ l’école aujourd’huii\n",
+                "offset": 0
+            }
+        },
+        {
+            "uri": "file://<DIR>/texts/uni.txt",
+            "text": "Stra",
+            "offset": 48,
+            "length": 4,
+            "row": 1,
+            "col": 49,
+            "line": {
+                "text": "ŒUVRE ÆON İstanbul ǅungla ﬁnnish straße STRASSE Straẞe ’tis ‘quot’ l’école aujourd’huii\n",
+                "offset": 0
+            },
+            "isFlagged": false,
+            "context": {
+                "text": "ŒUVRE ÆON İstanbul ǅungla ﬁnnish straße STRASSE Straẞe ’tis ‘quot’ l’école aujourd’huii\n",
+                "offset": 0
+            }
+        },
+        {
+            "uri": "file://<DIR>/texts/uni.txt",
+            "text": "l’école",
+            "offset": 67,
+            "length": 7,
+            "row": 1,
+            "col": 68,
+            "line": {
+                "text": "ŒUVRE ÆON İstanbul ǅungla ﬁnnish straße STRASSE Straẞe ’tis ‘quot’ l’école aujourd’huii\n",
+                "offset": 0
+            },
+            "isFlagged": false,
+            "context": {
+                "text": "ŒUVRE ÆON İstanbul ǅungla ﬁnnish straße STRASSE Straẞe ’tis ‘quot’ l’école aujourd’huii\n",
+                "offset": 0
+            }
+        },
+        {
+            "uri": "file://<DIR>/texts/uni.txt",
+            "text": "aujourd’huii",
+            "offset": 75,
+            "length": 12,
+            "row": 1,
+            "col": 76,
+            "line": {
+                "text": "ŒUVRE ÆON İstanbul ǅungla ﬁnnish straße STRASSE Straẞe ’tis ‘quot’ l’école aujourd’huii\n",
+                "offset": 0
+            },
+            "isFlagged": false,
+            "context": {
+                "text": "ŒUVRE ÆON İstanbul ǅungla ﬁnnish straße STRASSE Straẞe ’tis ‘quot’ l’école aujourd’huii\n",
+                "offset": 0
+            }
+        }
+    ],
+    "info": [],
+    "debug": [],
+    "error": [],
+    "progress": [],
+    "result": {
+        "files": 9,
+        "filesWithIssues": [
+            "a.txt",
+            "hash.txt",
+            "l1.txt",
+            "noext",
+            "u16.txt",
+            "uni.txt"
+        ],
+        "issues": 33,
+        "errors": 0,
+        "cachedFiles": 9,
+        "skippedFiles": 1
+    }
+}
+--- exit code 1
+

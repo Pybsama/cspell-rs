@@ -1,0 +1,24 @@
+Zork:
+ - Zorn
+ - Zonk
+ - Zori
+ - Bork
+ - cork
+ - Cork
+ - Dork
+ - Fork
+ - Pork
+ - Work
+ - york
+ - York
+colour*:
+ - color
+ - colors
+ - Coloured
+ - colure
+ - clojure
+ - colored
+ - colorer
+ - colures
+--- exit code 0
+

@@ -1,0 +1,514 @@
+{
+    "issues": [
+        {
+            "text": "paris",
+            "offset": 0,
+            "line": {
+                "text": "paris Paris PARIS hanoi HaNoi errorcode zzx abq helo helo helo wrold wrld tst\n",
+                "offset": 0
+            },
+            "length": 5,
+            "isFlagged": false,
+            "isFound": false,
+            "suggestions": [
+                "Paris",
+                "pairs",
+                "Parsi",
+                "pars",
+                "par's"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "Paris"
+                },
+                {
+                    "word": "pairs"
+                },
+                {
+                    "word": "Parsi"
+                },
+                {
+                    "word": "pars"
+                },
+                {
+                    "word": "par's"
+                }
+            ],
+            "row": 1,
+            "col": 1,
+            "uri": "file://<DIR>/flags/b.md",
+            "context": {
+                "text": "paris Paris PARIS hanoi HaNoi errorcode zzx abq helo helo helo wrold wrld tst\n",
+                "offset": 0
+            }
+        },
+        {
+            "text": "hanoi",
+            "offset": 18,
+            "line": {
+                "text": "paris Paris PARIS hanoi HaNoi errorcode zzx abq helo helo helo wrold wrld tst\n",
+                "offset": 0
+            },
+            "length": 5,
+            "isFlagged": false,
+            "isFound": false,
+            "suggestions": [
+                "Hanoi",
+                "danio",
+                "haji",
+                "halo",
+                "hand"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "Hanoi"
+                },
+                {
+                    "word": "danio"
+                },
+                {
+                    "word": "haji"
+                },
+                {
+                    "word": "halo"
+                },
+                {
+                    "word": "hand"
+                }
+            ],
+            "row": 1,
+            "col": 19,
+            "uri": "file://<DIR>/flags/b.md",
+            "context": {
+                "text": "paris Paris PARIS hanoi HaNoi errorcode zzx abq helo helo helo wrold wrld tst\n",
+                "offset": 0
+            }
+        },
+        {
+            "text": "Noi",
+            "offset": 26,
+            "line": {
+                "text": "paris Paris PARIS hanoi HaNoi errorcode zzx abq helo helo helo wrold wrld tst\n",
+                "offset": 0
+            },
+            "length": 3,
+            "isFlagged": false,
+            "isFound": false,
+            "suggestions": [
+                "nodi",
+                "noil",
+                "noir",
+                "nob",
+                "nod"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "nodi",
+                    "wordAdjustedToMatchCase": "Nodi"
+                },
+                {
+                    "word": "noil",
+                    "wordAdjustedToMatchCase": "Noil"
+                },
+                {
+                    "word": "noir",
+                    "wordAdjustedToMatchCase": "Noir"
+                },
+                {
+                    "word": "nob",
+                    "wordAdjustedToMatchCase": "Nob"
+                },
+                {
+                    "word": "nod",
+                    "wordAdjustedToMatchCase": "Nod"
+                }
+            ],
+            "row": 1,
+            "col": 27,
+            "uri": "file://<DIR>/flags/b.md",
+            "context": {
+                "text": "paris Paris PARIS hanoi HaNoi errorcode zzx abq helo helo helo wrold wrld tst\n",
+                "offset": 0
+            }
+        },
+        {
+            "text": "zzx",
+            "offset": 40,
+            "line": {
+                "text": "paris Paris PARIS hanoi HaNoi errorcode zzx abq helo helo helo wrold wrld tst\n",
+                "offset": 0
+            },
+            "length": 3,
+            "isFlagged": false,
+            "isFound": false,
+            "suggestions": [
+                "Zzz",
+                "ZRX"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "Zzz"
+                },
+                {
+                    "word": "ZRX"
+                }
+            ],
+            "row": 1,
+            "col": 41,
+            "uri": "file://<DIR>/flags/b.md",
+            "context": {
+                "text": "paris Paris PARIS hanoi HaNoi errorcode zzx abq helo helo helo wrold wrld tst\n",
+                "offset": 0
+            }
+        },
+        {
+            "text": "abq",
+            "offset": 44,
+            "line": {
+                "text": "paris Paris PARIS hanoi HaNoi errorcode zzx abq helo helo helo wrold wrld tst\n",
+                "offset": 0
+            },
+            "length": 3,
+            "isFlagged": false,
+            "isFound": false,
+            "suggestions": [
+                "aba",
+                "abb",
+                "abl",
+                "abo",
+                "abr"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "aba"
+                },
+                {
+                    "word": "abb"
+                },
+                {
+                    "word": "abl"
+                },
+                {
+                    "word": "abo"
+                },
+                {
+                    "word": "abr"
+                }
+            ],
+            "row": 1,
+            "col": 45,
+            "uri": "file://<DIR>/flags/b.md",
+            "context": {
+                "text": "paris Paris PARIS hanoi HaNoi errorcode zzx abq helo helo helo wrold wrld tst\n",
+                "offset": 0
+            }
+        },
+        {
+            "text": "helo",
+            "offset": 48,
+            "line": {
+                "text": "paris Paris PARIS hanoi HaNoi errorcode zzx abq helo helo helo wrold wrld tst\n",
+                "offset": 0
+            },
+            "length": 4,
+            "isFlagged": false,
+            "isFound": false,
+            "suggestions": [
+                "hello",
+                "halo",
+                "held",
+                "hell",
+                "helm"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "hello",
+                    "isPreferred": true
+                },
+                {
+                    "word": "halo"
+                },
+                {
+                    "word": "held"
+                },
+                {
+                    "word": "hell"
+                },
+                {
+                    "word": "helm"
+                }
+            ],
+            "row": 1,
+            "col": 49,
+            "uri": "file://<DIR>/flags/b.md",
+            "hasPreferredSuggestions": true,
+            "hasSimpleSuggestions": true,
+            "context": {
+                "text": "paris Paris PARIS hanoi HaNoi errorcode zzx abq helo helo helo wrold wrld tst\n",
+                "offset": 0
+            }
+        },
+        {
+            "text": "helo",
+            "offset": 53,
+            "line": {
+                "text": "paris Paris PARIS hanoi HaNoi errorcode zzx abq helo helo helo wrold wrld tst\n",
+                "offset": 0
+            },
+            "length": 4,
+            "isFlagged": false,
+            "isFound": false,
+            "suggestions": [
+                "hello",
+                "halo",
+                "held",
+                "hell",
+                "helm"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "hello",
+                    "isPreferred": true
+                },
+                {
+                    "word": "halo"
+                },
+                {
+                    "word": "held"
+                },
+                {
+                    "word": "hell"
+                },
+                {
+                    "word": "helm"
+                }
+            ],
+            "row": 1,
+            "col": 54,
+            "uri": "file://<DIR>/flags/b.md",
+            "hasPreferredSuggestions": true,
+            "hasSimpleSuggestions": true,
+            "context": {
+                "text": "paris Paris PARIS hanoi HaNoi errorcode zzx abq helo helo helo wrold wrld tst\n",
+                "offset": 0
+            }
+        },
+        {
+            "text": "wrold",
+            "offset": 63,
+            "line": {
+                "text": "paris Paris PARIS hanoi HaNoi errorcode zzx abq helo helo helo wrold wrld tst\n",
+                "offset": 0
+            },
+            "length": 5,
+            "isFlagged": false,
+            "isFound": false,
+            "suggestions": [
+                "world",
+                "World",
+                "wold",
+                "word",
+                "worlds"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "world",
+                    "isPreferred": true
+                },
+                {
+                    "word": "World"
+                },
+                {
+                    "word": "wold"
+                },
+                {
+                    "word": "word"
+                },
+                {
+                    "word": "worlds"
+                }
+            ],
+            "row": 1,
+            "col": 64,
+            "uri": "file://<DIR>/flags/b.md",
+            "hasPreferredSuggestions": true,
+            "hasSimpleSuggestions": true,
+            "context": {
+                "text": "paris Paris PARIS hanoi HaNoi errorcode zzx abq helo helo helo wrold wrld tst\n",
+                "offset": 0
+            }
+        },
+        {
+            "text": "wrld",
+            "offset": 69,
+            "line": {
+                "text": "paris Paris PARIS hanoi HaNoi errorcode zzx abq helo helo helo wrold wrld tst\n",
+                "offset": 0
+            },
+            "length": 4,
+            "isFlagged": false,
+            "isFound": false,
+            "suggestions": [
+                "weld",
+                "wild",
+                "wold",
+                "world",
+                "Wald"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "weld"
+                },
+                {
+                    "word": "wild"
+                },
+                {
+                    "word": "wold"
+                },
+                {
+                    "word": "world"
+                },
+                {
+                    "word": "Wald"
+                }
+            ],
+            "row": 1,
+            "col": 70,
+            "uri": "file://<DIR>/flags/b.md",
+            "context": {
+                "text": "paris Paris PARIS hanoi HaNoi errorcode zzx abq helo helo helo wrold wrld tst\n",
+                "offset": 0
+            }
+        },
+        {
+            "text": "tst",
+            "offset": 74,
+            "line": {
+                "text": "paris Paris PARIS hanoi HaNoi errorcode zzx abq helo helo helo wrold wrld tst\n",
+                "offset": 0
+            },
+            "length": 3,
+            "isFlagged": false,
+            "isFound": false,
+            "suggestions": [
+                "test",
+                "tost",
+                "tat",
+                "tit",
+                "tot"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "test"
+                },
+                {
+                    "word": "tost"
+                },
+                {
+                    "word": "tat"
+                },
+                {
+                    "word": "tit"
+                },
+                {
+                    "word": "tot"
+                }
+            ],
+            "row": 1,
+            "col": 75,
+            "uri": "file://<DIR>/flags/b.md",
+            "context": {
+                "text": "paris Paris PARIS hanoi HaNoi errorcode zzx abq helo helo helo wrold wrld tst\n",
+                "offset": 0
+            }
+        },
+        {
+            "text": "qqq",
+            "offset": 141,
+            "line": {
+                "text": "qqq www eee rrr ttt yyy uuu iii ooo\n",
+                "offset": 141
+            },
+            "length": 3,
+            "isFlagged": false,
+            "isFound": false,
+            "suggestions": [
+                "Qq",
+                "sqq"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "Qq"
+                },
+                {
+                    "word": "sqq"
+                }
+            ],
+            "row": 3,
+            "col": 1,
+            "uri": "file://<DIR>/flags/b.md",
+            "context": {
+                "text": "qqq www eee rrr ttt yyy uuu iii ooo\n",
+                "offset": 141
+            }
+        },
+        {
+            "text": "eee",
+            "offset": 149,
+            "line": {
+                "text": "qqq www eee rrr ttt yyy uuu iii ooo\n",
+                "offset": 141
+            },
+            "length": 3,
+            "isFlagged": false,
+            "isFound": false,
+            "suggestions": [
+                "epee",
+                "épée",
+                "ee",
+                "eek",
+                "eel"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "epee"
+                },
+                {
+                    "word": "épée"
+                },
+                {
+                    "word": "ee"
+                },
+                {
+                    "word": "eek"
+                },
+                {
+                    "word": "eel"
+                }
+            ],
+            "row": 3,
+            "col": 9,
+            "uri": "file://<DIR>/flags/b.md",
+            "context": {
+                "text": "qqq www eee rrr ttt yyy uuu iii ooo\n",
+                "offset": 141
+            }
+        }
+    ],
+    "info": [],
+    "debug": [],
+    "error": [],
+    "progress": [],
+    "result": {
+        "files": 1,
+        "filesWithIssues": [
+            "b.md"
+        ],
+        "issues": 12,
+        "errors": 0,
+        "cachedFiles": 0,
+        "skippedFiles": 0
+    }
+}
+--- exit code 1
+

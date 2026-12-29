@@ -1,0 +1,23 @@
+helo:
+ - hello *
+ - helio
+ - Hel
+ - halo
+ - held
+ - hell
+ - helm
+ - helot
+ - help
+ - hero
+wrold:
+ - world *
+ - World
+ - wold
+ - word
+ - weld
+ - wild
+ - woald
+ - wooled
+ - would
+--- exit code 0
+

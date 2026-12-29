@@ -1,0 +1,6 @@
+a.txt:1:1 - Unknown word (helo) fix: (hello)
+a.txt:1:6 - Unknown word (wrld)
+--- exit code 1
+1/2 a.txt T X
+2/2 home/configstore/cspell.json T
+CSpell: Files checked: 2, Issues found: 2 in 1 file.

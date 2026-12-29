@@ -1,0 +1,20 @@
+errorcodd:
+ - errorCode     -  101 softwareTerms
+ - ErrorCode     -  103 coding-compound-terms
+ - errorcodes    -  200 softwareTerms
+ - ErrorLoad     -  202 coding-compound-terms
+ - ErrorCloud    -  203 coding-compound-terms
+ - errored       -  280 softwareTerms
+ - ErrorStd      -  282 coding-compound-terms
+ - errorlog      -  300 softwareTerms
+definately:
+ - definitely   *  -    1 en-common-misspellings, en_us
+ - defiantly       -  190 en_us
+ - definably       -  190 en_us
+ - delicately      -  200 en_us
+ - definitively    -  288 en_us
+ - definable       -  290 en_us
+ - definite        -  298 en_us
+ - deftly          -  370 en_us
+--- exit code 0
+

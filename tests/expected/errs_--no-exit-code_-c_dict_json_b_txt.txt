@@ -1,0 +1,14 @@
+b.txt:1:1 - Unknown word (wrdd)
+b.txt:1:10 - Unknown word (twoo) fix: (two, too)
+b.txt:1:15 - Unknown word (threee) fix: (three)
+b.txt:1:22 - Unknown word (fourr)
+b.txt:1:28 - Unknown word (fivee)
+b.txt:1:34 - Unknown word (sixx)
+--- exit code 1
+Dictionary Error with (m) Error: ENOENT: no such file or directory, open '<DIR>/errs/missing.txt'
+1/1 b.txt T X
+-------------------------------------------
+CSpell: Files checked: 1, Issues found: 6 in 1 file with 1 error.
+-------------------------------------------
+Errors:
+Dictionary Error with (m) Error: ENOENT: no such file or directory, open '<DIR>/errs/missing.txt'

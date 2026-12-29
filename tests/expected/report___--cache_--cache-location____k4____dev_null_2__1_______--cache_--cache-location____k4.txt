@@ -1,0 +1,530 @@
+{
+    "issues": [
+        {
+            "uri": "file://<DIR>/report/s.txt",
+            "text": "wrold",
+            "offset": 6,
+            "length": 5,
+            "row": 1,
+            "col": 7,
+            "line": {
+                "text": "hello wrold é 😀 recieve\n",
+                "offset": 0
+            },
+            "isFlagged": false,
+            "suggestions": [
+                "world"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "world",
+                    "isPreferred": true
+                }
+            ],
+            "hasPreferredSuggestions": true,
+            "hasSimpleSuggestions": true,
+            "context": {
+                "text": "hello wrold é 😀 recieve\n",
+                "offset": 0
+            }
+        },
+        {
+            "uri": "file://<DIR>/report/s.txt",
+            "text": "recieve",
+            "offset": 17,
+            "length": 7,
+            "row": 1,
+            "col": 18,
+            "line": {
+                "text": "hello wrold é 😀 recieve\n",
+                "offset": 0
+            },
+            "isFlagged": false,
+            "suggestions": [
+                "receive"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "receive",
+                    "isPreferred": true
+                }
+            ],
+            "hasPreferredSuggestions": true,
+            "hasSimpleSuggestions": true,
+            "context": {
+                "text": "hello wrold é 😀 recieve\n",
+                "offset": 0
+            }
+        },
+        {
+            "uri": "file://<DIR>/report/sub/a.md",
+            "text": "wrold",
+            "offset": 2,
+            "length": 5,
+            "row": 1,
+            "col": 3,
+            "line": {
+                "text": "# wrold Helo\r\n",
+                "offset": 0
+            },
+            "isFlagged": false,
+            "suggestions": [
+                "world"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "world",
+                    "isPreferred": true
+                }
+            ],
+            "hasPreferredSuggestions": true,
+            "hasSimpleSuggestions": true,
+            "context": {
+                "text": "# wrold Helo\r\n",
+                "offset": 0
+            }
+        },
+        {
+            "uri": "file://<DIR>/report/sub/a.md",
+            "text": "Helo",
+            "offset": 8,
+            "length": 4,
+            "row": 1,
+            "col": 9,
+            "line": {
+                "text": "# wrold Helo\r\n",
+                "offset": 0
+            },
+            "isFlagged": false,
+            "suggestions": [
+                "hello"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "hello",
+                    "wordAdjustedToMatchCase": "Hello",
+                    "isPreferred": true
+                }
+            ],
+            "hasPreferredSuggestions": true,
+            "hasSimpleSuggestions": true,
+            "context": {
+                "text": "# wrold Helo\r\n",
+                "offset": 0
+            }
+        },
+        {
+            "uri": "file://<DIR>/report/sub/a.md",
+            "text": "HELO",
+            "offset": 15,
+            "length": 4,
+            "row": 2,
+            "col": 2,
+            "line": {
+                "text": "\tHELO codewrod helo\rxxwrold teh so­ftwrae\n",
+                "offset": 14
+            },
+            "isFlagged": false,
+            "suggestions": [
+                "hello"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "hello",
+                    "wordAdjustedToMatchCase": "HELLO",
+                    "isPreferred": true
+                }
+            ],
+            "hasPreferredSuggestions": true,
+            "hasSimpleSuggestions": true,
+            "context": {
+                "text": "\tHELO codewrod helo\rxxwrold teh so­ftwrae\n",
+                "offset": 14
+            }
+        },
+        {
+            "uri": "file://<DIR>/report/sub/a.md",
+            "text": "helo",
+            "offset": 29,
+            "length": 4,
+            "row": 2,
+            "col": 16,
+            "line": {
+                "text": "\tHELO codewrod helo\rxxwrold teh so­ftwrae\n",
+                "offset": 14
+            },
+            "isFlagged": false,
+            "suggestions": [
+                "hello"
+            ],
+            "suggestionsEx": [
+                {
+                    "word": "hello",
+                    "isPreferred": true
+                }
+            ],
+            "hasPreferredSuggestions": true,
+            "hasSimpleSuggestions": true,
+            "context": {
+                "text": "\tHELO codewrod helo\rxxwrold teh so­ftwrae\n",
+                "offset": 14
+            }
+        }
+    ],
+    "info": [
+        {
+            "message": "Negative glob exclusions are not supported: !zz",
+            "msgType": "Warning"
+        }
+    ],
+    "debug": [],
+    "error": [],
+    "progress": [
+        {
+            "type": "ProgressFileBegin",
+            "fileNum": 1,
+            "fileCount": 6,
+            "filename": "<DIR>/report/all.json"
+        },
+        {
+            "type": "ProgressFileComplete",
+            "fileNum": 1,
+            "fileCount": 6,
+            "filename": "<DIR>/report/all.json",
+            "elapsedTimeMs": T,
+            "processed": true,
+            "numErrors": 0,
+            "cached": true,
+            "issues": [
+                {
+                    "uri": "file://<DIR>/report/all.json",
+                    "text": "codewrod",
+                    "offset": 98,
+                    "length": 8,
+                    "row": 1,
+                    "col": 99,
+                    "line": {
+                        "text": "{\"reporters\": [[\"@cspell/cspell-json-reporter\", {\"progress\": true}]], \"flagWords\": [\"blacklist\", \"codewrod->codeword, code word\"]}",
+                        "offset": 0
+                    },
+                    "isFlagged": false,
+                    "hasPreferredSuggestions": false
+                }
+            ],
+            "reportIssueOptions": {
+                "unknownWords": "report-common-typos"
+            }
+        },
+        {
+            "type": "ProgressFileBegin",
+            "fileNum": 2,
+            "fileCount": 6,
+            "filename": "<DIR>/report/big.txt"
+        },
+        {
+            "type": "ProgressFileComplete",
+            "fileNum": 2,
+            "fileCount": 6,
+            "filename": "<DIR>/report/big.txt",
+            "elapsedTimeMs": T,
+            "processed": false,
+            "skippedReason": "File exceeded max file size of 150",
+            "numErrors": 0,
+            "issues": []
+        },
+        {
+            "type": "ProgressFileBegin",
+            "fileNum": 3,
+            "fileCount": 6,
+            "filename": "<DIR>/report/cspell.json"
+        },
+        {
+            "type": "ProgressFileComplete",
+            "fileNum": 3,
+            "fileCount": 6,
+            "filename": "<DIR>/report/cspell.json",
+            "elapsedTimeMs": T,
+            "processed": false,
+            "skippedReason": "File exceeded max file size of 150",
+            "numErrors": 0,
+            "issues": []
+        },
+        {
+            "type": "ProgressFileBegin",
+            "fileNum": 4,
+            "fileCount": 6,
+            "filename": "<DIR>/report/file.json"
+        },
+        {
+            "type": "ProgressFileComplete",
+            "fileNum": 4,
+            "fileCount": 6,
+            "filename": "<DIR>/report/file.json",
+            "elapsedTimeMs": T,
+            "processed": true,
+            "numErrors": 0,
+            "cached": true,
+            "issues": [],
+            "reportIssueOptions": {
+                "unknownWords": "report-common-typos"
+            }
+        },
+        {
+            "type": "ProgressFileBegin",
+            "fileNum": 5,
+            "fileCount": 6,
+            "filename": "<DIR>/report/s.txt"
+        },
+        {
+            "type": "ProgressFileComplete",
+            "fileNum": 5,
+            "fileCount": 6,
+            "filename": "<DIR>/report/s.txt",
+            "elapsedTimeMs": T,
+            "processed": true,
+            "numErrors": 2,
+            "cached": true,
+            "issues": [
+                {
+                    "uri": "file://<DIR>/report/s.txt",
+                    "text": "wrold",
+                    "offset": 6,
+                    "length": 5,
+                    "row": 1,
+                    "col": 7,
+                    "line": {
+                        "text": "hello wrold é 😀 recieve\n",
+                        "offset": 0
+                    },
+                    "isFlagged": false,
+                    "suggestions": [
+                        "world"
+                    ],
+                    "suggestionsEx": [
+                        {
+                            "word": "world",
+                            "isPreferred": true
+                        }
+                    ],
+                    "hasSimpleSuggestions": true,
+                    "hasPreferredSuggestions": true
+                },
+                {
+                    "uri": "file://<DIR>/report/s.txt",
+                    "text": "recieve",
+                    "offset": 17,
+                    "length": 7,
+                    "row": 1,
+                    "col": 18,
+                    "line": {
+                        "text": "hello wrold é 😀 recieve\n",
+                        "offset": 0
+                    },
+                    "isFlagged": false,
+                    "suggestions": [
+                        "receive"
+                    ],
+                    "suggestionsEx": [
+                        {
+                            "word": "receive",
+                            "isPreferred": true
+                        }
+                    ],
+                    "hasSimpleSuggestions": true,
+                    "hasPreferredSuggestions": true
+                },
+                {
+                    "uri": "file://<DIR>/report/s.txt",
+                    "text": "codewrod",
+                    "offset": 39,
+                    "length": 8,
+                    "row": 2,
+                    "col": 15,
+                    "line": {
+                        "text": "the blacklist codewrod\n",
+                        "offset": 25
+                    },
+                    "isFlagged": false,
+                    "hasPreferredSuggestions": false
+                }
+            ],
+            "reportIssueOptions": {
+                "unknownWords": "report-common-typos"
+            }
+        },
+        {
+            "type": "ProgressFileBegin",
+            "fileNum": 6,
+            "fileCount": 6,
+            "filename": "<DIR>/report/sub/a.md"
+        },
+        {
+            "type": "ProgressFileComplete",
+            "fileNum": 6,
+            "fileCount": 6,
+            "filename": "<DIR>/report/sub/a.md",
+            "elapsedTimeMs": T,
+            "processed": true,
+            "numErrors": 4,
+            "cached": true,
+            "issues": [
+                {
+                    "uri": "file://<DIR>/report/sub/a.md",
+                    "text": "wrold",
+                    "offset": 2,
+                    "length": 5,
+                    "row": 1,
+                    "col": 3,
+                    "line": {
+                        "text": "# wrold Helo\r\n",
+                        "offset": 0
+                    },
+                    "isFlagged": false,
+                    "suggestions": [
+                        "world"
+                    ],
+                    "suggestionsEx": [
+                        {
+                            "word": "world",
+                            "isPreferred": true
+                        }
+                    ],
+                    "hasSimpleSuggestions": true,
+                    "hasPreferredSuggestions": true
+                },
+                {
+                    "uri": "file://<DIR>/report/sub/a.md",
+                    "text": "Helo",
+                    "offset": 8,
+                    "length": 4,
+                    "row": 1,
+                    "col": 9,
+                    "line": {
+                        "text": "# wrold Helo\r\n",
+                        "offset": 0
+                    },
+                    "isFlagged": false,
+                    "suggestions": [
+                        "hello"
+                    ],
+                    "suggestionsEx": [
+                        {
+                            "word": "hello",
+                            "wordAdjustedToMatchCase": "Hello",
+                            "isPreferred": true
+                        }
+                    ],
+                    "hasSimpleSuggestions": true,
+                    "hasPreferredSuggestions": true
+                },
+                {
+                    "uri": "file://<DIR>/report/sub/a.md",
+                    "text": "HELO",
+                    "offset": 15,
+                    "length": 4,
+                    "row": 2,
+                    "col": 2,
+                    "line": {
+                        "text": "\tHELO codewrod helo\rxxwrold teh so­ftwrae\n",
+                        "offset": 14
+                    },
+                    "isFlagged": false,
+                    "suggestions": [
+                        "hello"
+                    ],
+                    "suggestionsEx": [
+                        {
+                            "word": "hello",
+                            "wordAdjustedToMatchCase": "HELLO",
+                            "isPreferred": true
+                        }
+                    ],
+                    "hasSimpleSuggestions": true,
+                    "hasPreferredSuggestions": true
+                },
+                {
+                    "uri": "file://<DIR>/report/sub/a.md",
+                    "text": "codewrod",
+                    "offset": 20,
+                    "length": 8,
+                    "row": 2,
+                    "col": 7,
+                    "line": {
+                        "text": "\tHELO codewrod helo\rxxwrold teh so­ftwrae\n",
+                        "offset": 14
+                    },
+                    "isFlagged": false,
+                    "hasPreferredSuggestions": false
+                },
+                {
+                    "uri": "file://<DIR>/report/sub/a.md",
+                    "text": "helo",
+                    "offset": 29,
+                    "length": 4,
+                    "row": 2,
+                    "col": 16,
+                    "line": {
+                        "text": "\tHELO codewrod helo\rxxwrold teh so­ftwrae\n",
+                        "offset": 14
+                    },
+                    "isFlagged": false,
+                    "suggestions": [
+                        "hello"
+                    ],
+                    "suggestionsEx": [
+                        {
+                            "word": "hello",
+                            "isPreferred": true
+                        }
+                    ],
+                    "hasSimpleSuggestions": true,
+                    "hasPreferredSuggestions": true
+                },
+                {
+                    "uri": "file://<DIR>/report/sub/a.md",
+                    "text": "xxwrold",
+                    "offset": 34,
+                    "length": 7,
+                    "row": 2,
+                    "col": 21,
+                    "line": {
+                        "text": "\tHELO codewrod helo\rxxwrold teh so­ftwrae\n",
+                        "offset": 14
+                    },
+                    "isFlagged": false,
+                    "hasPreferredSuggestions": false
+                },
+                {
+                    "uri": "file://<DIR>/report/sub/a.md",
+                    "text": "ftwrae",
+                    "offset": 49,
+                    "length": 6,
+                    "row": 2,
+                    "col": 36,
+                    "line": {
+                        "text": "\tHELO codewrod helo\rxxwrold teh so­ftwrae\n",
+                        "offset": 14
+                    },
+                    "isFlagged": false,
+                    "hasPreferredSuggestions": false
+                }
+            ],
+            "reportIssueOptions": {
+                "unknownWords": "report-common-typos"
+            }
+        }
+    ],
+    "result": {
+        "files": 6,
+        "filesWithIssues": [
+            "s.txt",
+            "sub/a.md"
+        ],
+        "issues": 6,
+        "errors": 0,
+        "cachedFiles": 4,
+        "skippedFiles": 2
+    }
+}
+--- exit code 1
+

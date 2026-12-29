@@ -1,0 +1,29 @@
+helo:
+ - hello *  -    1 en-common-misspellings, en_us
+ - helio    -   90 en_us
+ - halo     -   98 en_us
+ - held     -  100 en_us
+ - hell     -  100 en_us
+ - helm     -  100 en_us, software-tools
+ - helot    -  100 en_us
+ - help     -  100 en_us
+ - hero     -  100 en_us
+Recieve:
+ - Receive  *  -    1 [suggestWords], aws, en-common-misspellings, en_us
+ - Relieve     -  101 en_us
+ - Recife      -  150 en_us
+ - Recede      -  151 en_us
+ - Received    -  151 en_us
+ - Receiver    -  151 en_us
+ - Receives    -  151 en_us
+ - Recipe      -  151 aws, en_us
+ - Recite      -  151 en_us
+ - Reeve       -  151 en_us
+ - Regive      -  151 en_us
+ - Reive       -  151 en_us
+ - Relive      -  151 en_us
+ - Revive      -  151 en_us
+zzxxqq:
+ <no suggestions>
+--- exit code 0
+

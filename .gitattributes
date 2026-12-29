@@ -1,0 +1,6 @@
+# Tests compare bytes, so line endings must stay as they are.
+* -text
+*.rs diff=rust
+/vendor/** linguist-vendored
+/tests/expected/** linguist-generated
+/THIRD-PARTY.txt linguist-generated
