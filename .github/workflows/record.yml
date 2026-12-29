@@ -1,0 +1,23 @@
+name: Record cspell on Windows
+# Makes tests/expected-windows with the real cspell; download the artifact and commit it.
+on:
+  workflow_dispatch:
+  push:
+    branches: [windows]
+    paths: [.github/workflows/record.yml, tests/cspell/**, tests/cases.txt, tests/fixtures/**, tests/compat.rs]
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: windows-latest
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: npm ci --ignore-scripts
+        working-directory: tests/cspell
+      - run: CSPELL="$(cygpath -w "$PWD/tests/cspell/node_modules/cspell/bin.mjs")" cargo test --locked --test compat
+      - uses: actions/upload-artifact@v7
+        with:
+          name: expected-windows
+          path: tests/expected-windows

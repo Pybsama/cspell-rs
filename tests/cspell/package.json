@@ -1,0 +1,8 @@
+{
+  "name": "cspell-for-tests",
+  "private": true,
+  "license": "MIT",
+  "dependencies": {
+    "cspell": "10.7.0"
+  }
+}
