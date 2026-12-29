@@ -81,7 +81,7 @@ fn uri_of(path: &Path) -> String {
     let mut out = String::from("file://");
     let path = path.text();
     let mut rest = paths::in_address(&path);
-    if cfg!(windows) && rest.starts_with('/') {
+    if rest != path && rest.starts_with('/') {
         // As VS Code writes it.
         out += &format!("/{}%3A", path[..1].to_lowercase());
         rest = path[2..].to_owned();
@@ -465,7 +465,9 @@ impl Server {
         for (word, flagged, diagnostic) in words {
             for (file, list) in self.targets(&path, flagged) {
                 // A configuration can name any file, so files elsewhere are shown with their path.
-                let real = |p: &Path| p.canonicalize().unwrap_or_else(|_| p.to_owned());
+                // A new file has no real place yet, its folder has.
+                let folder = |p: &Path| Some(paths::real(p.parent()?).ok()?.join(p.file_name()?));
+                let real = |p: &Path| paths::real(p).ok().or_else(|| folder(p)).unwrap_or_else(|| p.to_owned());
                 let target = real(&file);
                 let inside = target.starts_with(real(Path::new(&self.root_of(&path))));
                 let name = if inside { file.file_name().unwrap_or_default().to_string_lossy() } else { target.show().into() };
