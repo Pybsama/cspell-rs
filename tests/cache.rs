@@ -3,13 +3,18 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
+/// Real place of a folder, on Windows in the usual form.
+fn real(dir: &Path) -> PathBuf {
+    dir.canonicalize().unwrap().to_str().unwrap().trim_start_matches(r"\\?\").into()
+}
+
 struct Project(PathBuf);
 
 impl Project {
     fn new(name: &str, files: &[(&str, &str)]) -> Project {
         let dir = std::env::temp_dir().join(format!("cspell-rs-cache-{}-{name}", std::process::id())).join("p");
         fs::create_dir_all(&dir).unwrap();
-        let p = Project(dir.canonicalize().unwrap());
+        let p = Project(real(&dir));
         files.iter().for_each(|(f, t)| p.write(f, t));
         p
     }
@@ -25,7 +30,7 @@ impl Project {
     }
 
     fn run(&self, args: &str) -> String {
-        let out = Command::new(env!("CARGO_BIN_EXE_cspell-rs")).args(["--no-progress", "--no-color", "."]).args(args.split_whitespace()).current_dir(&self.0).env("HOME", self.0.parent().unwrap()).output().unwrap();
+        let out = Command::new(env!("CARGO_BIN_EXE_cspell-rs")).args(["--no-progress", "--no-color", "."]).args(args.split_whitespace()).current_dir(&self.0).env("HOME", self.0.parent().unwrap()).env("USERPROFILE", self.0.parent().unwrap()).output().unwrap();
         assert!(matches!(out.status.code(), Some(0 | 1)), "{out:?}");
         String::from_utf8_lossy(&out.stdout).into_owned() + &String::from_utf8_lossy(&out.stderr)
     }
@@ -152,8 +157,8 @@ fn configuration_cannot_write_outside() {
         names
     };
     let before = outside();
-    let absolute = p.0.with_file_name("new");
-    let mut places = vec!["../new", "sub/../../new", "~/new", ".git/hooks/pre-commit", absolute.to_str().unwrap()];
+    let absolute = p.0.with_file_name("new").to_str().unwrap().replace('\\', "/");
+    let mut places = vec!["../new", "sub/../../new", "~/new", ".git/hooks/pre-commit", &absolute];
     if Path::new("/dev/null").exists() {
         places.extend(["up/new", "dangling"]);
     }
@@ -161,7 +166,7 @@ fn configuration_cannot_write_outside() {
         p.write("c.json", &format!(r#"{{"cache":{{"useCache":true,"cacheLocation":"{place}"}}}}"#));
         let out = p.run("-c c.json");
         assert!(out.contains("No cache: the place is outside the project") && out.contains("(wrold)"), "{place}: {out}");
-        if !place.starts_with(['~', '/']) {
+        if !place.starts_with('~') && place != absolute {
             p.write("c.json", &format!(r#"{{"reporters":[["@cspell/cspell-json-reporter",{{"outFile":"{place}"}}]]}}"#));
             assert!(p.run("-c c.json").contains("the place is outside the project"), "{place}");
         }

@@ -241,9 +241,9 @@ fn load_dict(def: &DictDef, no_suggest: Option<bool>) -> Loaded {
         Source::File(path) => {
             static COMPILED: LazyLock<regex::Regex> = LazyLock::new(|| regex::Regex::new(r"(?i)\.b?trie(?-u:\b)").unwrap());
             let failed = |e: &dyn std::fmt::Display| format!("Error: failed to load '{}': {e}", path.show());
-            let io = |e: std::io::Error| match e.kind() {
-                std::io::ErrorKind::NotFound => format!("Error: ENOENT: no such file or directory, open '{}'", path.show()),
-                _ => failed(&e),
+            let io = |e: std::io::Error| match e {
+                e if crate::paths::is_missing(&e) => format!("Error: ENOENT: no such file or directory, open '{}'", path.show()),
+                e => failed(&e),
             };
             if COMPILED.is_match(&path.text()) || def.file_type == 'T' {
                 let bytes = read_file(path).and_then(gunzip).map_err(io)?;

@@ -7,6 +7,11 @@ use std::process::{Child, ChildStdin, Command, Stdio};
 use std::sync::mpsc::{Receiver, channel};
 use std::time::Duration;
 
+/// Real place of a folder, on Windows in the usual form.
+fn real(dir: &Path) -> PathBuf {
+    dir.canonicalize().unwrap().to_str().unwrap().trim_start_matches(r"\\?\").into()
+}
+
 struct Editor {
     child: Child,
     input: ChildStdin,
@@ -22,7 +27,7 @@ impl Editor {
         let root = std::env::temp_dir().join(format!("cspell-rs-lsp {name} {}", std::process::id()));
         let _ = fs::remove_dir_all(&root);
         fs::create_dir_all(&root).unwrap();
-        let root = root.canonicalize().unwrap();
+        let root = real(&root);
         for (path, text) in files {
             fs::create_dir_all(root.join(path).parent().unwrap()).unwrap();
             fs::write(root.join(path), text).unwrap();
@@ -60,7 +65,12 @@ impl Editor {
     }
 
     fn uri(&self, path: &str) -> String {
-        format!("file://{}", self.root.join(path).to_str().unwrap().replace(' ', "%20")).trim_end_matches('/').to_owned()
+        let mut path = self.root.join(path).to_str().unwrap().replace(' ', "%20");
+        if cfg!(windows) {
+            // As VS Code writes it.
+            path = format!("/{}%3A{}", path[..1].to_lowercase(), path[2..].replace('\\', "/"));
+        }
+        format!("file://{path}").trim_end_matches('/').to_owned()
     }
 
     fn write(&mut self, message: &Value) {

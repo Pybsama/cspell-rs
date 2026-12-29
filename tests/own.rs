@@ -1,8 +1,12 @@
 //! What cspell does not do: nothing of a project runs unless the user asks, and files are changed with care.
-#![cfg(unix)]
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
+
+/// Real place of a folder, on Windows in the usual form.
+fn real(dir: &Path) -> PathBuf {
+    dir.canonicalize().unwrap().to_str().unwrap().trim_start_matches(r"\\?\").into()
+}
 
 struct Project(PathBuf);
 
@@ -10,7 +14,7 @@ impl Project {
     fn new(name: &str, files: &[(&str, &str)]) -> Project {
         let dir = std::env::temp_dir().join(format!("cspell-rs-own-{}-{name}", std::process::id()));
         fs::create_dir_all(&dir).unwrap();
-        let p = Project(dir.canonicalize().unwrap());
+        let p = Project(real(&dir));
         for (file, text) in files {
             let path = p.0.join(file);
             fs::create_dir_all(path.parent().unwrap()).unwrap();
@@ -21,8 +25,14 @@ impl Project {
     /// Exit code, standard output and standard error.
     fn run(&self, args: &str) -> (i32, String, String) {
         let args: Vec<&str> = args.split_whitespace().collect();
-        let out = Command::new(env!("CARGO_BIN_EXE_cspell-rs")).args(args).env("HOME", self.0.join("home")).env_remove("XDG_CONFIG_HOME").env("COLUMNS", "200").current_dir(&self.0).output().unwrap();
-        let text = |b: &[u8]| String::from_utf8_lossy(b).replace(self.0.to_str().unwrap(), "<DIR>");
+        let home = self.0.join("home");
+        let mut command = Command::new(env!("CARGO_BIN_EXE_cspell-rs"));
+        command.env("HOME", &home).env("USERPROFILE", &home).env("APPDATA", &home).env_remove("XDG_CONFIG_HOME");
+        let out = command.args(args).env("COLUMNS", "200").current_dir(&self.0).output().unwrap();
+        let text = |b: &[u8]| {
+            let text = String::from_utf8_lossy(b).replace(self.0.to_str().unwrap(), "<DIR>");
+            if cfg!(windows) { text.replace('\\', "/") } else { text }
+        };
         (out.status.code().unwrap_or(-1), text(&out.stdout), text(&out.stderr))
     }
     fn read(&self, file: &str) -> String {
@@ -100,7 +110,10 @@ fn init_keeps_the_rest_of_a_file() {
 #[test]
 fn init_does_not_follow_links_out_of_the_project() {
     let p = Project::new("links", &[("out/secret.yaml", "words: [a]\n"), ("in/.git/HEAD", ""), ("home/x", "")]);
+    #[cfg(unix)]
     std::os::unix::fs::symlink("../out/secret.yaml", p.0.join("in/cspell.yaml")).unwrap();
+    #[cfg(windows)]
+    std::os::windows::fs::symlink_file(r"..\out\secret.yaml", p.0.join("in/cspell.yaml")).unwrap();
     let run = Command::new(env!("CARGO_BIN_EXE_cspell-rs")).args(["init", "--locale", "fr"]).current_dir(p.0.join("in")).output().unwrap();
     assert!(!run.status.success() && String::from_utf8_lossy(&run.stderr).contains("outside the project"));
     assert_eq!(p.read("out/secret.yaml"), "words: [a]\n");

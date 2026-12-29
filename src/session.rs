@@ -280,7 +280,7 @@ impl Linter {
                 let bytes = match if let Input::Bytes(b) = input { Ok(b) } else { std::fs::read(path) } {
                     Ok(b) => b,
                     Err(_) if path.is_dir() => return,
-                    Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
+                    Err(e) if paths::is_missing(&e) => {
                         if self.must_find_files {
                             r.errors.push(format!("Linter: File not found: \"{shown}\""));
                         }

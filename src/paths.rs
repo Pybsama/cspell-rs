@@ -75,6 +75,12 @@ pub fn from_address(path: &str) -> &str {
     path.strip_prefix('/').filter(|p| cfg!(windows) && has_drive(&windows_text(p))).unwrap_or(path)
 }
 
+/// Whether an error means that there is no such file. Windows has another one for names that cannot exist, such as `*.md`.
+pub fn is_missing(e: &std::io::Error) -> bool {
+    use std::io::ErrorKind::{InvalidFilename, NotFound};
+    e.kind() == NotFound || cfg!(windows) && e.kind() == InvalidFilename
+}
+
 pub fn cwd() -> std::io::Result<String> {
     Ok(std::env::current_dir()?.text().into_owned())
 }

@@ -8,13 +8,21 @@ permissions:
   contents: read
 jobs:
   build:
+    defaults: { run: { shell: bash } }
+    env:
+      # On Windows: runs without the C++ libraries of Visual Studio.
+      CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS: -C target-feature=+crt-static
+      CARGO_TARGET_AARCH64_PC_WINDOWS_MSVC_RUSTFLAGS: -C target-feature=+crt-static
     strategy:
+      fail-fast: false
       matrix:
         include:
           - { os: ubuntu-latest, target: x86_64-unknown-linux-musl, code: linux-x64 }
           - { os: ubuntu-24.04-arm, target: aarch64-unknown-linux-musl, code: linux-arm64 }
           - { os: macos-latest, target: aarch64-apple-darwin, code: darwin-arm64 }
           - { os: macos-latest, target: x86_64-apple-darwin, code: darwin-x64 }
+          - { os: windows-latest, target: x86_64-pc-windows-msvc, code: win32-x64, exe: .exe }
+          - { os: windows-11-arm, target: aarch64-pc-windows-msvc, code: win32-arm64, exe: .exe }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
@@ -26,21 +34,28 @@ jobs:
         run: cargo test --locked --target ${{ matrix.target }}
       - run: cargo build --locked --release --target ${{ matrix.target }}
       - if: matrix.target != 'x86_64-apple-darwin'
-        run: target/${{ matrix.target }}/release/cspell-rs --no-progress --no-exit-code README.md
+        run: target/${{ matrix.target }}/release/cspell-rs${{ matrix.exe }} --no-progress --no-exit-code README.md
       - name: Pack the program with its licences
         run: |
           name=cspell-rs-${{ matrix.target }}
           mkdir -p "out/$name"
-          cp target/${{ matrix.target }}/release/cspell-rs README.md LICENSE THIRD-PARTY.txt assets/DICTIONARIES.md "out/$name"
-          tar -C out -czf "out/$name.tar.gz" "$name"
+          cp target/${{ matrix.target }}/release/cspell-rs${{ matrix.exe }} README.md LICENSE THIRD-PARTY.txt assets/DICTIONARIES.md "out/$name"
+          if [ "$RUNNER_OS" = Windows ]; then (cd out && 7z a -bso0 "$name.zip" "$name"); else tar -C out -czf "out/$name.tar.gz" "$name"; fi
           rm -r "out/$name"
       - name: Pack the extension
         working-directory: editors/vscode
         run: |
           npm ci
           npm run build
-          node bundle-server.js ../../target/${{ matrix.target }}/release/cspell-rs
+          node bundle-server.js ../../target/${{ matrix.target }}/release/cspell-rs${{ matrix.exe }}
           npx --no-install vsce package --no-dependencies --target ${{ matrix.code }} --out ../../out
+      # The published package in a real VS Code.
+      - if: matrix.code == 'win32-x64'
+        working-directory: editors/vscode
+        run: |
+          curl -sSLo code.zip "https://update.code.visualstudio.com/latest/win32-x64-archive/stable"
+          7z x -bso0 -ocode code.zip
+          VSCODE="$PWD/code/Code.exe" VSIX="$(ls ../../out/*.vsix)" LIMIT=120000 node test/run.js
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.target }}

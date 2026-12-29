@@ -19,7 +19,7 @@ const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'csrs-')));
 const work = path.join(dir, 'my project');
 fs.mkdirSync(path.join(dir, 'user/User'), { recursive: true });
 fs.mkdirSync(path.join(work, 'src'), { recursive: true });
-const server = process.env.VSIX ? {} : { 'cspell-rs.path': process.env.SERVER ?? path.resolve(__dirname, '../../../target/dev-fast/cspell-rs') };
+const server = process.env.VSIX ? {} : { 'cspell-rs.path': process.env.SERVER ?? path.resolve(__dirname, `../../../target/dev-fast/cspell-rs${process.platform === 'win32' ? '.exe' : ''}`) };
 fs.writeFileSync(path.join(dir, 'user/User/settings.json'), JSON.stringify({
 	...server, 'security.workspace.trust.enabled': false, 'telemetry.telemetryLevel': 'off', 'update.mode': 'none',
 	'extensions.autoUpdate': false, 'workbench.startupEditor': 'none', 'chat.commandCenter.enabled': false,
@@ -28,7 +28,12 @@ fs.writeFileSync(path.join(work, 'cspell.json'), '{\n  "version": "0.2",\n  "wor
 fs.writeFileSync(path.join(work, 'src/a.ts'), '// 😀 A recieve box\nconst alphaz = "blurgg";\n');
 
 const common = [`--user-data-dir=${dir}/user`, `--extensions-dir=${dir}/ext`];
-if (process.env.VSIX) execFileSync('code', [...common, '--install-extension', path.resolve(process.env.VSIX)], { stdio: 'inherit' });
+if (process.env.VSIX) {
+	const args = [...common, '--install-extension', path.resolve(process.env.VSIX)];
+	// Windows starts scripts only through the shell, which wants quotes.
+	if (process.platform === 'win32') execFileSync(`"${path.join(path.dirname(editor()), 'bin/code.cmd')}"`, args.map((a) => `"${a}"`), { stdio: 'inherit', shell: true });
+	else execFileSync('code', args, { stdio: 'inherit' });
+}
 // Without a package this folder is the extension; with one, an empty extension carries the tests.
 let development = path.resolve(__dirname, '..');
 if (process.env.VSIX) {

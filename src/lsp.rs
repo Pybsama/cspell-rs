@@ -79,7 +79,14 @@ fn path_of(uri: &str) -> Option<PathBuf> {
 
 fn uri_of(path: &Path) -> String {
     let mut out = String::from("file://");
-    for b in paths::in_address(&path.text()).bytes() {
+    let path = path.text();
+    let mut rest = paths::in_address(&path);
+    if cfg!(windows) && rest.starts_with('/') {
+        // As VS Code writes it.
+        out += &format!("/{}%3A", path[..1].to_lowercase());
+        rest = path[2..].to_owned();
+    }
+    for b in rest.bytes() {
         if b.is_ascii_alphanumeric() || b"/-._~".contains(&b) { out.push(b as char) } else { out += &format!("%{b:02X}") }
     }
     out
@@ -688,5 +695,14 @@ mod tests {
         assert_eq!(path_of(&uri_of(path)).as_deref(), Some(path));
         assert_eq!(path_of("untitled:Untitled-1"), None);
         assert_eq!(path_of("file:///a%zz").as_deref(), Some(Path::new("/a%zz")));
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn uris_with_drives() {
+        for uri in ["file:///c%3A/a%20b", "file:///C:/a%20b"] {
+            assert_eq!(uri_of(&path_of(uri).unwrap()), "file:///c%3A/a%20b");
+            assert_eq!(path_of(uri).unwrap().text(), "C:/a b");
+        }
     }
 }
