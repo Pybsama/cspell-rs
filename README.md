@@ -190,9 +190,9 @@ In VS Code, `cspell-rs.path` from the settings of a project is only used in trus
 ## Not supported
 
 - The settings `plugins` and `parser`, which are programs; a message says so.
-- Windows is untested.
+- Windows. The program builds there, but does not handle paths such as `C:\a` yet.
 
-Tested on macOS (Apple Silicon) and Linux (arm64, Debian 12). On both, the output for the repositories above is the same as from cspell.
+Tested on macOS and Linux. The output for the repositories above is the same as from cspell on macOS (Apple Silicon) and Linux (arm64).
 
 ## Development
 
