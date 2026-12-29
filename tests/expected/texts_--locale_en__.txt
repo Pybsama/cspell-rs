@@ -38,7 +38,7 @@ uni.txt:1:76 - Unknown word (aujourd’huii)
 4/9 hash.txt T X
 5/9 l1.txt T X
 6/9 noext T X
-7/9 nul T skipped
+7/9 nulls T skipped
 8/9 u16.txt T X
 9/9 uni.txt T X
 CSpell: Files checked: 8, skipped: 1, Issues found: 33 in 6 files.

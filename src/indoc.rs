@@ -54,10 +54,7 @@ static PARSERS: LazyLock<Vec<(Regex, bool, Action)>> = LazyLock::new(|| {
 /// The `\b(?!-)` tail lets optional parts of the pattern be dropped until no dash follows.
 fn applies(rule: &Regex, no_dash: bool, text: &str) -> bool {
     let Some(m) = rule.find(text) else { return false };
-    if !no_dash || !text[m.end()..].starts_with('-') {
-        return true;
-    }
-    false
+    !no_dash || !text[m.end()..].starts_with('-')
 }
 
 fn split_words(text: &str) -> Vec<String> {
