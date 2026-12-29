@@ -192,7 +192,7 @@ In VS Code, `cspell-rs.path` from the settings of a project is only used in trus
 
 - The settings `plugins` and `parser`, which are programs; a message says so.
 
-Tested on macOS, Linux and Windows. The output for the repositories above is the same as from cspell on macOS (Apple Silicon) and Linux (arm64). On Windows, both programs were compared on three of them (vue, flask, gin): 5,109 lines and their JSON reports, no line is different.
+Tested on macOS, Linux and Windows (x64 and ARM64). The output for the repositories above is the same as from cspell on macOS (Apple Silicon) and Linux (arm64). On Windows, both programs were compared on three of them (vue, flask, gin): 5,109 lines and their JSON reports, no line is different.
 
 ## Development
 
